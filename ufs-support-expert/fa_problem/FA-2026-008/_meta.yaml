@@ -1,0 +1,35 @@
+case_id: "FA-2026-008"
+source_files:
+  - path: "downloads/SM2754_BIC5_UnionMem_FactoryFlow_FT3GetBINLevelFail_W0414.pdf"
+    type: "pdf"
+    pages: 4
+    size_bytes: 483052
+    sha256: "8c4592c09061957088c4c6fa762e4a6b233f2695ba546e6235594b50a772d2ce"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 4
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4]
+  images_preserved: 1
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 8
+hypothesis_count: 4
+
+known_issues:
+  - "报告日期不一致【待确认】：封面页标注为 W0413，源文件名标注为 W0414；PDF 元数据创建日期为 2023-04-14（与文件名一致）。已实际查看 p1 PNG 核对，封面确为 W0413。本案例不擅自统一，原样保留两处标注。"
+  - "报告只给出根因与解决方案（p3），未提供任何修复后的复测或验证记录（无改后 VU 行为日志、无 MP Tool 复测结果），因此 root_cause_status 只能为 candidate，`## 永久纠正措施及验证` 保持未闭环。"
+  - "p3 引用的内部 VU Command 规格文件名为客户相关内部文件名，已按脱敏规则改写为「SM2754 VU Command 规格文件（内部文档，名称已脱敏）」；VU 编号 0x40C3 与版本信息 v0.2_W0321 作为检索锚点保留。"
+  - "报告未给出样品 bad block 数量、bad block 规格阈值、VU 0x40C3 实际传输数据量，也未给出 BIN level 数据结构与 4KB 对齐后的长度关系，无法复算失效边界。"
+  - "报告未提供失效样品数量、失效比例或测试阶段统计（无 Fail Rate 数据）。"
+  - "报告未说明 bad block 数量与失效的量化关系（原文为「too many bad block」，未给阈值或数量）。"
+  - "报告未评估任何替代假设，也未出现「排除 / ruled out」类表述。"
+  - "源 PDF 文件名含客户简称：为维持可追溯性，原始文件名仅保留在「来源文件路径 / source_report / 报告地图与证据索引的来源行」中，正文与结论一律使用「模组厂A」。"
+  - "报告 PDF 元数据 author 字段含人员姓名，已按脱敏规则处理，未写入本案例产物。"
+  - "logs/ 目录本批无独立日志文件，仅保留 .gitkeep 说明；报告内未附 MP Tool log、VU 传输数据或寄存器信息，全部事实以页级证据记录。"

@@ -1,0 +1,35 @@
+case_id: "FA-2026-007"
+source_files:
+  - path: "downloads/SM2754_BIC5_UnionMem_CardReader_TLC(ReadDisturb)_Table1(OverProgram)_W0803.pdf"
+    type: "pdf"
+    pages: 6
+    size_bytes: 524002
+    sha256: "20a5cd8bf42a7b08e85287deab7fe07a3f185e10c55df84da87803ed24b25837"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 6
+  ocr_pages: 0
+  tables_extracted: 2
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6]
+  images_preserved: 3
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 13
+hypothesis_count: 6
+
+known_issues:
+  - "报告封面标注 W0803，与文件名中的 W0803 一致；PDF 元数据创建日期为 2023-08-03，三者互相吻合，未发现日期冲突。"
+  - "登记表描述的「p3 流程图」经实际查看 PNG 核对：p3 的 Fail Condition Flow 以文字条目 Step1~Step4 呈现（原文仅写「Below is Fail Condition Flow,」后接四条步骤），页面上没有图形化流程图；本案例按实际所见记录，未补画流程。"
+  - "Fail Rate 6/77 为报告给出的唯一测试统计值：6/77 ≈ 7.79%（算术校验通过）；报告未直接给出总测试卡数与通过数，「通过数 71」为本案例按 77−6 推算，非报告原文，【待确认】。"
+  - "报告只给出根因与解决方案（p4、p5），未提供任何修复后的复测或验证记录，因此 root_cause_status 只能为 candidate，`## 永久纠正措施及验证` 保持未闭环。"
+  - "报告未说明两类失效现象（TLC Block UECC / Table1 UECC）是否发生在同一批样品或同一张卡上，样品级对应关系【待确认】。"
+  - "报告未给出 Read Refresh 的 read count 阈值数值、QReadWrite Mode 的错误值与正确值，仅给出方向性描述。"
+  - "报告未提供 Lot / wafer / die 坐标、失效卡序列号、UFS 协议版本与硬件版本（unknown）。"
+  - "源 PDF 文件名含客户简称：为维持可追溯性，原始文件名仅保留在「来源文件路径 / source_report / 报告地图与证据索引的来源行」中，正文与结论一律使用「模组厂A」。"
+  - "报告 PDF 元数据 author 字段含人员姓名，已按脱敏规则处理，未写入本案例产物。"
+  - "logs/ 目录本批无独立日志文件，仅保留 .gitkeep 说明；报告内未附 RMA log 或寄存器信息，全部事实以页级证据记录。"

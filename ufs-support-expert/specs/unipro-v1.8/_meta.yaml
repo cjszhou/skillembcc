@@ -1,0 +1,1015 @@
+spec: UniPro
+spec_version: "v1.8"
+source_pdf: "Unipro_v1.8.pdf"
+source_pages: 392
+printed_offset: 22          # printed page = PDF page - 22
+converted_at: "2026-09-24"
+scope: "全文：Chapters 1-9 与 Annex A-G（链路层：L1.5 PA / L2 DL / L3 N / L4 T、DME、PACP、LinkStartup、电源模式协商）"
+tool: "pymupdf 1.28.2 (text layer + find_tables lines_strict)"
+preprocessing: >
+  No watermark. Header/footer and the left-margin line numbers are dropped by
+  geometry (y_top=80, y_bottom=720, x_min=85) plus colour (0xA6A6A6).
+  Captions are 'Figure N Title' in Arial-BoldMT, same rule as M-PHY.
+
+chapters_converted:
+  - section: "1"
+    file: "ch-1-introduction.md"
+    pdf_pages: "23-23"
+    printed_pages: "1-1"
+    tables: 0
+    tables_verified: true
+  - section: "1.1-1.2"
+    file: "ch-1.1-1.2-scope.md"
+    pdf_pages: "23-25"
+    printed_pages: "1-3"
+    tables: 0
+    tables_verified: true
+  - section: "2"
+    file: "ch-2-terminology.md"
+    pdf_pages: "25-25"
+    printed_pages: "3-3"
+    tables: 0
+    tables_verified: true
+  - section: "2.1-2.4"
+    file: "ch-2.1-2.4-definitions.md"
+    pdf_pages: "25-33"
+    printed_pages: "3-11"
+    tables: 0
+    tables_verified: true
+  - section: "3-4"
+    file: "ch-3-4-references.md"
+    pdf_pages: "33-35"
+    printed_pages: "11-13"
+    tables: 0
+    tables_verified: true
+  - section: "4.1-4.3"
+    file: "ch-4.1-4.3-unipro-layering.md"
+    pdf_pages: "35-36"
+    printed_pages: "13-14"
+    tables: 0
+    tables_verified: true
+  - section: "4.3.1-4.3.3"
+    file: "ch-4.3.1-4.3.3-service-primitives.md"
+    pdf_pages: "36-38"
+    printed_pages: "14-16"
+    tables: 0
+    tables_verified: true
+  - section: "4.4"
+    file: "ch-4.4-signal-interfaces.md"
+    pdf_pages: "38-38"
+    printed_pages: "16-16"
+    tables: 0
+    tables_verified: true
+  - section: "4.4.1-4.4.3"
+    file: "ch-4.4.1-4.4.3-cport-signal-interface.md"
+    pdf_pages: "38-38"
+    printed_pages: "16-16"
+    tables: 0
+    tables_verified: true
+  - section: "4.5-4.6"
+    file: "ch-4.5-4.6-protocol-data-units-pdu.md"
+    pdf_pages: "38-39"
+    printed_pages: "16-17"
+    tables: 0
+    tables_verified: true
+  - section: "4.6.1-4.6.5"
+    file: "ch-4.6.1-4.6.5-m-phy-technology.md"
+    pdf_pages: "39-42"
+    printed_pages: "17-20"
+    tables: 0
+    tables_verified: true
+  - section: "4.7"
+    file: "ch-4.7-phy-adapter-layer-l1-5.md"
+    pdf_pages: "42-42"
+    printed_pages: "20-20"
+    tables: 0
+    tables_verified: true
+  - section: "4.7.1-4.7.4"
+    file: "ch-4.7.1-4.7.4-l1-5-multi-lane-support.md"
+    pdf_pages: "42-45"
+    printed_pages: "20-23"
+    tables: 1
+    tables_verified: true
+  - section: "4.7.5-4.7.6"
+    file: "ch-4.7.5-4.7.6-l1-5-automatic-capability-discovery-m-phy-only.md"
+    pdf_pages: "45-46"
+    printed_pages: "23-24"
+    tables: 0
+    tables_verified: true
+  - section: "4.8"
+    file: "ch-4.8-data-link-layer-l2.md"
+    pdf_pages: "46-46"
+    printed_pages: "24-24"
+    tables: 0
+    tables_verified: true
+  - section: "4.8.1-4.8.2"
+    file: "ch-4.8.1-4.8.2-l2-data-frames.md"
+    pdf_pages: "46-47"
+    printed_pages: "24-25"
+    tables: 3
+    tables_verified: true
+  - section: "4.8.3-4.8.5"
+    file: "ch-4.8.3-4.8.5-l2-retransmission-on-errors.md"
+    pdf_pages: "47-48"
+    printed_pages: "25-26"
+    tables: 1
+    tables_verified: true
+  - section: "4.9"
+    file: "ch-4.9-network-layer-l3.md"
+    pdf_pages: "48-48"
+    printed_pages: "26-26"
+    tables: 0
+    tables_verified: true
+  - section: "4.9.1-4.9.2"
+    file: "ch-4.9.1-4.9.2-l3-packets.md"
+    pdf_pages: "48-49"
+    printed_pages: "26-27"
+    tables: 1
+    tables_verified: true
+  - section: "4.10"
+    file: "ch-4.10-transport-layer-l4.md"
+    pdf_pages: "49-49"
+    printed_pages: "27-27"
+    tables: 0
+    tables_verified: true
+  - section: "4.10.1-4.10.5"
+    file: "ch-4.10.1-4.10.5-l4-connections.md"
+    pdf_pages: "49-51"
+    printed_pages: "27-29"
+    tables: 1
+    tables_verified: true
+  - section: "4.10.6-4.10.7"
+    file: "ch-4.10.6-4.10.7-csd-and-csv-mechanisms-within-a-cport.md"
+    pdf_pages: "51-51"
+    printed_pages: "29-29"
+    tables: 0
+    tables_verified: true
+  - section: "4.11"
+    file: "ch-4.11-dme.md"
+    pdf_pages: "51-51"
+    printed_pages: "29-29"
+    tables: 0
+    tables_verified: true
+  - section: "4.11.1-4.11.2"
+    file: "ch-4.11.1-4.11.2-control-attributes.md"
+    pdf_pages: "51-52"
+    printed_pages: "29-30"
+    tables: 0
+    tables_verified: true
+  - section: "4.12-4.13"
+    file: "ch-4.12-4.13-backward-compatibility.md"
+    pdf_pages: "52-52"
+    printed_pages: "30-30"
+    tables: 0
+    tables_verified: true
+  - section: "4.13.1-4.13.2"
+    file: "ch-4.13.1-4.13.2-point-to-point-links.md"
+    pdf_pages: "52-55"
+    printed_pages: "30-33"
+    tables: 0
+    tables_verified: true
+  - section: "5"
+    file: "ch-5-phy-adapter-layer-l1-5.md"
+    pdf_pages: "55-55"
+    printed_pages: "33-33"
+    tables: 0
+    tables_verified: true
+  - section: "5.1-5.3"
+    file: "ch-5.1-5.3-phy-adapter-layer-service-functionality-and-features.md"
+    pdf_pages: "55-56"
+    printed_pages: "33-34"
+    tables: 0
+    tables_verified: true
+  - section: "5.3.1"
+    file: "ch-5.3.1-data-transfer-primitives.md"
+    pdf_pages: "56-59"
+    printed_pages: "34-37"
+    tables: 2
+    tables_verified: true
+  - section: "5.3.2"
+    file: "ch-5.3.2-control-primitives.md"
+    pdf_pages: "59-63"
+    printed_pages: "37-41"
+    tables: 2
+    tables_verified: true
+  - section: "5.3.3"
+    file: "ch-5.3.3-status-primitives.md"
+    pdf_pages: "63-64"
+    printed_pages: "41-42"
+    tables: 2
+    tables_verified: true
+  - section: "5.4"
+    file: "ch-5.4-pa-lm-sap.md"
+    pdf_pages: "64-64"
+    printed_pages: "42-42"
+    tables: 0
+    tables_verified: true
+  - section: "5.4.1"
+    file: "ch-5.4.1-configuration-primitives.md"
+    pdf_pages: "64-73"
+    printed_pages: "42-51"
+    tables: 3
+    tables_verified: true
+  - section: "5.4.2"
+    file: "ch-5.4.2-control-primitives.md"
+    pdf_pages: "73-82"
+    printed_pages: "51-60"
+    tables: 2
+    tables_verified: true
+  - section: "5.5"
+    file: "ch-5.5-structure-and-encoding-of-protocol-data-units.md"
+    pdf_pages: "82-82"
+    printed_pages: "60-60"
+    tables: 0
+    tables_verified: true
+  - section: "5.5.1-5.5.2"
+    file: "ch-5.5.1-5.5.2-data-pa-pdu.md"
+    pdf_pages: "82-83"
+    printed_pages: "60-61"
+    tables: 0
+    tables_verified: true
+  - section: "5.6"
+    file: "ch-5.6-protocol-features.md"
+    pdf_pages: "83-83"
+    printed_pages: "61-61"
+    tables: 0
+    tables_verified: true
+  - section: "5.6.1-5.6.2"
+    file: "ch-5.6.1-5.6.2-unipro-link-management.md"
+    pdf_pages: "83-86"
+    printed_pages: "61-64"
+    tables: 1
+    tables_verified: true
+  - section: "5.6.3"
+    file: "ch-5.6.3-link-startup-sequence.md"
+    pdf_pages: "86-88"
+    printed_pages: "64-66"
+    tables: 1
+    tables_verified: true
+  - section: "5.7"
+    file: "ch-5.7-phy-adapter-to-mphy-interaction.md"
+    pdf_pages: "88-88"
+    printed_pages: "66-66"
+    tables: 0
+    tables_verified: true
+  - section: "5.7.1-5.7.2"
+    file: "ch-5.7.1-5.7.2-data-transmission.md"
+    pdf_pages: "88-90"
+    printed_pages: "66-68"
+    tables: 0
+    tables_verified: true
+  - section: "5.7.3"
+    file: "ch-5.7.3-symbol-translation.md"
+    pdf_pages: "90-97"
+    printed_pages: "68-75"
+    tables: 0
+    tables_verified: true
+  - section: "5.7.4-5.7.6"
+    file: "ch-5.7.4-5.7.6-power-state-mapping.md"
+    pdf_pages: "97-99"
+    printed_pages: "75-77"
+    tables: 3
+    tables_verified: true
+  - section: "5.7.7"
+    file: "ch-5.7.7-pa-control-protocol-pacp.md"
+    pdf_pages: "99-110"
+    printed_pages: "77-88"
+    tables: 16
+    tables_verified: true
+  - section: "5.7.8"
+    file: "ch-5.7.8-link-startup-sequence.md"
+    pdf_pages: "110-115"
+    printed_pages: "88-93"
+    tables: 3
+    tables_verified: true
+  - section: "5.7.9-5.7.11"
+    file: "ch-5.7.9-5.7.11-capability-management.md"
+    pdf_pages: "115-121"
+    printed_pages: "93-99"
+    tables: 2
+    tables_verified: true
+  - section: "5.7.12"
+    file: "ch-5.7.12-link-configuration-procedure.md"
+    pdf_pages: "121-137"
+    printed_pages: "99-115"
+    tables: 1
+    tables_verified: true
+  - section: "5.7.13"
+    file: "ch-5.7.13-pa-hibernate.md"
+    pdf_pages: "137-141"
+    printed_pages: "115-119"
+    tables: 0
+    tables_verified: true
+  - section: "5.7.14"
+    file: "ch-5.7.14-peer-attribute-get-and-set.md"
+    pdf_pages: "141-143"
+    printed_pages: "119-121"
+    tables: 0
+    tables_verified: true
+  - section: "5.7.15"
+    file: "ch-5.7.15-phy-testing.md"
+    pdf_pages: "143-147"
+    printed_pages: "121-125"
+    tables: 3
+    tables_verified: true
+  - section: "5.7.16"
+    file: "ch-5.7.16-physical-layer-requirements.md"
+    pdf_pages: "147-147"
+    printed_pages: "125-125"
+    tables: 1
+    tables_verified: true
+  - section: "5.8"
+    file: "ch-5.8-management-information-base-and-protocol-constants.md"
+    pdf_pages: "147-148"
+    printed_pages: "125-126"
+    tables: 1
+    tables_verified: true
+  - section: "5.8.1"
+    file: "ch-5.8.1-phy-adapter-common-attributes.md"
+    pdf_pages: "148-150"
+    printed_pages: "126-128"
+    tables: 4
+    tables_verified: true
+  - section: "5.8.2"
+    file: "ch-5.8.2-phy-adapter-m-phy-specific-attributes.md"
+    pdf_pages: "150-159"
+    printed_pages: "128-137"
+    tables: 9
+    tables_verified: true
+  - section: "6"
+    file: "ch-6-data-link-layer-l2.md"
+    pdf_pages: "159-159"
+    printed_pages: "137-137"
+    tables: 0
+    tables_verified: true
+  - section: "6.1-6.3"
+    file: "ch-6.1-6.3-data-link-layer-service-functionality-and-features.md"
+    pdf_pages: "159-160"
+    printed_pages: "137-138"
+    tables: 0
+    tables_verified: true
+  - section: "6.3.1"
+    file: "ch-6.3.1-data-transfer-primitives.md"
+    pdf_pages: "160-162"
+    printed_pages: "138-140"
+    tables: 2
+    tables_verified: true
+  - section: "6.4"
+    file: "ch-6.4-dl-lm-sap.md"
+    pdf_pages: "162-162"
+    printed_pages: "140-140"
+    tables: 0
+    tables_verified: true
+  - section: "6.4.1"
+    file: "ch-6.4.1-configuration-primitives.md"
+    pdf_pages: "162-166"
+    printed_pages: "140-144"
+    tables: 4
+    tables_verified: true
+  - section: "6.4.2"
+    file: "ch-6.4.2-control-primitives.md"
+    pdf_pages: "166-171"
+    printed_pages: "144-149"
+    tables: 2
+    tables_verified: true
+  - section: "6.4.3"
+    file: "ch-6.4.3-status-primitives.md"
+    pdf_pages: "171-176"
+    printed_pages: "149-154"
+    tables: 2
+    tables_verified: true
+  - section: "6.5"
+    file: "ch-6.5-structure-and-encoding-of-protocol-data-units.md"
+    pdf_pages: "176-177"
+    printed_pages: "154-155"
+    tables: 0
+    tables_verified: true
+  - section: "6.5.1"
+    file: "ch-6.5.1-data-symbol.md"
+    pdf_pages: "177-177"
+    printed_pages: "155-155"
+    tables: 1
+    tables_verified: true
+  - section: "6.5.2"
+    file: "ch-6.5.2-control-symbol.md"
+    pdf_pages: "177-179"
+    printed_pages: "155-157"
+    tables: 4
+    tables_verified: true
+  - section: "6.5.3"
+    file: "ch-6.5.3-data-frames.md"
+    pdf_pages: "179-182"
+    printed_pages: "157-160"
+    tables: 8
+    tables_verified: true
+  - section: "6.5.4"
+    file: "ch-6.5.4-control-frames.md"
+    pdf_pages: "182-183"
+    printed_pages: "160-161"
+    tables: 1
+    tables_verified: true
+  - section: "6.6"
+    file: "ch-6.6-protocol-features.md"
+    pdf_pages: "183-183"
+    printed_pages: "161-161"
+    tables: 0
+    tables_verified: true
+  - section: "6.6.1-6.6.4"
+    file: "ch-6.6.1-6.6.4-pdu-composition-feature.md"
+    pdf_pages: "183-187"
+    printed_pages: "161-165"
+    tables: 2
+    tables_verified: true
+  - section: "6.6.5-6.6.6"
+    file: "ch-6.6.5-6.6.6-change-of-certain-link-properties.md"
+    pdf_pages: "187-188"
+    printed_pages: "165-166"
+    tables: 1
+    tables_verified: true
+  - section: "6.6.7"
+    file: "ch-6.6.7-flow-control.md"
+    pdf_pages: "188-194"
+    printed_pages: "166-172"
+    tables: 3
+    tables_verified: true
+  - section: "6.6.8"
+    file: "ch-6.6.8-acknowledgment-operation.md"
+    pdf_pages: "194-198"
+    printed_pages: "172-176"
+    tables: 1
+    tables_verified: true
+  - section: "6.6.9-6.6.11"
+    file: "ch-6.6.9-6.6.11-afcx-frame-transmission.md"
+    pdf_pages: "198-200"
+    printed_pages: "176-178"
+    tables: 0
+    tables_verified: true
+  - section: "6.6.12"
+    file: "ch-6.6.12-phy-initialization-condition.md"
+    pdf_pages: "200-201"
+    printed_pages: "178-179"
+    tables: 0
+    tables_verified: true
+  - section: "6.7"
+    file: "ch-6.7-data-link-layer-initialization.md"
+    pdf_pages: "201-202"
+    printed_pages: "179-180"
+    tables: 1
+    tables_verified: true
+  - section: "6.8"
+    file: "ch-6.8-management-information-base-and-protocol-constants.md"
+    pdf_pages: "202-209"
+    printed_pages: "180-187"
+    tables: 7
+    tables_verified: true
+  - section: "7"
+    file: "ch-7-network-layer-l3.md"
+    pdf_pages: "209-209"
+    printed_pages: "187-187"
+    tables: 0
+    tables_verified: true
+  - section: "7.1-7.6"
+    file: "ch-7.1-7.6-network-layer-service-functionality-and-features.md"
+    pdf_pages: "209-213"
+    printed_pages: "187-191"
+    tables: 0
+    tables_verified: true
+  - section: "7.6.1"
+    file: "ch-7.6.1-data-transfer-primitives.md"
+    pdf_pages: "213-217"
+    printed_pages: "191-195"
+    tables: 2
+    tables_verified: true
+  - section: "7.7"
+    file: "ch-7.7-n-lm-sap.md"
+    pdf_pages: "217-217"
+    printed_pages: "195-195"
+    tables: 0
+    tables_verified: true
+  - section: "7.7.1"
+    file: "ch-7.7.1-configuration-primitives.md"
+    pdf_pages: "217-221"
+    printed_pages: "195-199"
+    tables: 4
+    tables_verified: true
+  - section: "7.7.2"
+    file: "ch-7.7.2-control-primitives.md"
+    pdf_pages: "221-225"
+    printed_pages: "199-203"
+    tables: 2
+    tables_verified: true
+  - section: "7.7.3"
+    file: "ch-7.7.3-status-primitives.md"
+    pdf_pages: "225-226"
+    printed_pages: "203-204"
+    tables: 2
+    tables_verified: true
+  - section: "7.8"
+    file: "ch-7.8-structure-and-encoding-of-network-protocol-data-units.md"
+    pdf_pages: "226-226"
+    printed_pages: "204-204"
+    tables: 0
+    tables_verified: true
+  - section: "7.8.1"
+    file: "ch-7.8.1-data-n-pdus.md"
+    pdf_pages: "226-226"
+    printed_pages: "204-204"
+    tables: 2
+    tables_verified: true
+  - section: "7.8.2"
+    file: "ch-7.8.2-n-pdu-fields.md"
+    pdf_pages: "226-228"
+    printed_pages: "204-206"
+    tables: 6
+    tables_verified: true
+  - section: "7.8.3"
+    file: "ch-7.8.3-relationship-of-n-pdu-type-selection-and-service-primitive-usage.md"
+    pdf_pages: "228-228"
+    printed_pages: "206-206"
+    tables: 1
+    tables_verified: true
+  - section: "7.9"
+    file: "ch-7.9-protocol-features.md"
+    pdf_pages: "228-228"
+    printed_pages: "206-206"
+    tables: 1
+    tables_verified: true
+  - section: "7.9.1-7.9.4"
+    file: "ch-7.9.1-7.9.4-n-pdu-composition-feature.md"
+    pdf_pages: "228-230"
+    printed_pages: "206-208"
+    tables: 1
+    tables_verified: true
+  - section: "7.10-7.14"
+    file: "ch-7.10-7.14-packet-transmission.md"
+    pdf_pages: "230-233"
+    printed_pages: "208-211"
+    tables: 3
+    tables_verified: true
+  - section: "8"
+    file: "ch-8-transport-layer-l4.md"
+    pdf_pages: "233-233"
+    printed_pages: "211-211"
+    tables: 0
+    tables_verified: true
+  - section: "8.1-8.8"
+    file: "ch-8.1-8.8-transport-layer-service-functionality-and-features.md"
+    pdf_pages: "233-237"
+    printed_pages: "211-215"
+    tables: 0
+    tables_verified: true
+  - section: "8.8.1"
+    file: "ch-8.8.1-data-transfer-primitives.md"
+    pdf_pages: "237-242"
+    printed_pages: "215-220"
+    tables: 2
+    tables_verified: true
+  - section: "8.9"
+    file: "ch-8.9-t-lm-sap.md"
+    pdf_pages: "242-242"
+    printed_pages: "220-220"
+    tables: 0
+    tables_verified: true
+  - section: "8.9.1"
+    file: "ch-8.9.1-configuration-primitives.md"
+    pdf_pages: "242-247"
+    printed_pages: "220-225"
+    tables: 4
+    tables_verified: true
+  - section: "8.9.2"
+    file: "ch-8.9.2-control-primitives.md"
+    pdf_pages: "247-251"
+    printed_pages: "225-229"
+    tables: 2
+    tables_verified: true
+  - section: "8.9.3"
+    file: "ch-8.9.3-status-primitives.md"
+    pdf_pages: "251-253"
+    printed_pages: "229-231"
+    tables: 3
+    tables_verified: true
+  - section: "8.10"
+    file: "ch-8.10-structure-and-encoding-of-transport-protocol-data-units.md"
+    pdf_pages: "253-253"
+    printed_pages: "231-231"
+    tables: 0
+    tables_verified: true
+  - section: "8.10.1"
+    file: "ch-8.10.1-data-t-pdus.md"
+    pdf_pages: "253-254"
+    printed_pages: "231-232"
+    tables: 2
+    tables_verified: true
+  - section: "8.10.2"
+    file: "ch-8.10.2-t-pdu-fields.md"
+    pdf_pages: "254-256"
+    printed_pages: "232-234"
+    tables: 6
+    tables_verified: true
+  - section: "8.10.3-8.10.9"
+    file: "ch-8.10.3-8.10.9-connection-management-feature.md"
+    pdf_pages: "256-260"
+    printed_pages: "234-238"
+    tables: 1
+    tables_verified: true
+  - section: "8.10.10"
+    file: "ch-8.10.10-explicit-flow-control-features.md"
+    pdf_pages: "260-267"
+    printed_pages: "238-245"
+    tables: 3
+    tables_verified: true
+  - section: "8.10.11-8.10.13"
+    file: "ch-8.10.11-8.10.13-cport-safety-valve.md"
+    pdf_pages: "267-268"
+    printed_pages: "245-246"
+    tables: 0
+    tables_verified: true
+  - section: "8.11-8.14"
+    file: "ch-8.11-8.14-segment-transmission.md"
+    pdf_pages: "268-271"
+    printed_pages: "246-249"
+    tables: 1
+    tables_verified: true
+  - section: "8.14.1-8.14.2"
+    file: "ch-8.14.1-8.14.2-algorithm-for-discovering-the-test-feature-instances-in-a-dut-informative.md"
+    pdf_pages: "271-272"
+    printed_pages: "249-250"
+    tables: 1
+    tables_verified: true
+  - section: "8.14.3"
+    file: "ch-8.14.3-traffic-generator-tstsrc.md"
+    pdf_pages: "272-275"
+    printed_pages: "250-253"
+    tables: 2
+    tables_verified: true
+  - section: "8.14.4"
+    file: "ch-8.14.4-traffic-analyzer-tstdst.md"
+    pdf_pages: "275-280"
+    printed_pages: "253-258"
+    tables: 2
+    tables_verified: true
+  - section: "8.15"
+    file: "ch-8.15-transport-layer-and-network-layer-interaction.md"
+    pdf_pages: "280-281"
+    printed_pages: "258-259"
+    tables: 0
+    tables_verified: true
+  - section: "8.16"
+    file: "ch-8.16-management-information-base-and-protocol-constants.md"
+    pdf_pages: "281-285"
+    printed_pages: "259-263"
+    tables: 5
+    tables_verified: true
+  - section: "9"
+    file: "ch-9-device-management-entity-dme.md"
+    pdf_pages: "285-286"
+    printed_pages: "263-264"
+    tables: 0
+    tables_verified: true
+  - section: "9.1-9.2"
+    file: "ch-9.1-9.2-dme-control.md"
+    pdf_pages: "286-286"
+    printed_pages: "264-264"
+    tables: 0
+    tables_verified: true
+  - section: "9.2.1-9.2.2"
+    file: "ch-9.2.1-9.2.2-attributes.md"
+    pdf_pages: "286-287"
+    printed_pages: "264-265"
+    tables: 1
+    tables_verified: true
+  - section: "9.3"
+    file: "ch-9.3-dme-service-functionality-and-features.md"
+    pdf_pages: "287-287"
+    printed_pages: "265-265"
+    tables: 1
+    tables_verified: true
+  - section: "9.3.1-9.3.3"
+    file: "ch-9.3.1-9.3.3-unipro-cold-reset.md"
+    pdf_pages: "287-288"
+    printed_pages: "265-266"
+    tables: 1
+    tables_verified: true
+  - section: "9.4-9.5"
+    file: "ch-9.4-9.5-initializing-unipro-attributes-after-reset.md"
+    pdf_pages: "288-289"
+    printed_pages: "266-267"
+    tables: 0
+    tables_verified: true
+  - section: "9.5.1-9.5.2"
+    file: "ch-9.5.1-9.5.2-entering-hibernate.md"
+    pdf_pages: "289-292"
+    printed_pages: "267-270"
+    tables: 4
+    tables_verified: true
+  - section: "9.5.3"
+    file: "ch-9.5.3-failing-to-enter-or-exit-hibernate.md"
+    pdf_pages: "292-293"
+    printed_pages: "270-271"
+    tables: 2
+    tables_verified: true
+  - section: "9.6"
+    file: "ch-9.6-dme-power-mode-change.md"
+    pdf_pages: "293-293"
+    printed_pages: "271-271"
+    tables: 0
+    tables_verified: true
+  - section: "9.6.1-9.6.3"
+    file: "ch-9.6.1-9.6.3-issuing-the-request.md"
+    pdf_pages: "293-294"
+    printed_pages: "271-272"
+    tables: 0
+    tables_verified: true
+  - section: "9.7-9.8"
+    file: "ch-9.7-9.8-features-assumed-from-other-layers.md"
+    pdf_pages: "294-295"
+    printed_pages: "272-273"
+    tables: 0
+    tables_verified: true
+  - section: "9.8.1"
+    file: "ch-9.8.1-configuration-primitives.md"
+    pdf_pages: "295-301"
+    printed_pages: "273-279"
+    tables: 3
+    tables_verified: true
+  - section: "9.8.2"
+    file: "ch-9.8.2-control-primitives.md"
+    pdf_pages: "301-314"
+    printed_pages: "279-292"
+    tables: 4
+    tables_verified: true
+  - section: "9.9-9.10"
+    file: "ch-9.9-9.10-unipro-versioning.md"
+    pdf_pages: "314-317"
+    printed_pages: "292-295"
+    tables: 2
+    tables_verified: true
+  - section: "9.11"
+    file: "ch-9.11-reset-and-boot-procedures.md"
+    pdf_pages: "317-317"
+    printed_pages: "295-295"
+    tables: 0
+    tables_verified: true
+  - section: "9.11.1-9.11.3"
+    file: "ch-9.11.1-9.11.3-reset-procedure.md"
+    pdf_pages: "317-321"
+    printed_pages: "295-299"
+    tables: 3
+    tables_verified: true
+  - section: "9.12-9.13"
+    file: "ch-9.12-9.13-dme-ddb-l1.md"
+    pdf_pages: "321-322"
+    printed_pages: "299-300"
+    tables: 1
+    tables_verified: true
+  - section: "9.13.1-9.13.3"
+    file: "ch-9.13.1-9.13.3-pa-init-monitoring.md"
+    pdf_pages: "322-324"
+    printed_pages: "300-302"
+    tables: 0
+    tables_verified: true
+  - section: "9.14"
+    file: "ch-9.14-dme-attributes-for-qos-measurement.md"
+    pdf_pages: "324-327"
+    printed_pages: "302-305"
+    tables: 2
+    tables_verified: true
+  - section: "Annex A"
+    file: "ch-Annex A-annex-a-lane-management-and-link-errors.md"
+    pdf_pages: "327-328"
+    printed_pages: "305-306"
+    tables: 3
+    tables_verified: true
+  - section: "A.1"
+    file: "ch-A.1-powermode-change.md"
+    pdf_pages: "328-335"
+    printed_pages: "306-313"
+    tables: 26
+    tables_verified: true
+  - section: "A.2"
+    file: "ch-A.2-hibernate.md"
+    pdf_pages: "335-337"
+    printed_pages: "313-315"
+    tables: 6
+    tables_verified: true
+  - section: "Annex B"
+    file: "ch-Annex B-annex-b-data-link-layer-informative.md"
+    pdf_pages: "337-337"
+    printed_pages: "315-315"
+    tables: 1
+    tables_verified: true
+  - section: "B.1"
+    file: "ch-B.1-reliability-scenarios.md"
+    pdf_pages: "337-337"
+    printed_pages: "315-315"
+    tables: 1
+    tables_verified: true
+  - section: "B.1.1"
+    file: "ch-B.1.1-timeout-mechanism.md"
+    pdf_pages: "337-340"
+    printed_pages: "315-318"
+    tables: 2
+    tables_verified: true
+  - section: "B.1.2"
+    file: "ch-B.1.2-retransmission-mechanism.md"
+    pdf_pages: "340-349"
+    printed_pages: "318-327"
+    tables: 12
+    tables_verified: true
+  - section: "B.2"
+    file: "ch-B.2-preemption-scenarios.md"
+    pdf_pages: "349-349"
+    printed_pages: "327-327"
+    tables: 6
+    tables_verified: true
+  - section: "B.2.1"
+    file: "ch-B.2.1-forward-link.md"
+    pdf_pages: "349-350"
+    printed_pages: "327-328"
+    tables: 9
+    tables_verified: true
+  - section: "B.2.2"
+    file: "ch-B.2.2-reverse-link.md"
+    pdf_pages: "350-354"
+    printed_pages: "328-332"
+    tables: 15
+    tables_verified: true
+  - section: "B.3"
+    file: "ch-B.3-ccitt-crc-16-example.md"
+    pdf_pages: "354-355"
+    printed_pages: "332-333"
+    tables: 1
+    tables_verified: true
+  - section: "Annex C"
+    file: "ch-Annex C-annex-c-sap-primitive-formalism-informative.md"
+    pdf_pages: "355-356"
+    printed_pages: "333-334"
+    tables: 0
+    tables_verified: true
+  - section: "C.1"
+    file: "ch-C.1-additional-sap-primitives.md"
+    pdf_pages: "356-359"
+    printed_pages: "334-337"
+    tables: 0
+    tables_verified: true
+  - section: "Annex D"
+    file: "ch-Annex D-annex-d-cport-signal-interface-informative.md"
+    pdf_pages: "359-360"
+    printed_pages: "337-338"
+    tables: 0
+    tables_verified: true
+  - section: "D.1"
+    file: "ch-D.1-multiplexed-cport-signal-interface.md"
+    pdf_pages: "360-361"
+    printed_pages: "338-339"
+    tables: 0
+    tables_verified: true
+  - section: "D.1.1"
+    file: "ch-D.1.1-signal-definition.md"
+    pdf_pages: "361-368"
+    printed_pages: "339-346"
+    tables: 6
+    tables_verified: true
+  - section: "D.1.2"
+    file: "ch-D.1.2-timing-diagrams.md"
+    pdf_pages: "368-372"
+    printed_pages: "346-350"
+    tables: 0
+    tables_verified: true
+  - section: "D.2"
+    file: "ch-D.2-non-multiplexed-cport-signal-interface.md"
+    pdf_pages: "372-372"
+    printed_pages: "350-350"
+    tables: 0
+    tables_verified: true
+  - section: "D.2.1"
+    file: "ch-D.2.1-signal-definition.md"
+    pdf_pages: "372-378"
+    printed_pages: "350-356"
+    tables: 4
+    tables_verified: true
+  - section: "D.2.2"
+    file: "ch-D.2.2-timing-diagrams.md"
+    pdf_pages: "378-381"
+    printed_pages: "356-359"
+    tables: 0
+    tables_verified: true
+  - section: "Annex E"
+    file: "ch-Annex E-annex-e-options-and-tunable-parameters-informative.md"
+    pdf_pages: "381-381"
+    printed_pages: "359-359"
+    tables: 0
+    tables_verified: true
+  - section: "E.1"
+    file: "ch-E.1-phy-adapter-layer-l1-5.md"
+    pdf_pages: "381-381"
+    printed_pages: "359-359"
+    tables: 0
+    tables_verified: true
+  - section: "E.1.1-E.1.2"
+    file: "ch-E.1.1-E.1.2-access-to-attributes-of-a-peer-device.md"
+    pdf_pages: "381-381"
+    printed_pages: "359-359"
+    tables: 0
+    tables_verified: true
+  - section: "E.2"
+    file: "ch-E.2-data-link-layer-l2.md"
+    pdf_pages: "381-381"
+    printed_pages: "359-359"
+    tables: 0
+    tables_verified: true
+  - section: "E.2.1-E.2.2"
+    file: "ch-E.2.1-E.2.2-supported-traffic-classes.md"
+    pdf_pages: "381-382"
+    printed_pages: "359-360"
+    tables: 0
+    tables_verified: true
+  - section: "E.2.3-E.2.4"
+    file: "ch-E.2.3-E.2.4-maximum-supported-frame-size.md"
+    pdf_pages: "382-382"
+    printed_pages: "360-360"
+    tables: 0
+    tables_verified: true
+  - section: "E.3"
+    file: "ch-E.3-network-layer-l3.md"
+    pdf_pages: "382-382"
+    printed_pages: "360-360"
+    tables: 0
+    tables_verified: true
+  - section: "E.3.1"
+    file: "ch-E.3.1-maximum-supported-packet-size.md"
+    pdf_pages: "382-382"
+    printed_pages: "360-360"
+    tables: 0
+    tables_verified: true
+  - section: "E.4"
+    file: "ch-E.4-transport-layer-l4.md"
+    pdf_pages: "382-382"
+    printed_pages: "360-360"
+    tables: 0
+    tables_verified: true
+  - section: "E.4.1-E.4.2"
+    file: "ch-E.4.1-E.4.2-number-of-cports.md"
+    pdf_pages: "382-383"
+    printed_pages: "360-361"
+    tables: 0
+    tables_verified: true
+  - section: "E.4.3-E.4.4"
+    file: "ch-E.4.3-E.4.4-cport-arbitration-algorithm.md"
+    pdf_pages: "383-383"
+    printed_pages: "361-361"
+    tables: 0
+    tables_verified: true
+  - section: "E.4.5"
+    file: "ch-E.4.5-static-connections.md"
+    pdf_pages: "383-383"
+    printed_pages: "361-361"
+    tables: 0
+    tables_verified: true
+  - section: "E.5"
+    file: "ch-E.5-device-management-entity.md"
+    pdf_pages: "383-383"
+    printed_pages: "361-361"
+    tables: 0
+    tables_verified: true
+  - section: "E.5.1-E.5.3"
+    file: "ch-E.5.1-E.5.3-powering-on-or-off-the-unipro-stack.md"
+    pdf_pages: "383-383"
+    printed_pages: "361-361"
+    tables: 0
+    tables_verified: true
+  - section: "E.6"
+    file: "ch-E.6-static-configuration-of-a-unipro-device.md"
+    pdf_pages: "383-385"
+    printed_pages: "361-363"
+    tables: 0
+    tables_verified: true
+  - section: "Annex F-G"
+    file: "ch-Annex F-G-annex-f-recommended-pre-condition-messages-for-hibernate-entry-and-exit-informative.md"
+    pdf_pages: "385-388"
+    printed_pages: "363-366"
+    tables: 1
+    tables_verified: true
+
+chapters_skipped: []
+
+figures_total: 151
+figures_described: 151
+figures_human_verified: 17    # Figure 44, 45, 46, 47, 48, 50, 51, 52, 105, 116（核心状态机/消息序列图，依正文 §5.7.10/§5.7.12/§5.7.13/§9.10 与 Table 105）、100, 101, 102, 103（Hibernate 进入/退出流程，依 §9.5.1-§9.5.2）、106, 107, 108（Boot 流程，依 §9.11.2）
+
+verification:
+  sections_in_scope: "266/266 covered"
+  yaml_filename_h1_consistency: "163/163"
+  keywords_greppable: "hit (PA_PWRMode, DME_LINKSTARTUP, PACP_PWR_req, DL_, T_PDU, AFC, NAC)"
+  tables_line_verified: ["69", "43", "22", "17", "102"]
+  figures_described: "151/151"
+  no_silent_loss: "12354 PDF text lines over 366 pages, 0 not found in the corpus (419 front-matter lines excluded)"
+  checks_script: ".work/check_spec.py"
+  result: "ALL PASS"
+
+known_issues:
+  - "VERSION MISMATCH (must be declared when answering): this corpus is UniPro v1.8, which pairs with UFS 3.1. The skill's default device corpus is JESD220G (UFS 4.1), whose link layer is UniPro 2.0. Link-layer behaviour read from this corpus (LinkStartup, PACP power negotiation, DL retransmission) must not be stated as UFS 4.1 behaviour without a 【待确认】 marker."
+  - "UniPro numbers figures and tables globally (Figure 1..N, Table 1..N) with no chapter prefix; always cite the spec short name together with the number."
+  - "figures.md descriptions are machine-generated: each one is a verbatim transcription of the printed text inside the figure's bounding box. Arrow directions, branch conditions and timing order are NOT recoverable from the text layer, so an entry is trustworthy only after proofreading. Seventeen figures were proofread - core state machines / message-sequence charts 44, 45, 46, 47, 48, 50, 51, 52, 105, 116 and the Hibernate / Boot flows 100, 101, 102, 103, 106, 107, 108: each carries a per-row source citation (section or table number) and the body text takes precedence over the drawing (Figure 105's type was also corrected from 框图 to 状态机). All other entries remain 未校对 and their transition semantics are treated as 【待确认】. Note: the Hibernate / Boot flows were checked against the body's prose step descriptions (§9.5.1, §9.5.2, §9.11.2), which are not printed as a numbered list - their 人工校对 field therefore reads '依正文 §x.y 流程步骤核对' rather than '编号步骤核对'."
+  - "The 'Annex F' and 'Annex G' sections are merged into a single file (ch-Annex F-annex-f-guidance...), and the merged 'Annex F-G' range is the citation anchor for both."
+  - "Several annex pages are landscape; their figures were cropped on a page-relative margin box, so a drawing that bleeds to the page edge may lose a few pixels of its outer frame (text is unaffected)."

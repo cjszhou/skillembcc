@@ -1,0 +1,11 @@
+本目录用于存放 FA-2026-007 的原始日志或只读副本。
+
+本批次（FA-2026-007）转换自单份 PDF 报告
+`downloads/SM2754_BIC5_UnionMem_CardReader_TLC(ReadDisturb)_Table1(OverProgram)_W0803.pdf`，
+报告中未附带独立的日志文件（无 .log / .txt / .csv / 串口日志 / PA 抓包等），
+故仅保留空目录与说明。
+
+报告内的测试统计（Fail Rate 6/77、复现流程）、失效流程与根因/解决方案说明
+已转录至 `../case.md` 与 `../evidence/evidence-index.md`；
+报告未附 RMA log、UECC 计数或寄存器 dump，相关事实均以页级证据记录。
+如需补充原始日志，请放入本目录后按增量更新流程追加 Evidence ID。

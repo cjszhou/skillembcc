@@ -1,0 +1,441 @@
+spec: JESD223F
+spec_version: "UFSHCI 4.1"
+source_pdf: "JESD223F.pdf"
+source_pages: 124
+printed_offset: 10          # printed page = PDF page - 10
+converted_at: "2026-09-24"
+scope: "全文：Chapters 1-10 与 Annex A（主机控制器层：寄存器地图、UTRD/UTMRD、PRDT、MCQ、中断、Inline Crypto）"
+tool: "pymupdf 1.28.2 (text layer + find_tables lines_strict)"
+preprocessing: >
+  Same diagonal 'ramaxel' watermark as JESD220G (text colour 0xD0D0D0); removed
+  the same way into .work/JESD223F.clean.pdf, keeping ruling lines, images and
+  the embedded TOC.
+
+chapters_converted:
+  - section: "1-3"
+    file: "ch-1-3-scope.md"
+    pdf_pages: "11-12"
+    printed_pages: "1-2"
+    tables: 0
+    tables_verified: true
+  - section: "3.1-3.3"
+    file: "ch-3.1-3.3-acronyms.md"
+    pdf_pages: "12-15"
+    printed_pages: "2-5"
+    tables: 0
+    tables_verified: true
+  - section: "4"
+    file: "ch-4-architectural-overview.md"
+    pdf_pages: "15-15"
+    printed_pages: "5-5"
+    tables: 0
+    tables_verified: true
+  - section: "4.1-4.3"
+    file: "ch-4.1-4.3-outside-of-scope.md"
+    pdf_pages: "15-19"
+    printed_pages: "5-9"
+    tables: 1
+    tables_verified: true
+  - section: "4.4"
+    file: "ch-4.4-multi-circular-queue-for-ufshci4-0.md"
+    pdf_pages: "19-20"
+    printed_pages: "9-10"
+    tables: 0
+    tables_verified: true
+  - section: "4.4.1-4.4.6"
+    file: "ch-4.4.1-4.4.6-multi-circular-queue-mcq-definition.md"
+    pdf_pages: "20-26"
+    printed_pages: "10-16"
+    tables: 0
+    tables_verified: true
+  - section: "4.4.7"
+    file: "ch-4.4.7-informative-task-management-in-mcq-mode.md"
+    pdf_pages: "26-28"
+    printed_pages: "16-18"
+    tables: 0
+    tables_verified: true
+  - section: "5"
+    file: "ch-5-ufs-host-controller-register-interface.md"
+    pdf_pages: "28-28"
+    printed_pages: "18-18"
+    tables: 0
+    tables_verified: true
+  - section: "5.1"
+    file: "ch-5.1-register-map.md"
+    pdf_pages: "28-31"
+    printed_pages: "18-21"
+    tables: 2
+    tables_verified: true
+  - section: "5.2"
+    file: "ch-5.2-host-controller-capabilities-registers.md"
+    pdf_pages: "31-31"
+    printed_pages: "21-21"
+    tables: 0
+    tables_verified: true
+  - section: "5.2.1-5.2.5"
+    file: "ch-5.2.1-5.2.5-offset-00h-cap-controller-capabilities.md"
+    pdf_pages: "31-36"
+    printed_pages: "21-26"
+    tables: 5
+    tables_verified: true
+  - section: "5.2.6-5.2.7"
+    file: "ch-5.2.6-5.2.7-offset-14h-hcmid-host-controller-identification-descriptor-manufacturer-id.md"
+    pdf_pages: "36-38"
+    printed_pages: "26-28"
+    tables: 2
+    tables_verified: true
+  - section: "5.3"
+    file: "ch-5.3-operation-and-runtime-registers.md"
+    pdf_pages: "38-38"
+    printed_pages: "28-28"
+    tables: 0
+    tables_verified: true
+  - section: "5.3.1-5.3.2"
+    file: "ch-5.3.1-5.3.2-offset-20h-is-interrupt-status.md"
+    pdf_pages: "38-42"
+    printed_pages: "28-32"
+    tables: 3
+    tables_verified: true
+  - section: "5.3.3-5.3.5"
+    file: "ch-5.3.3-5.3.5-offset-2ch-hcsext-host-controller-status-extended.md"
+    pdf_pages: "42-45"
+    printed_pages: "32-35"
+    tables: 8
+    tables_verified: true
+  - section: "5.3.6-5.3.7"
+    file: "ch-5.3.6-5.3.7-offset-38h-uecpa-host-uic-error-code-phy-adapter-layer.md"
+    pdf_pages: "45-46"
+    printed_pages: "35-36"
+    tables: 6
+    tables_verified: true
+  - section: "5.3.8-5.3.9"
+    file: "ch-5.3.8-5.3.9-offset-40h-uecn-host-uic-error-code-network-layer.md"
+    pdf_pages: "46-47"
+    printed_pages: "36-37"
+    tables: 6
+    tables_verified: true
+  - section: "5.3.10-5.3.11"
+    file: "ch-5.3.10-5.3.11-offset-48h-uecdme-host-uic-error-code.md"
+    pdf_pages: "47-49"
+    printed_pages: "37-39"
+    tables: 7
+    tables_verified: true
+  - section: "5.4.1-5.4.6"
+    file: "ch-5.4.1-5.4.6-offset-50h-utrlba-utp-transfer-request-list-base-address.md"
+    pdf_pages: "49-52"
+    printed_pages: "39-42"
+    tables: 6
+    tables_verified: true
+  - section: "5.5.1-5.5.5"
+    file: "ch-5.5.1-5.5.5-offset-70h-utmrlba-utp-task-management-request-list-base-address.md"
+    pdf_pages: "52-54"
+    printed_pages: "42-44"
+    tables: 5
+    tables_verified: true
+  - section: "5.6.1-5.6.2"
+    file: "ch-5.6.1-5.6.2-offset-90h-uiccmd-uic-command.md"
+    pdf_pages: "54-56"
+    printed_pages: "44-46"
+    tables: 7
+    tables_verified: true
+  - section: "5.6.3-5.6.4"
+    file: "ch-5.6.3-5.6.4-offset-98h-uiccmdarg2-uic-command-argument-2.md"
+    pdf_pages: "56-57"
+    printed_pages: "46-47"
+    tables: 6
+    tables_verified: true
+  - section: "5.6.5"
+    file: "ch-5.6.5-attributes-for-local-l2-timers.md"
+    pdf_pages: "57-58"
+    printed_pages: "47-48"
+    tables: 2
+    tables_verified: true
+  - section: "5.7.1"
+    file: "ch-5.7.1-offset-c0h-to-ffh-vs-vendor-specific.md"
+    pdf_pages: "58-58"
+    printed_pages: "48-48"
+    tables: 0
+    tables_verified: true
+  - section: "5.8.1-5.8.3"
+    file: "ch-5.8.1-5.8.3-offset-100h-ccap-crypto-capability.md"
+    pdf_pages: "58-62"
+    printed_pages: "48-52"
+    tables: 6
+    tables_verified: true
+  - section: "5.9.1-5.9.3"
+    file: "ch-5.9.1-5.9.3-offset-300h-global-config-register.md"
+    pdf_pages: "62-64"
+    printed_pages: "52-54"
+    tables: 4
+    tables_verified: true
+  - section: "5.9.4"
+    file: "ch-5.9.4-submission-queues-sq-configuration-registers.md"
+    pdf_pages: "64-68"
+    printed_pages: "54-58"
+    tables: 9
+    tables_verified: true
+  - section: "5.9.5"
+    file: "ch-5.9.5-completion-queues-cq-configuration-registers.md"
+    pdf_pages: "68-71"
+    printed_pages: "58-61"
+    tables: 8
+    tables_verified: true
+  - section: "5.9.6"
+    file: "ch-5.9.6-operation-and-runtime-registers-submission-queues-and-completion-queues.md"
+    pdf_pages: "71-79"
+    printed_pages: "61-69"
+    tables: 14
+    tables_verified: true
+  - section: "6"
+    file: "ch-6-data-structures.md"
+    pdf_pages: "79-79"
+    printed_pages: "69-69"
+    tables: 0
+    tables_verified: true
+  - section: "6.1"
+    file: "ch-6.1-legacy-single-doorbell-mode-utp-transfer-request-list.md"
+    pdf_pages: "79-79"
+    printed_pages: "69-69"
+    tables: 0
+    tables_verified: true
+  - section: "6.1.1"
+    file: "ch-6.1.1-utp-transfer-request-descriptor.md"
+    pdf_pages: "79-84"
+    printed_pages: "69-74"
+    tables: 14
+    tables_verified: true
+  - section: "6.1.2"
+    file: "ch-6.1.2-utp-command-descriptor.md"
+    pdf_pages: "84-87"
+    printed_pages: "74-77"
+    tables: 4
+    tables_verified: true
+  - section: "6.2"
+    file: "ch-6.2-multi-queue-mcq-mode-submission-queue-sq-completion-queue-cq.md"
+    pdf_pages: "87-87"
+    printed_pages: "77-77"
+    tables: 0
+    tables_verified: true
+  - section: "6.2.1"
+    file: "ch-6.2.1-submission-queue-sq.md"
+    pdf_pages: "87-87"
+    printed_pages: "77-77"
+    tables: 0
+    tables_verified: true
+  - section: "6.2.2"
+    file: "ch-6.2.2-completion-queue-cq.md"
+    pdf_pages: "87-89"
+    printed_pages: "77-79"
+    tables: 8
+    tables_verified: true
+  - section: "6.3"
+    file: "ch-6.3-utp-task-management-request-list.md"
+    pdf_pages: "89-89"
+    printed_pages: "79-79"
+    tables: 0
+    tables_verified: true
+  - section: "6.3.1"
+    file: "ch-6.3.1-utp-task-management-request-descriptor.md"
+    pdf_pages: "89-91"
+    printed_pages: "79-81"
+    tables: 4
+    tables_verified: true
+  - section: "6.4"
+    file: "ch-6.4-key-organization-for-cryptographic-algorithms.md"
+    pdf_pages: "91-91"
+    printed_pages: "81-81"
+    tables: 0
+    tables_verified: true
+  - section: "6.4.1"
+    file: "ch-6.4.1-aes-xts.md"
+    pdf_pages: "91-93"
+    printed_pages: "81-83"
+    tables: 3
+    tables_verified: true
+  - section: "6.4.2-6.4.3"
+    file: "ch-6.4.2-6.4.3-microsoft-bitlockertm-aes-cbc.md"
+    pdf_pages: "93-95"
+    printed_pages: "83-85"
+    tables: 4
+    tables_verified: true
+  - section: "6.4.4"
+    file: "ch-6.4.4-essiv-aes-cbc.md"
+    pdf_pages: "95-95"
+    printed_pages: "85-85"
+    tables: 0
+    tables_verified: true
+  - section: "7"
+    file: "ch-7-theory-of-operation.md"
+    pdf_pages: "95-96"
+    printed_pages: "85-86"
+    tables: 0
+    tables_verified: true
+  - section: "7.1.1-7.1.3"
+    file: "ch-7.1.1-7.1.3-host-controller-initialization.md"
+    pdf_pages: "96-99"
+    printed_pages: "86-89"
+    tables: 0
+    tables_verified: true
+  - section: "7.2"
+    file: "ch-7.2-data-transfer-operation.md"
+    pdf_pages: "99-99"
+    printed_pages: "89-89"
+    tables: 0
+    tables_verified: true
+  - section: "7.2.1"
+    file: "ch-7.2.1-basic-steps-when-building-a-utp-transfer-request.md"
+    pdf_pages: "99-100"
+    printed_pages: "89-90"
+    tables: 0
+    tables_verified: true
+  - section: "7.2.2"
+    file: "ch-7.2.2-upiu-processing.md"
+    pdf_pages: "100-103"
+    printed_pages: "90-93"
+    tables: 5
+    tables_verified: true
+  - section: "7.2.3"
+    file: "ch-7.2.3-processing-utp-transfer-request-completion.md"
+    pdf_pages: "103-105"
+    printed_pages: "93-95"
+    tables: 0
+    tables_verified: true
+  - section: "7.3"
+    file: "ch-7.3-task-management-function.md"
+    pdf_pages: "105-105"
+    printed_pages: "95-95"
+    tables: 0
+    tables_verified: true
+  - section: "7.3.1-7.3.2"
+    file: "ch-7.3.1-7.3.2-basic-steps-when-building-a-utp-task-management-request.md"
+    pdf_pages: "105-106"
+    printed_pages: "95-96"
+    tables: 0
+    tables_verified: true
+  - section: "7.4"
+    file: "ch-7.4-uic-power-mode-change.md"
+    pdf_pages: "106-107"
+    printed_pages: "96-97"
+    tables: 0
+    tables_verified: true
+  - section: "7.4.1"
+    file: "ch-7.4.1-adapt.md"
+    pdf_pages: "107-108"
+    printed_pages: "97-98"
+    tables: 0
+    tables_verified: true
+  - section: "7.5.1-7.5.3"
+    file: "ch-7.5.1-7.5.3-command-processing-order.md"
+    pdf_pages: "108-110"
+    printed_pages: "98-100"
+    tables: 0
+    tables_verified: true
+  - section: "8"
+    file: "ch-8-error-reporting-and-handling.md"
+    pdf_pages: "110-110"
+    printed_pages: "100-100"
+    tables: 0
+    tables_verified: true
+  - section: "8.1.1-8.1.7"
+    file: "ch-8.1.1-8.1.7-system-bus-error.md"
+    pdf_pages: "110-112"
+    printed_pages: "100-102"
+    tables: 0
+    tables_verified: true
+  - section: "8.2.1-8.2.7"
+    file: "ch-8.2.1-8.2.7-system-bus-error-handling.md"
+    pdf_pages: "112-115"
+    printed_pages: "102-105"
+    tables: 0
+    tables_verified: true
+  - section: "9"
+    file: "ch-9-informative-encryption-engine-details.md"
+    pdf_pages: "115-115"
+    printed_pages: "105-105"
+    tables: 0
+    tables_verified: true
+  - section: "9.1.1-9.1.3"
+    file: "ch-9.1.1-9.1.3-overview.md"
+    pdf_pages: "115-116"
+    printed_pages: "105-106"
+    tables: 0
+    tables_verified: true
+  - section: "9.2.1-9.2.6"
+    file: "ch-9.2.1-9.2.6-background.md"
+    pdf_pages: "116-118"
+    printed_pages: "106-108"
+    tables: 0
+    tables_verified: true
+  - section: "9.3.1"
+    file: "ch-9.3.1-overview.md"
+    pdf_pages: "118-119"
+    printed_pages: "108-109"
+    tables: 0
+    tables_verified: true
+  - section: "9.4.1-9.4.4"
+    file: "ch-9.4.1-9.4.4-background.md"
+    pdf_pages: "119-119"
+    printed_pages: "109-109"
+    tables: 0
+    tables_verified: true
+  - section: "9.4.5"
+    file: "ch-9.4.5-encryption-decryption.md"
+    pdf_pages: "119-120"
+    printed_pages: "109-110"
+    tables: 0
+    tables_verified: true
+  - section: "Annex A"
+    file: "ch-Annex A-annex-a-informative-differences-between-revisions.md"
+    pdf_pages: "120-124"
+    printed_pages: "110-114"
+    tables: 0
+    tables_verified: true
+
+chapters_skipped:
+  - section: "5.4"
+    reason: "no body of its own (heading-only section)"
+  - section: "5.5"
+    reason: "no body of its own (heading-only section)"
+  - section: "5.6"
+    reason: "no body of its own (heading-only section)"
+  - section: "5.7"
+    reason: "no body of its own (heading-only section)"
+  - section: "5.8"
+    reason: "no body of its own (heading-only section)"
+  - section: "5.9"
+    reason: "no body of its own (heading-only section)"
+  - section: "7.1"
+    reason: "no body of its own (heading-only section)"
+  - section: "7.5"
+    reason: "no body of its own (heading-only section)"
+  - section: "8.1"
+    reason: "no body of its own (heading-only section)"
+  - section: "8.2"
+    reason: "no body of its own (heading-only section)"
+  - section: "9.1"
+    reason: "no body of its own (heading-only section)"
+  - section: "9.2"
+    reason: "no body of its own (heading-only section)"
+  - section: "9.3"
+    reason: "no body of its own (heading-only section)"
+  - section: "9.4"
+    reason: "no body of its own (heading-only section)"
+
+figures_total: 31
+figures_described: 31
+figures_human_verified: 4      # Figure 5、6（Multi-Circular Queue Flow —— 同一流程的两张不同子图，依 §4.4.5 编号步骤与图内 ①-⑧ / 1-7 标注；5 为多核数据流视图，6 为单核通用命令处理流程）、8（Command Abort Flow in MCQ Mode，依 §4.4.6）、23（Host Controller Link Startup Sequence，依 §7.1.1）
+
+verification:
+  sections_in_scope: "142/142 covered"
+  yaml_filename_h1_consistency: "63/63"
+  keywords_greppable: "hit (UTRLDBR, OCS, UTRD, PRDT, MCQ)"
+  tables_line_verified: ["1", "2", "3", "4", "5"]
+  figures_described: "31/31"
+  no_silent_loss: "4498 PDF text lines over 114 pages, 0 not found in the corpus (3 front-matter lines excluded)"
+  checks_script: ".work/check_spec.py"
+  result: "ALL PASS"
+
+known_issues:
+  - "Register-map tables (CAP, IS, IE, HCS, UTRLBA, ...) are printed without a caption; they are recognised as one table per page by their ruling-line grid and repeated header row, not by a table number. A few tables therefore carry no 'Table N' anchor - cite the section instead."
+  - "figures.md descriptions are machine-generated: each one is a verbatim transcription of the printed text inside the figure's bounding box. Arrow directions and timing order are NOT recoverable from the text layer, so an entry is trustworthy only after proofreading. Four figures (5, 6, 8, 23) were proofread against the body's numbered steps or the drawing itself; each carries a per-row source citation. All other entries remain 未校对 and their arrow/timing semantics are treated as 【待确认】."
+  - "The source PDF carries the same diagonal 'ramaxel' watermark as JESD220G; all page references in this manifest point at the cleaned copy .work/JESD223F.clean.pdf, whose page numbering matches the original."

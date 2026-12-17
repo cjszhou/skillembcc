@@ -1,0 +1,12 @@
+本目录用于存放 FA-2026-006 的原始日志或只读副本。
+
+本案例由两份同一问题的不同版本 PDF 报告转换而来：
+- `downloads/SM2754BB1_UnionMem_OSC slow issue_X0718.pdf`（18 页）
+- `downloads/SM2754BB1_UnionMem_OSC slow issue_X0909.pdf`（16 页）
+
+两份报告均未附带独立的日志文件（无 .log / .txt / .csv / 串口日志 / PA 抓包等），
+故仅保留空目录与说明。
+
+报告内的测试数据（CP SPEC、efuse CP OSC 表、封装后量测表、Decap 后 OSC 表、
+SEM 量测值、WAT 与 BG 统计图）已转录至 `../case.md` 与 `../evidence/evidence-index.md`；
+如需补充原始日志，请放入本目录后按增量更新流程追加 Evidence ID。

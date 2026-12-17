@@ -1,0 +1,7 @@
+本案例无独立日志文件。
+
+报告内的 DMP log（PDF p10）、EC log（PDF p15）、Uart log（PDF p21）、PA 抓包（PDF p16/p18/p19）、
+示波器截图（PDF p8/p9/p14/p17）与逻辑分析仪抓包（PDF p12/p13）均为报告内图像/文本页证据，
+未单独导出为日志文件，统一以页级证据记录，来源页见 `../evidence/evidence-index.md`。
+
+原始 PDF 保留在 `downloads/`，未复制到本案例目录。

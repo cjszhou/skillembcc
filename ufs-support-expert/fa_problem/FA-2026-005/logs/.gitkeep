@@ -1,0 +1,10 @@
+本目录用于存放 FA-2026-005 的原始日志或只读副本。
+
+本批次（FA-2026-005）转换自单份 PDF 报告
+`downloads/SM2754BB1_H8_leakage_current_increase_20240730v1.pdf`，
+报告中未附带独立的日志文件（无 .log / .txt / .csv / 串口日志 / PA 抓包等），
+故仅保留空目录与说明。
+
+报告内的测试数据（规格对比、仿真数值、风险评估、附录箱线图）已转录至
+`../case.md` 与 `../evidence/evidence-index.md`；
+如需补充原始日志，请放入本目录后按增量更新流程追加 Evidence ID。

@@ -1,0 +1,35 @@
+case_id: "FA-2026-014"
+source_files:
+  - path: "downloads/WB_Performance_Drop_FA_report_Y1028.pdf"
+    type: "pdf"
+    pages: 9
+    size_bytes: 928984
+    sha256: "11e91619234a67ca3e2e115cbbe29eb6e34dc3e30804c7252eefd549516f6e17"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 9
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  images_preserved: 1
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 9
+hypothesis_count: 7
+
+known_issues:
+  - "报告页面内未出现任何日期，first_reported 记为 unknown；文件名含 Y1028、PDF 元数据创建时间为 2025-10-28，均非报告正文内容，未作为报告日期采用。"
+  - "报告未提供修复后的复测/验证记录：PDF p7 仅给出 Solution（修改 FW flow，使 LV2 resume 也被视为 HW reset 或 POR），无修复后 FW 版本、复测条件与 Pass/Fail 统计，因此根因状态保持 candidate，不得升级为 root-cause-verified。"
+  - "报告页脚机密标注为客户（模组厂A）专属，已按脱敏规则替换为「原报告标注：客户机密（已脱敏）」；PDF p2 的 Customer 字段已替换为「模组厂A」。"
+  - "PDF p4 的 PSA State 表为状态定义表，无 in/out/yield 结构，算术校验不适用；表中 Case1/Case2 的条件文字已按原文完整转录。"
+  - "Fail Rate 100%(2/2) 算术校验通过（2/2 = 100%）✓。"
+  - "报告未提供性能量化数据（掉速前后的 MB/s 或耗时）、寄存器完整 dump 与 bAvailableWBBufSize 的时间曲线；「fail 颗粒 bAvailableWBBufSize 最高只能到 0x01」为报告给出的寄存器观察值，未附原始寄存器截图。"
+  - "PDF p4 正文写作「loadcomplete mode (0x2)」，同页表格中对应状态写作「Loading Complete(0x2)」，两处用词不一致（按原文保留，未统一）。"
+  - "本案例无独立日志文件；报告内寄存器（bAvailableWBBufSize）与 PSA state 信息以页级证据记录，来源页见 evidence/evidence-index.md。"
+  - "报告未提供 UFS 协议版本、样品料号与数量明细、host 侧 PSA 配置流程文档，以及 enter/exit H8 的时序记录。"
+  - "正文【待确认】项：E001（封面无日期，first_reported 记为 unknown）、E009（结束页无分析内容）、case.md 中 PSA 状态用词不一致；均已在上面条目中说明，按原文保留。"

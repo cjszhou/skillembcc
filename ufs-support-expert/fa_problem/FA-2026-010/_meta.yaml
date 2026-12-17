@@ -1,0 +1,35 @@
+case_id: "FA-2026-010"
+source_files:
+  - path: "downloads/SM2754_BICS5_UnionMem_M5ShmooVCC_ROS_W0817.pdf"
+    type: "pdf"
+    pages: 7
+    size_bytes: 691269
+    sha256: "558eccc42c953b50187aaa3fe2114bda73653359896f3969e0894de0453dd972"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 7
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7]
+  images_preserved: 4
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 10
+hypothesis_count: 5
+
+known_issues:
+  - "报告封面水印标注的客户（模组厂B）与标题/正文所属客户（模组厂A）不一致，报告未说明，标【待确认】；正文统一写「模组厂A / 模组厂B（原文标注不一致）」。"
+  - "报告未提供修改后 FW 版本号，也未提供修改后重跑 Shmoo 电压压力测试的通过记录，故只能是候选根因，不能升级为 root-cause-verified。"
+  - "PDF p3/p4/p5/p6 的 VCC 时序图均为策略示意图（schematic），报告未标注是否为示波器实测波形，也未附 VCC 原始波形数据，标【待确认】。"
+  - "原文在同一页内混用 VRF 与 VFR（p3、p5 同时出现 \"VCC >= VRF period for 1.08us\" 与 \"VFR (The falling reference voltage)\"），报告未定义 VRF，按原文保留并标【待确认】。"
+  - "报告未给出 ROS 计数、IR drop 频率、VDET release 次数、VCC 跌落幅度等定量数据，也未给出 Shmoo 电压扫描范围与步进，无法量化复核。"
+  - "报告封面与正文均未标注日期；文件名日期代码为 W0817，PDF 元数据 creationDate 为 2023-08-17，两者一致但均非报告正文内容。"
+  - "本案例无独立日志文件（logs/ 仅保留 .gitkeep）；报告未附 PA/RMA log 或 FW log 页。"
+  - "原报告页面水印含客户名，已按登记表脱敏为「原报告标注：客户机密（已脱敏）」。"
+  - "本案例 tables_extracted=1 指 case.md 中由 p3/p5 文字要点汇总的「VDET 策略对照表」；原报告不含原生表格。"
+  - "source_files.path 与 source_report 按登记表模板保留原始文件名以便回查。"

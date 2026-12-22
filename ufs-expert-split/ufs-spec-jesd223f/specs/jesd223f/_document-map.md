@@ -1,0 +1,189 @@
+# JESD223F (UFSHCI 4.1) 全文目录索引
+
+> **拆分说明**：本文件保留全文目录（用于按章节号/页码定位）；本分片实际包含章节见 `_chunk-info.md`（共 63 个章节文件），未包含章节位于同规范其他分片 Skill。
+
+
+> 适配 UFS 4.1。规范短名：`JESD223F`｜语料子目录：`jesd223f/`（前缀为语料根目录，定位规则见 `ufs-support-expert` 的 `references/standards-qa.md`）。
+> 下方章节号与页码用于定位；实际检索用 `Grep` 在语料目录中以英文原词搜索，命中后 `Read` 打开对应章节文件。
+
+- 1 Scope — p11
+- Title Page — p1
+- Table of Contents — p5
+- 2 Normative References — p11
+- 3  Acronyms, Terms and Definitions, Keywords, and Conventions — p12
+  - 3.1 Acronyms — p12
+  - 3.2 Terms and Definitions — p12
+  - 3.3 Keywords — p13
+- 4  Architectural Overview — p15
+  - 4.1 Outside of Scope — p15
+  - 4.2  Interface Architecture — p16
+  - 4.3  Transfer Request Interface — p18
+  - 4.4 Multi-Circular Queue for UFSHCI4.0 — p19
+    - 4.4.1 Multi-Circular Queue (MCQ) Definition — p20
+    - 4.4.2 Submission Queue Definition — p21
+    - 4.4.3 Completion Queue Definition — p21
+    - 4.4.4 Multiple Queues — p21
+    - 4.4.5 Basic MCQ Flow — p22
+    - 4.4.6 (Informative) Processing Abort in MCQ Mode: An Implementation Example — p25
+    - 4.4.7 (Informative) Task Management in MCQ Mode — p26
+- 5 UFS Host Controller Register Interface — p28
+  - 5.1 Register Map — p28
+  - 5.2 Host Controller Capabilities Registers — p31
+    - 5.2.1 Offset 00h: CAP – Controller Capabilities — p31
+    - 5.2.2 Offset 04h: MCQCAP – Multi-Circular Queue Capability Register — p34
+    - 5.2.3 Offset 08h: VER – UFS Version — p35
+    - 5.2.4 Offset 0Ch: EXT_CAP – Extended Controller Capabilities — p35
+    - 5.2.5 Offset 10h: HCPID – Host Controller Identification Descriptor – Product ID — p35
+    - 5.2.6 Offset 14h: HCMID – Host Controller Identification Descriptor – Manufacturer ID — p36
+    - 5.2.7 Offset 18h: AHIT – Auto-Hibernate Idle Timer — p37
+  - 5.3 Operation and Runtime Registers — p38
+    - 5.3.1 Offset 20h: IS – Interrupt Status — p38
+    - 5.3.2 Offset 24h: IE – Interrupt Enable — p41
+    - 5.3.3 Offset 2Ch: HCSEXT – Host Controller Status Extended — p42
+    - 5.3.4 Offset 30h: HCS – Host Controller Status — p43
+    - 5.3.5 Offset 34h: HCE – Host Controller Enable — p45
+    - 5.3.6 Offset 38h: UECPA – Host UIC Error Code PHY Adapter Layer — p45
+    - 5.3.7 Offset 3Ch: UECDL – Host UIC Error Code Data Link Layer — p46
+    - 5.3.8 Offset 40h: UECN – Host UIC Error Code Network Layer — p46
+    - 5.3.9 Offset 44h: UECT – Host UIC Error Code Transport Layer — p47
+    - 5.3.10 Offset 48h: UECDME – Host UIC Error Code — p47
+    - 5.3.11 Offset 4Ch: UTRIACR – UTP Transfer Request Interrupt Aggregation Control Register — p48
+  - 5.4 UTP Transfer Request Registers — p49
+    - 5.4.1 Offset 50h: UTRLBA – UTP Transfer Request List Base Address — p49
+    - 5.4.2 Offset 54h: UTRLBAU – UTP Transfer Request List Base Address Upper 32-bits — p49
+    - 5.4.3 Offset 58h: UTRLDBR – UTP Transfer Request List DoorBell Register — p50
+    - 5.4.4 Offset 5Ch: UTRLCLR – UTP Transfer Request List CLear Register — p50
+    - 5.4.5 Offset 60h: UTRLRSR – UTP Transfer Request List Run Stop Register — p50
+    - 5.4.6 Offset 64h: UTRLCNR – UTP Transfer Request List Completion Notification Register — p51
+  - 5.5  UTP Task Management Registers — p52
+    - 5.5.1 Offset 70h: UTMRLBA – UTP Task Management Request List Base Address — p52
+    - 5.5.2 Offset 74h: UTMRLBAU – UTP Task Management Request List Base Address Upper 32-bits — p52
+    - 5.5.3 Offset 78h: UTMRLDBR – UTP Task Management Request List DoorBell Register — p52
+    - 5.5.4 Offset 7Ch: UTMRLCLR – UTP Task Management Request List CLear Register — p53
+    - 5.5.5 Offset 80h: UTMRLRSR – UTP Task Management Request List Run Stop Register — p53
+  - 5.6  UIC Command Registers — p54
+    - 5.6.1 Offset 90h: UICCMD – UIC Command — p54
+    - 5.6.2 Offset 94h: UICCMDARG1 – UIC Command Argument 1 — p55
+    - 5.6.3 Offset 98h: UICCMDARG2 – UIC Command Argument 2 — p56
+    - 5.6.4 Offset 9Ch: UICCMDARG3 – UIC Command Argument 3 — p57
+    - 5.6.5 Attributes for Local L2 Timers — p57
+  - 5.7 Vendor Specific Registers — p58
+    - 5.7.1 Offset C0h to FFh: VS – Vendor Specific — p58
+  - 5.8 Crypto Registers — p58
+    - 5.8.1 Offset 100h: CCAP – Crypto Capability — p58
+    - 5.8.2 x-CRYPTOCAP – Crypto Capability X — p59
+    - 5.8.3 x-CRYPTOCFG – Crypto Configuration X — p60
+  - 5.9 Config Register — p62
+    - 5.9.1 Offset 300h – Global Config Register — p62
+    - 5.9.2 Offset 380h – MCQueue Config Register (MCQConfig) — p63
+    - 5.9.3 Interrupt Topology — p63
+      - 5.9.3.1 Offset 380h+04h – Event Specific Interrupt Lower Base Address (ESILBA) — p64
+      - 5.9.3.2 Offset 380h+08h – Event Specific Interrupt Upper Base Address (ESIUBA) — p64
+    - 5.9.4 Submission Queues (SQ) Configuration Registers — p64
+      - 5.9.4.1 Offset MCQCAP.QCFGPTR*200h+40h*y – Submission Queue y Attributes (SQATTRy) — p65
+      - 5.9.4.2 Offset MCQCAP.QCFGPTR*200h+40h*y+04h – Submission Queue y Lower Base Address (SQLBAy) — p66
+      - 5.9.4.3 Offset MCQCAP.QCFGPTR*200h+40h*y+08h – Submission Queue y Upper Base Address (SQUBAy) — p66
+      - 5.9.4.4 Offset MCQCAP.QCFGPTR*200h + 40h*y + 0Ch – Submission Queue y  Doorbell Address Offset (SQDAOy) — p66
+      - 5.9.4.5 Offset MCQCAP.QCFGPTR*200h + 40h*y + 10h – Submission Queue y Interrupt Status Register Address Offset (SQISAOy) — p66
+      - 5.9.4.6 Offset MCQCAP.QCFGPTR*200h + 40h*y + 14h – Submission Queue y Configuration Register (SQCFGy) — p67
+      - 5.9.4.7 Offset MCQCAP.QCFGPTR*200h+40h*y + 18h — p67
+      - 5.9.4.8 Offset MCQCAP.QCFGPTR*200h+40h*y + 1Ch — p67
+    - 5.9.5 Completion Queues (CQ) Configuration Registers — p68
+      - 5.9.5.1 Offset MCQCAP.QCFGPTR*200h + 40h*y + 20h – CQ y Attribute (CQATTRy) (y = Completion Q number — p68
+      - 5.9.5.2 Offset MCQCAP.QCFGPTR*200h + 40h*y + 24h – CQ y Lower Base Address (CQLBAy) — p69
+      - 5.9.5.3 Offset MCQCAP.QCFGPTR*200h + 40h*y + 28h  – CQ y Upper Base Address (CQUBAy) — p69
+      - 5.9.5.4 Offset MCQCAP.QCFGPTR*200h + 40h*y + 2Ch – CQ y Doorbell Address Offset (CQDAOy) — p69
+      - 5.9.5.5 Offset MCQCAP.QCFGPTR*200h + 40h*y + 30h - CQ y Interrupt Status Register Address Offset (CQISAOy) — p69
+      - 5.9.5.6 Offset MCQCAP.QCFGPTR*200h + 40h*y + 34h - Completion Queue y Configuration Register (CQCFGy) — p70
+      - 5.9.5.7 Offset MCQCAP.QCFGPTR*200h + + 40h*y + 38h — p70
+      - 5.9.5.8 Offset MCQCAP.QCFGPTR*200h + 40h*y + 3Ch) — p70
+    - 5.9.6 Operation and Runtime Registers - Submission Queues and Completion Queues — p71
+      - 5.9.6.1 Offset SQDAOy – SQ y Head Pointer (SQHPy) — p71
+      - 5.9.6.2 Offset SQDAOy + 04h – SQ y Tail Pointer (SQTPy) — p72
+      - 5.9.6.3 Offset SQDAOy + 08h – SQ y Run Time Command (SQRTCy) — p72
+      - 5.9.6.4 Offset SQDAOy + 0Ch – SQ y Cleanup Task Information (SQCTIy) — p73
+      - 5.9.6.5 Offset SQDAOy + 10h – SQ y Run Time Status (SQRTSy) — p74
+      - 5.9.6.6 Offset SQISAOy – SQ y Interrupt Status (SQISy) — p74
+      - 5.9.6.7 Offset SQISAOy + 04h – SQ y Interrupt Enable (SQIEy) — p75
+      - 5.9.6.8 Offset CQDAOy – CQ y Head Pointer (CQHPy) — p75
+      - 5.9.6.9 Offset CQDAOy + 04h – CQ y Tail Pointer (CQTPy) — p75
+      - 5.9.6.10  Offset CQISAOy – CQ y Interrupt Status (CQISy) — p76
+      - 5.9.6.11 Offset CQISAOy + 04h – CQ y Interrupt Enable (CQIEy) — p76
+      - 5.9.6.12 Offset CQISAOy + 08h – MCQ Interrupt Aggregation Control Register y (MCQIACRy) — p77
+- 6 Data Structures — p79
+  - 6.1 Legacy Single Doorbell Mode - UTP Transfer Request List — p79
+    - 6.1.1 UTP Transfer Request Descriptor — p79
+    - 6.1.2 UTP Command Descriptor — p84
+  - 6.2   Multi Queue (MCQ) Mode – Submission Queue (SQ) & Completion Queue (CQ) — p87
+    - 6.2.1 Submission Queue (SQ) — p87
+    - 6.2.2 Completion Queue (CQ) — p87
+      - 6.2.2.1 Completion Queue Entry — p88
+  - 6.3 UTP Task Management Request List — p89
+    - 6.3.1 UTP Task Management Request Descriptor — p89
+  - 6.4 Key Organization for Cryptographic Algorithms — p91
+    - 6.4.1 AES-XTS — p91
+    - 6.4.2 Microsoft BitlockerTM AES-CBC — p93
+    - 6.4.3 AES-ECB — p94
+    - 6.4.4 ESSIV-AES-CBC — p95
+- 7 Theory of Operation — p95
+  - 7.1  Host Controller Configuration and Control — p96
+    - 7.1.1 Host Controller Initialization — p96
+    - 7.1.2 Configuration and Control — p98
+    - 7.1.3 CRYPTOCFG Configuration Procedure — p98
+  - 7.2 Data Transfer Operation — p99
+    - 7.2.1 Basic Steps when Building a UTP Transfer Request — p99
+    - 7.2.2 UPIU Processing — p100
+      - 7.2.1.1 Outbound UPIUs Generated by Software — p100
+      - 7.2.1.2 Outbound UPIU Generated by Host Controller/UTP Engine — p100
+      - 7.2.1.3 Inbound UPIUs Interpreted by Software — p101
+      - 7.2.1.4 Inbound UPIUs # by Host Controller/UTP Engine — p102
+    - 7.2.3 Processing UTP Transfer Request Completion — p103
+  - 7.3 Task Management Function — p105
+    - 7.3.1 Basic Steps When Building a UTP Task Management Request — p105
+    - 7.3.2 Processing UTP Task Management Completion — p105
+  - 7.4 UIC Power Mode Change — p106
+    - 7.4.1 Adapt — p107
+  - 7.5 UFSHCI Internal Rules — p108
+    - 7.5.1 Command Processing Order — p108
+    - 7.5.2 RTT Processing Rules — p109
+    - 7.5.3 Data Unit Processing Order for Cryptographic Operations — p109
+- 8 Error Reporting and Handling — p110
+  - 8.1 Error Types — p110
+    - 8.1.1 System Bus Error — p110
+    - 8.1.2 UIC Error — p110
+    - 8.1.3 UIC Command Error — p110
+    - 8.1.4 UTP Error — p111
+    - 8.1.5 Host Controller Fatal Error — p111
+    - 8.1.6 Device Error — p111
+    - 8.1.7 Hibernate Enter/Exit Error — p112
+  - 8.2 Error Handling — p112
+    - 8.2.1 System Bus Error Handling — p112
+    - 8.2.2 UIC Error Handling — p113
+    - 8.2.3 UIC Command Error Handling — p113
+    - 8.2.4 UTP Error Handling — p114
+      - 8.2.4.1 UTP Transfer Request Error Handling — p114
+      - 8.2.4.2 UTP Task Management Request Error Handling — p114
+    - 8.2.5 Host Controller Error Handling — p114
+    - 8.2.6 Device Error Handling — p114
+    - 8.2.7 Hibernate Enter/Exit Error Handling — p114
+- 9 (Informative) Encryption Engine Details — p115
+  - 9.1 AES-XTS — p115
+    - 9.1.1 Overview — p115
+    - 9.1.2 Data Unit Size — p116
+    - 9.1.3 Tweak — p116
+  - 9.2 Microsoft BitlockerTM AES-CBC — p116
+    - 9.2.1 Background — p116
+    - 9.2.2 Overview — p117
+    - 9.2.3 Sector (Data Unit) Size S — p117
+    - 9.2.4 Sector Offset O — p118
+    - 9.2.5 Sector Initialization Vector (IV) — p118
+    - 9.2.6 Encryption / Decryption — p118
+  - 9.3 AES-ECB — p118
+    - 9.3.1 Overview — p118
+  - 9.4 ESSIV-AES-CBC — p119
+    - 9.4.1 Background — p119
+    - 9.4.2 Data Unit Size — p119
+    - 9.4.3 Sector Number (SN) — p119
+    - 9.4.4 Initialization Vector (IV) — p119
+    - 9.4.5 Encryption / Decryption — p119
+- Annex A  (Informative) Differences between Revisions — p120

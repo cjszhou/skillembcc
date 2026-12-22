@@ -1,0 +1,33 @@
+case_id: "FA-2026-013"
+source_files:
+  - path: "downloads/W0817_Ramaxel_RedMi10 PVL Test Fail.pdf"
+    type: "pdf"
+    pages: 10
+    size_bytes: 680337
+    sha256: "58f830851cae4c0576b3cfb445b6dbfc76c70e4f3285b38f879f93ecdd1aa5aa"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 10
+  ocr_pages: 0
+  tables_extracted: 0
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  images_preserved: 2
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 10
+hypothesis_count: 6
+
+known_issues:
+  - "报告页面内未出现任何日期（含封面与致谢页），first_reported 记为 unknown；文件名含 W0817、PDF 元数据创建时间为 2023-08-17，均非报告正文内容，未作为报告日期采用。"
+  - "报告未提供修复后的复测/验证记录：PDF p9 仅给出 Solution（复位 task index），无修复后 FW 版本、复测条件与 Pass/Fail 统计，因此根因状态保持 candidate，不得升级为 root-cause-verified。"
+  - "CASE_REGISTRY 第 1 节存在规则冲突：客户品牌/机型名同时出现在「必须替换为品牌商C」与「必须保留（机型代号）」两份清单中。本案例按「必须替换」处理（正文不出现原品牌名），机型统一写作 品牌商C10 / 品牌商C10c，【待确认】。"
+  - "_meta.yaml 的 source_files.path 与 case.md 的 source_report 保留原始文件名（含原客户方与机型字样）用于回查原始 PDF，该字段继承原文机密级别；正文分析内容已全部别名化。"
+  - "报告未提供 Fail 概率/复现率数值、失效机器数量与受影响批次，发生条件仅有区间描述（Fail time 1~15 hours）。"
+  - "PDF p7、p8 为设计层流程图（Fail Case / Pass Case 对照），报告未附对应的实测复测记录；两张流程图的节点与分支已实际放大核对，描述见 evidence/evidence-index.md。"
+  - "本案例无独立日志文件；报告内 CTL task index / table SRAM / 寄存器信息以页级证据记录，来源页见 evidence/evidence-index.md。"
+  - "报告未提供 UFS 协议版本、host 驱动/OS 版本号与 PVL 测试脚本版本。"

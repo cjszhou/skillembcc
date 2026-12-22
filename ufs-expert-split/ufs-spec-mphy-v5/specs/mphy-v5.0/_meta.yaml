@@ -1,0 +1,574 @@
+spec: M-PHY
+spec_version: v5.0
+source_pdf: Mphy_v5.0.pdf
+source_pages: 238
+printed_offset: 20
+converted_at: '2026-09-24'
+scope: 全文：Chapters 1-7 与 Annex A-G（物理层：HS/PWM Gear 电气特性、LINE 状态机、BURST 时序、ADAPT 均衡、8b10b）
+tool: pymupdf 1.28.2 (text layer + find_tables lines_strict)
+preprocessing: 'No watermark. Header/footer, the left-margin line numbers and the
+  page-top version banner are dropped by geometry (y_top=80, y_bottom=720, x_min=85)
+  plus colour (0xA6A6A6). Captions are ''Figure N Title'' in Arial-BoldMT; plain Arial
+  is prose, which is what separates a caption from a reference.
+
+  '
+chapters_converted:
+- section: '1'
+  file: ch-1-introduction.md
+  pdf_pages: 21-21
+  printed_pages: 1-1
+  tables: 0
+  tables_verified: true
+- section: 1.1-1.2
+  file: ch-1.1-1.2-scope.md
+  pdf_pages: 21-23
+  printed_pages: 1-3
+  tables: 0
+  tables_verified: true
+- section: 2.1-2.4
+  file: ch-2.1-2.4-use-of-special-terms.md
+  pdf_pages: 23-27
+  printed_pages: 3-7
+  tables: 0
+  tables_verified: true
+- section: 3-4
+  file: ch-3-4-references.md
+  pdf_pages: 27-29
+  printed_pages: 7-9
+  tables: 0
+  tables_verified: true
+- section: 4.1-4.2
+  file: ch-4.1-4.2-pin-line-lane-sub-link-link-and-m-port.md
+  pdf_pages: 29-31
+  printed_pages: 9-11
+  tables: 2
+  tables_verified: true
+- section: 4.2.1-4.2.2
+  file: ch-4.2.1-4.2.2-termination-scheme.md
+  pdf_pages: 31-32
+  printed_pages: 11-12
+  tables: 0
+  tables_verified: true
+- section: '4.3'
+  file: ch-4.3-signaling-schemes.md
+  pdf_pages: 32-32
+  printed_pages: 12-12
+  tables: 0
+  tables_verified: true
+- section: 4.3.1-4.3.2
+  file: ch-4.3.1-4.3.2-non-return-to-zero-nrz.md
+  pdf_pages: 32-33
+  printed_pages: 12-13
+  tables: 0
+  tables_verified: true
+- section: 4.4-4.5
+  file: ch-4.4-4.5-overview-of-concept-features-and-options.md
+  pdf_pages: 33-35
+  printed_pages: 13-15
+  tables: 0
+  tables_verified: true
+- section: 4.5.1-4.5.2
+  file: ch-4.5.1-4.5.2-data-symbols.md
+  pdf_pages: 35-39
+  printed_pages: 15-19
+  tables: 3
+  tables_verified: true
+- section: 4.5.3-4.5.4
+  file: ch-4.5.3-4.5.4-running-disparity.md
+  pdf_pages: 39-41
+  printed_pages: 19-21
+  tables: 0
+  tables_verified: true
+- section: '4.6'
+  file: ch-4.6-state-machines.md
+  pdf_pages: 41-42
+  printed_pages: 21-22
+  tables: 0
+  tables_verified: true
+- section: 4.6.1-4.6.3
+  file: ch-4.6.1-4.6.3-state-machine-for-a-type-i-module.md
+  pdf_pages: 42-47
+  printed_pages: 22-27
+  tables: 0
+  tables_verified: true
+- section: '4.7'
+  file: ch-4.7-fsm-state-descriptions.md
+  pdf_pages: 47-47
+  printed_pages: 27-27
+  tables: 0
+  tables_verified: true
+- section: 4.7.1
+  file: ch-4.7.1-save-states.md
+  pdf_pages: 47-53
+  printed_pages: 27-33
+  tables: 2
+  tables_verified: true
+- section: 4.7.2
+  file: ch-4.7.2-burst-states.md
+  pdf_pages: 53-64
+  printed_pages: 33-44
+  tables: 7
+  tables_verified: true
+- section: 4.7.3
+  file: ch-4.7.3-burst-modes-and-gears.md
+  pdf_pages: 64-67
+  printed_pages: 44-47
+  tables: 3
+  tables_verified: true
+- section: 4.7.4
+  file: ch-4.7.4-break-states.md
+  pdf_pages: 67-69
+  printed_pages: 47-49
+  tables: 1
+  tables_verified: true
+- section: '4.8'
+  file: ch-4.8-configuration.md
+  pdf_pages: 69-69
+  printed_pages: 49-49
+  tables: 0
+  tables_verified: true
+- section: 4.8.1-4.8.2
+  file: ch-4.8.1-4.8.2-conceptual-configuration-process.md
+  pdf_pages: 69-71
+  printed_pages: 49-51
+  tables: 2
+  tables_verified: true
+- section: 4.9-4.10
+  file: ch-4.9-4.10-multiple-lane-provisions.md
+  pdf_pages: 71-72
+  printed_pages: 51-52
+  tables: 0
+  tables_verified: true
+- section: 4.10.1
+  file: ch-4.10.1-loopback-mode.md
+  pdf_pages: 72-74
+  printed_pages: 52-54
+  tables: 0
+  tables_verified: true
+- section: '4.11'
+  file: ch-4.11-eye-monitor.md
+  pdf_pages: 74-74
+  printed_pages: 54-54
+  tables: 0
+  tables_verified: true
+- section: 4.11.1-4.11.2
+  file: ch-4.11.1-4.11.2-rx-eyemon-start-control.md
+  pdf_pages: 74-75
+  printed_pages: 54-55
+  tables: 0
+  tables_verified: true
+- section: '5'
+  file: ch-5-electrical-characteristics.md
+  pdf_pages: 75-76
+  printed_pages: 55-56
+  tables: 1
+  tables_verified: true
+- section: '5.1'
+  file: ch-5.1-m-tx-characteristics.md
+  pdf_pages: 76-76
+  printed_pages: 56-56
+  tables: 0
+  tables_verified: true
+- section: 5.1.1
+  file: ch-5.1.1-common-m-tx-characteristics.md
+  pdf_pages: 76-89
+  printed_pages: 56-69
+  tables: 6
+  tables_verified: true
+- section: 5.1.2
+  file: ch-5.1.2-hs-tx-characteristics.md
+  pdf_pages: 89-102
+  printed_pages: 69-82
+  tables: 5
+  tables_verified: true
+- section: 5.1.3-5.1.4
+  file: ch-5.1.3-5.1.4-pwm-tx-characteristics.md
+  pdf_pages: 102-107
+  printed_pages: 82-87
+  tables: 2
+  tables_verified: true
+- section: '5.2'
+  file: ch-5.2-m-rx-characteristics.md
+  pdf_pages: 107-107
+  printed_pages: 87-87
+  tables: 0
+  tables_verified: true
+- section: 5.2.1
+  file: ch-5.2.1-common-m-rx-characteristics.md
+  pdf_pages: 107-115
+  printed_pages: 87-95
+  tables: 3
+  tables_verified: true
+- section: 5.2.2
+  file: ch-5.2.2-hs-rx-characteristics.md
+  pdf_pages: 115-126
+  printed_pages: 95-106
+  tables: 5
+  tables_verified: true
+- section: 5.2.3-5.2.4
+  file: ch-5.2.3-5.2.4-pwm-rx-characteristics.md
+  pdf_pages: 126-129
+  printed_pages: 106-109
+  tables: 1
+  tables_verified: true
+- section: 5.2.5
+  file: ch-5.2.5-sq-rx-characteristics.md
+  pdf_pages: 129-133
+  printed_pages: 109-113
+  tables: 1
+  tables_verified: true
+- section: '5.3'
+  file: ch-5.3-pin-characteristics.md
+  pdf_pages: 133-133
+  printed_pages: 113-113
+  tables: 0
+  tables_verified: true
+- section: 5.3.1-5.3.5
+  file: ch-5.3.1-5.3.5-pin-capacitance.md
+  pdf_pages: 133-135
+  printed_pages: 113-115
+  tables: 1
+  tables_verified: true
+- section: '6'
+  file: ch-6-electrical-interconnect-informative.md
+  pdf_pages: 135-135
+  printed_pages: 115-115
+  tables: 0
+  tables_verified: true
+- section: 6.1-6.3
+  file: ch-6.1-6.3-line-characteristics.md
+  pdf_pages: 135-136
+  printed_pages: 115-116
+  tables: 1
+  tables_verified: true
+- section: 6.3.1-6.3.2
+  file: ch-6.3.1-6.3.2-interconnect-s-parameters-extraction.md
+  pdf_pages: 136-139
+  printed_pages: 116-119
+  tables: 0
+  tables_verified: true
+- section: '7'
+  file: ch-7-the-protocol-interface.md
+  pdf_pages: 139-140
+  printed_pages: 119-120
+  tables: 0
+  tables_verified: true
+- section: 7.1-7.2
+  file: ch-7.1-7.2-service-primitive-naming-convention.md
+  pdf_pages: 140-143
+  printed_pages: 120-123
+  tables: 3
+  tables_verified: true
+- section: 7.2.1-7.2.2
+  file: ch-7.2.1-7.2.2-m-lane-symbol-request.md
+  pdf_pages: 143-146
+  printed_pages: 123-126
+  tables: 2
+  tables_verified: true
+- section: 7.2.3-7.2.6
+  file: ch-7.2.3-7.2.6-m-lane-symbol-confirm.md
+  pdf_pages: 146-149
+  printed_pages: 126-129
+  tables: 1
+  tables_verified: true
+- section: 7.2.7-7.2.10
+  file: ch-7.2.7-7.2.10-m-lane-sync-request.md
+  pdf_pages: 149-151
+  printed_pages: 129-131
+  tables: 1
+  tables_verified: true
+- section: 7.2.11-7.2.13
+  file: ch-7.2.11-7.2.13-m-lane-burstend-confirm.md
+  pdf_pages: 151-153
+  printed_pages: 131-133
+  tables: 2
+  tables_verified: true
+- section: 7.2.14-7.2.16
+  file: ch-7.2.14-7.2.16-m-lane-mrxsavestate-indication.md
+  pdf_pages: 153-154
+  printed_pages: 133-134
+  tables: 1
+  tables_verified: true
+- section: 7.2.17-7.2.18
+  file: ch-7.2.17-7.2.18-m-lane-adaptcomplete-indication.md
+  pdf_pages: 154-156
+  printed_pages: 134-136
+  tables: 0
+  tables_verified: true
+- section: '7.3'
+  file: ch-7.3-m-tx-ctrl-sap-and-m-rx-ctrl-sap.md
+  pdf_pages: 156-158
+  printed_pages: 136-138
+  tables: 3
+  tables_verified: true
+- section: 7.3.1-7.3.4
+  file: ch-7.3.1-7.3.4-m-ctrl-cfgget-request.md
+  pdf_pages: 158-160
+  printed_pages: 138-140
+  tables: 1
+  tables_verified: true
+- section: 7.3.5-7.3.8
+  file: ch-7.3.5-7.3.8-m-ctrl-cfgready-request.md
+  pdf_pages: 160-162
+  printed_pages: 140-142
+  tables: 1
+  tables_verified: true
+- section: 7.3.9-7.3.12
+  file: ch-7.3.9-7.3.12-m-ctrl-linereset-request.md
+  pdf_pages: 162-165
+  printed_pages: 142-145
+  tables: 0
+  tables_verified: true
+- section: '7.4'
+  file: ch-7.4-m-tx-and-m-rx-attributes.md
+  pdf_pages: 165-189
+  printed_pages: 145-169
+  tables: 20
+  tables_verified: true
+- section: Annex A
+  file: ch-Annex A-annex-a-signaling-interface-description-normative.md
+  pdf_pages: 189-189
+  printed_pages: 169-169
+  tables: 1
+  tables_verified: true
+- section: A.1-A.2
+  file: ch-A.1-A.2-one-hot-coding-of-control-symbols.md
+  pdf_pages: 189-190
+  printed_pages: 169-170
+  tables: 2
+  tables_verified: true
+- section: A.2.1
+  file: ch-A.2.1-m-rx-signal-description.md
+  pdf_pages: 190-198
+  printed_pages: 170-178
+  tables: 7
+  tables_verified: true
+- section: A.3
+  file: ch-A.3-the-m-tx-signaling-interface.md
+  pdf_pages: 198-198
+  printed_pages: 178-178
+  tables: 0
+  tables_verified: true
+- section: A.3.1
+  file: ch-A.3.1-m-tx-signal-description.md
+  pdf_pages: 198-205
+  printed_pages: 178-185
+  tables: 7
+  tables_verified: true
+- section: A.4
+  file: ch-A.4-interface-usage-examples.md
+  pdf_pages: 205-205
+  printed_pages: 185-185
+  tables: 1
+  tables_verified: true
+- section: A.4.1
+  file: ch-A.4.1-attribute-read-from-effective-configuration.md
+  pdf_pages: 205-206
+  printed_pages: 185-186
+  tables: 2
+  tables_verified: true
+- section: A.4.2
+  file: ch-A.4.2-attribute-write-to-shadow-memory-and-effective-configuration.md
+  pdf_pages: 206-207
+  printed_pages: 186-187
+  tables: 2
+  tables_verified: true
+- section: A.4.3
+  file: ch-A.4.3-effective-configuration-single-step-update-and-local-reset.md
+  pdf_pages: 207-208
+  printed_pages: 187-188
+  tables: 2
+  tables_verified: true
+- section: A.4.4
+  file: ch-A.4.4-received-line-reset.md
+  pdf_pages: 208-209
+  printed_pages: 188-189
+  tables: 2
+  tables_verified: true
+- section: A.4.5
+  file: ch-A.4.5-hs-data-reception-with-20-bit-rx-symbol-bus.md
+  pdf_pages: 209-211
+  printed_pages: 189-191
+  tables: 2
+  tables_verified: true
+- section: A.4.6
+  file: ch-A.4.6-tx-linereset-behavior.md
+  pdf_pages: 211-212
+  printed_pages: 191-192
+  tables: 2
+  tables_verified: true
+- section: A.4.7
+  file: ch-A.4.7-hs-transmission-on-20-bit-tx-symbol-bus-with-data-throttled-by-protocol-layer.md
+  pdf_pages: 212-214
+  printed_pages: 192-194
+  tables: 2
+  tables_verified: true
+- section: A.4.8
+  file: ch-A.4.8-hs-transmission-on-20-bit-tx-symbol-bus-with-data-throttled-by-m-tx.md
+  pdf_pages: 214-215
+  printed_pages: 194-195
+  tables: 1
+  tables_verified: true
+- section: Annex B
+  file: ch-Annex B-annex-b-recommended-test-functionality-informative.md
+  pdf_pages: 215-216
+  printed_pages: 195-196
+  tables: 0
+  tables_verified: true
+- section: B.1
+  file: ch-B.1-test-pattern-generation.md
+  pdf_pages: 216-216
+  printed_pages: 196-196
+  tables: 0
+  tables_verified: true
+- section: B.1.1-B.1.4
+  file: ch-B.1.1-B.1.4-general-transmitter-test-approach.md
+  pdf_pages: 216-217
+  printed_pages: 196-197
+  tables: 0
+  tables_verified: true
+- section: B.1.5-B.1.6
+  file: ch-B.1.5-B.1.6-disconnect.md
+  pdf_pages: 217-219
+  printed_pages: 197-199
+  tables: 0
+  tables_verified: true
+- section: B.2
+  file: ch-B.2-test-pattern-verification.md
+  pdf_pages: 219-219
+  printed_pages: 199-199
+  tables: 0
+  tables_verified: true
+- section: B.2.1-B.2.4
+  file: ch-B.2.1-B.2.4-general-receiver-test-approach.md
+  pdf_pages: 219-221
+  printed_pages: 199-201
+  tables: 0
+  tables_verified: true
+- section: B.3
+  file: ch-B.3-interoperability-testing.md
+  pdf_pages: 221-223
+  printed_pages: 201-203
+  tables: 0
+  tables_verified: true
+- section: Annex C
+  file: ch-Annex C-annex-c-si-dithering-informative.md
+  pdf_pages: 223-223
+  printed_pages: 203-203
+  tables: 0
+  tables_verified: true
+- section: C.1
+  file: ch-C.1-dither-method.md
+  pdf_pages: 223-224
+  printed_pages: 203-204
+  tables: 1
+  tables_verified: true
+- section: C.1.1
+  file: ch-C.1.1-dither-magnitude.md
+  pdf_pages: 224-225
+  printed_pages: 204-205
+  tables: 1
+  tables_verified: true
+- section: Annex D
+  file: ch-Annex D-annex-d-setting-of-attributes-values-informative.md
+  pdf_pages: 225-226
+  printed_pages: 205-206
+  tables: 2
+  tables_verified: true
+- section: D.1-D.2
+  file: ch-D.1-D.2-attribute-pair-matching-for-modules-of-a-lane.md
+  pdf_pages: 226-227
+  printed_pages: 206-207
+  tables: 2
+  tables_verified: true
+- section: D.2.1-D.2.2
+  file: ch-D.2.1-D.2.2-intra-mode-gear-change.md
+  pdf_pages: 227-228
+  printed_pages: 207-208
+  tables: 0
+  tables_verified: true
+- section: D.3
+  file: ch-D.3-interpretation-of-certain-attributes.md
+  pdf_pages: 228-228
+  printed_pages: 208-208
+  tables: 0
+  tables_verified: true
+- section: D.3.1-D.3.2
+  file: ch-D.3.1-D.3.2-tx-pwm-burst-closure-extension.md
+  pdf_pages: 228-229
+  printed_pages: 208-209
+  tables: 1
+  tables_verified: true
+- section: Annex E
+  file: ch-Annex E-annex-e-guidance-for-protocols-on-managing-lane-to-lane-skew-informative.md
+  pdf_pages: 229-233
+  printed_pages: 209-213
+  tables: 5
+  tables_verified: true
+- section: Annex F
+  file: ch-Annex F-annex-f-guidance-for-protocols-on-managing-adapt-sub-state-and-rx-equalization-informative.md
+  pdf_pages: 233-233
+  printed_pages: 213-213
+  tables: 0
+  tables_verified: true
+- section: F.1-F.4
+  file: ch-F.1-F.4-when-to-use-adapt.md
+  pdf_pages: 233-235
+  printed_pages: 213-215
+  tables: 0
+  tables_verified: true
+- section: Annex G
+  file: ch-Annex G-annex-g-eye-monitor-sequence-examples.md
+  pdf_pages: 235-236
+  printed_pages: 215-216
+  tables: 2
+  tables_verified: true
+chapters_skipped:
+- section: '2'
+  reason: no body of its own (heading-only section)
+figures_total: 72
+figures_described: 72
+figures_human_verified: 13
+verification:
+  sections_in_scope: 147/147 covered
+  yaml_filename_h1_consistency: 85/85
+  keywords_greppable: hit (HIBERN8 91, STALL 121, SLEEP 84, HS-Gear 21, PWM-GEAR 4,
+    ADAPT 115)
+  tables_line_verified:
+  - '27'
+  - '22'
+  - '20'
+  - '23'
+  - '51'
+  figures_described: 72/72
+  no_silent_loss: 7661 PDF text lines over 216 pages, 0 not found in the corpus (29
+    front-matter lines excluded)
+  checks_script: .work/check_spec.py
+  result: ALL PASS
+known_issues:
+- M-PHY numbers figures and tables globally (Figure 1..N, Table 1..N) with no chapter
+  prefix; a number alone is not a unique key across the four specs, so always cite
+  the spec short name together with the number.
+- 'figures.md descriptions are machine-generated: each one is a verbatim transcription
+  of the printed text inside the figure''s bounding box. Thirteen figures (5, 6, 7,
+  8, 9, 10, 11, 12, 13, 14, 15, 17, 18) were proofread: their entry carries a transition/timing/step
+  table with a per-row source citation, and the body text takes precedence over the
+  drawing. All other entries remain 未校对 and their transition semantics are treated
+  as 【待确认】.'
+- 'Figures 11, 12, 14 and 15 are labelled ''类型: 状态机'' but the drawing is a timing/waveform
+  diagram: §4.7.1 and §4.7.2 contain only parameter tables (Tables 5-9), no state-transition
+  table. Their proofread entries are therefore marked 依图片核对. The 类型 field was intentionally
+  left unchanged (out of scope for this pass).'
+- Several figures are landscape or span a page break; their PNG was cropped on a page-relative
+  margin box, so a figure whose drawing bleeds to the page edge may lose a few pixels
+  of its outer frame (text is unaffected).
+- The caption font rule (Arial-BoldMT) is what separates a caption from a prose reference;
+  if a future revision sets a caption in regular weight it would be missed, and this
+  is the first thing to check.
+split:
+  skill: ufs-spec-mphy-v5
+  part: 1
+  of: 1
+  original_chapters: 85
+  original_figures: 72
+  other_skills: []

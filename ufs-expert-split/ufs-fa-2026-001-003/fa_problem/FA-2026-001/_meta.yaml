@@ -1,0 +1,31 @@
+case_id: "FA-2026-001"
+source_files:
+  - path: "downloads/FFU_issue_FA_report_X0813 1.pdf"
+    type: "pdf"
+    pages: 6
+    size_bytes: 1574545
+    sha256: "064c5366738978622b8a2c4bab44a8a1128c923dce90da54e2227466c43ccb21"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 6
+  ocr_pages: 0
+  tables_extracted: 0
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6]
+  images_preserved: 1
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 8
+hypothesis_count: 4
+
+known_issues:
+  - "本案例无独立日志文件；原报告 6 页均为说明性页面，未附 PA/RMA log 页，日志类证据缺失。"
+  - "报告在第 3 页以红色文字主张 root cause 为 system table mismatch，但未提供 ROM code 进入的原始 log、system table 比对数据，也未提供修复后 FW 版本与复测记录，故只能维持 root-cause-candidate / candidate。"
+  - "Fail Rate 100%(4/4) 只有汇总值，未提供 4 台样机的个体编号、测试轮次与失败时间点。"
+  - "报告未给出 UFS 协议版本与硬件版本号（仅记载 NAND 为 BiCS5 SDP/DDP），相应字段记为 unknown。"
+  - "原报告水印与客户栏位含客户名，已按登记表脱敏为「模组厂A」；原报告作者署名已脱敏为「责任人A」。"
+  - "正文【待确认】项：E005（root cause 判定所依据的 ROM code / system table 原始记录缺失）、E008（修改后的 FW 版本号与复测记录缺失）；两项已在上述条目中说明，案例保持未闭环。"

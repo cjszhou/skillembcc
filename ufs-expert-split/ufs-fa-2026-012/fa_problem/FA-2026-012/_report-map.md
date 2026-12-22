@@ -1,0 +1,21 @@
+# FA-2026-012 报告地图
+
+来源文件：`downloads/UUHMGKH64GSBB with 500e Gen5 MT8189 掉盘问题1209.pdf`（共 15 页）
+
+| PDF 页 | 页面标题 | 内容类型 | 核心对象 | 关键内容 | 产物位置 |
+|---:|---|---|---|---|---|
+| 1 | 封面 | 无分析内容 | 报告本身 | 标题「UUHMGKH64GSBB with 500e Gen5 MT8189 掉盘问题」；署名模组厂A；日期 2025年11月11日（文件名日期为 1209，不一致） | case.md、_meta.yaml known_issues |
+| 2 | 目录（CONTENTS） | 无分析内容 | 报告本身 | 章节：01 Description、02 Summary、03 Analysis Info | 无 |
+| 3 | Description | 背景、器件信息 | 客户平台 500e Gen5 MT8189 / 器件 UUHMGKH64GSBB | Customer：品牌商A、代工厂A；开 PSA 烧录→SMT→产线 Runin→PA stress（S3/Warmboot/Coldboot 各 500cycle→播放 video 1h 左右不开机）；Fail 概率 1/168；表现为无法进系统；器件表标题为「eMMC Info」，Device MN UUHMGKH64GSBB、Density 64G、FW H1（内部版本 Y0423） | case.md、evidence-index.md、evidence/images/page-003-table.png |
+| 4 | Analysis Info（分析验证） | 复现步骤、测试数据 | 代工厂A 原始 FAIL 机器 | 使用原始 FAIL 机器复现，开机卡在 BIOS 界面；通过 PA 看到进 BIOS 有两次初始化，第二次初始化完成，在 read descriptor 分区时异常 | evidence-index.md、evidence/images/page-004-table.png |
+| 5 | Analysis Info（PA 分析） | 日志、协议分析 | fail 机器 UFS/UniPro 层 | UFS 层：第一次初始化失败卡在 read flag，第二次 read flag OK 但卡在 read descriptor 分区；UniPro 层：切速不成功，只见 prepare 与 sleep，host 与 device 一直 line reset 直到结束；host 第一次切 HS-G3 后发 burst frame 但 device 未打出 burst；第二次切 HS-G3 未成功并 line reset；右侧为 PA 抓包截图与红色标注 | evidence-index.md、evidence/images/page-005-waveform.png |
+| 6 | Analysis Info（示波器分析） | 波形 | fail sample 信号 | 从 host RX 看 HS-G3 没有切速成功；示波器截图标注 Host PACP_PWR to autosleep mode + PLL、Looping PAmt/Linereset and LSS、Device did not PACP_PWR resp、Device seems already at autosleep mode、Device did not send out burst at HS-G3B；结合 fail sample 分析，host 下发超过 7168 笔 unmap 命令，连续 unmap 导致 FW 进入 rom code 模式，无法切高速 | evidence-index.md、evidence/images/page-006-waveform.png |
+| 7 | Analysis Info（单体复现） | 复现步骤、测试数据 | MTK6893 平台 / UFS2.2 64G&128G | 测试变量：PSA 开/关、Queue depth 1/2/8；flow：顺序写一次全卡 + 全卡 4KB discard；用例组 1~8 前置条件与结果表；结论：QD≥2 时无论 PSA 开关均进 rom code，QD=1 不开 PSA pass、开 PSA 可打到 unmap issue；右侧为 fail log 截图（低分辨率） | case.md、evidence-index.md、evidence/images/page-007-table.png |
+| 8 | Analysis Info（系统复现） | 复现步骤、测试数据 | MTK8189 平台 / UFS2.2 64G 1pcs | flow：小文件填盘 95% → 全盘擦除 → idle 10min；开 PSA 连续擦除约 40min 打到掉盘；不开 PSA 测试 6 轮 5 轮 pass；用例表（含 unmap 总笔数、最大队列深度）；右侧为队列深度分布图（UNMAP 总笔数 110055、最大队列深度 27）与 Fail 桌面截图 | case.md、evidence-index.md、evidence/images/page-008-table.png |
+| 9 | Analysis Info（系统复现（续）） | 复现步骤、测试数据 | MTK8189 平台 / UFS2.2 64G 1pcs | 变量：关闭 PSA；flow：填充 1G+随机文件×100 到剩余 10.5G → 多线程删除小文件 → reboot；60 轮测试，60 轮 pass；用例表与队列深度分布图（UNMAP 总笔数 715、最大队列深度 24） | evidence-index.md、evidence/images/page-009-table.png |
+| 10 | Analysis Info（客户系统行为分析） | 复现步骤、测试数据 | MTK8189 平台 | 按客户 PA stress 场景（播放 video、S3 500cycle、reboot 500cycle）在开/不开 PSA 下均 PASS（reboot 场景 unmap 286 笔、最大队列深度 8）；怀疑客户并非在 PA stress 打到问题，而是其他异常测试场景下发大量 unmap（磁盘整理、手动删除资料） | evidence-index.md、evidence/images/page-010-table.png |
+| 11 | Analysis Info（客户系统行为分析） | 复现步骤、测试数据 | MTK8189 平台 | 模拟客户测试流程（烧录 image、后台删除 test image、从 U 盘启动烧录 recovery image、500cycle S3、500cycle reboot、播放 video 1H、删除 video），开/不开 PSA 均 PASS | evidence-index.md、evidence/images/page-011-table.png |
+| 12 | Analysis Info（根因分析） | 根因分析、日志 | fail sample RMA log | 客户端掉盘，读取 fail sample 信息发现 RMA log PFTL fail；原因是处理 discard 命令后 FW 需要更新 L2P 表；discard 命令持续进行且没有任何空闲时间，table「GC」未被触发，table block 不足导致 UFS 进入 rom code；附 T10 Info 十六进制日志截图（大量重复 `[PFTL FAIL] T4_Event:0x54 T4_SN:F5 CodeAddr:68 0x0000Bd ...`） | conclusion.md、evidence-index.md、evidence/images/page-012-screenshot.png |
+| 13 | Analysis Info（根因流程图） | 假设、流程图 | FW 状态机 | 流程图分支：Host 下发 unmap → 检查 system spare<4；Yes→FW 进入 urgent state→检查处于 PSA mode；Yes→Unmap 命令打断 table GC、idle 时不做 bkops→Spare 用尽进 rom code→结束；No（PSA 分支）与 spare<4=No 的「FW 进入 normal state，Unmap 命令打断 table GC」分支汇合→持续 unmap 且 Host latency<200us；Yes→Spare 用尽进 rom code；No→有 table GC、有 idle 会做 BKOPS→释放 system spare | analysis/hypotheses.md、evidence-index.md、evidence/images/page-013-flowchart.png |
+| 14 | Solution | 纠正措施 | FW | 1. 此问题在终端用户场景下存在一定风险，升级 FW 可以解决问题；2. Discard 时 FW 需要 check system block 中有没有 spare 空间，如果没有 spare 要做 table GC | conclusion.md |
+| 15 | THANKS | 无分析内容 | 报告本身 | 结束页 | 无 |

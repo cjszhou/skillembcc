@@ -1,0 +1,32 @@
+---
+spec: JESD220G
+spec_version: "UFS 4.1"
+section: "9.7.6"
+title: "9.7.6 UniPro Attributes"
+parent_sections: ["9 UFS UIC Layer: MIPI Unipro", "9.7 Options and Tunable Parameters of UniPro"]
+pdf_pages: "88-89"
+printed_pages: "68-69"
+has_tables: true
+figures: []
+---
+
+# 9.7.6 UniPro Attributes
+
+To optimize the UFS Boot procedure the UFS UIC implementation shall use the default reset values for all UniPro Attributes as defined by the MIPI UniPro specification. As an exception to this, the reset values of Network Layer Attributes and specific Attributes for CPort 0 shall reflect the settings which have been defined in the sub-clauses above and therefore shall contain the values as depicted in Table 9.2.
+
+
+**Table 9.2 — UniPro Attribute**
+| UniPro Attribute Name | UFS Host Reset Value | UFS Device Reset Value |
+|---|---|---|
+| N_DeviceID | 0 | 1 |
+| N_DeviceID_valid | TRUE | TRUE |
+| T_PeerDeviceID | 1 | 0 |
+| T_PeerCPortID | 0 | 0 |
+| T_CPortFlags | 6 (E2E_FC off, CSD off, CSV off) | 6 (E2E_FC off, CSD off, CSV off) |
+| T_ConnectionState | 1 (CONNECTED) | 1 (CONNECTED) |
+| T_TrafficClass | 0 | 0 |
+| PA_MaxDataLanes | 2 | 2 |
+| PA_AvailTxDataLanes | 1, 2 | 1, 2 |
+| PA_AvailRxDataLanes | 1, 2 | 1, 2 |
+| NOTE A UFS device will support either: one TX lane and one RX lane or two TX lanes and two RX lanes |  |  |
+

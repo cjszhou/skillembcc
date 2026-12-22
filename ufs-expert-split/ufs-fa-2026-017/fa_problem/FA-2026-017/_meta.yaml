@@ -1,0 +1,36 @@
+case_id: "FA-2026-017"
+source_files:
+  - path: "downloads/主控SM2754BB正崩问题初步分析.pdf"
+    type: "pdf"
+    pages: 9
+    size_bytes: 956975
+    sha256: "7d55cf5d3046be43c4a9bb012c31cff8f5fd1aa51e5bdb80fbb137dc1a8b5ec3"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 9
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8]
+  images_preserved: 6
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 9
+hypothesis_count: 7
+
+known_issues:
+  - "本案例无独立日志文件；报告内测试数据、切割道分布示意、显微观察与机台运行记录信息以页级证据记录（E002、E004、E005），logs/ 目录仅保留 .gitkeep。"
+  - "长期改善措施「将切割模式由 Step cut 更改为 Dual cut」仍为 Ongoing（PDF p8），未提供改善后的 Die 背崩或 FT1 BIN8 数据，因此根因只能写候选（root_cause_status: candidate），不得升级为已验证。"
+  - "PDF p2 的测试表表头为空，报告未标注列名；按数值关系（432/499=86.5731%）推断为投入 499、产出 432、良率 86.57%，列名含义【待确认】。FT2、FT3 行数值为空白。"
+  - "PDF p2 表格中除 FT1 外的其他阶段（FT2、FT3）为空，无法核对各阶段 Bin 分布；报告未给出 FT1 的 Bin 明细，未通过数 67（=499−432）中 BIN8 的数量【待确认】。"
+  - "切割良率损失报告写 6%，按 263/4300 计算为 6.1163%，属取整；原值 6% 保留。"
+  - "「隔 11 道切割道左右出现正崩，并连续出现 3~5 道」与「28 道存在正崩」只能量级核对：101 道按每 11 道一组约 9.2 组，每组连续 3~5 道推算为约 27.6~45.9 道，28 道落在该区间下限附近（平均每组约 3.0 道），量级一致；报告未给出分组明细，无法精确核对，【待确认】。"
+  - "PDF p8 长期改善措施原文「开槽宽度和切割单边裕量增加到9um」表述不明确：按 Dual cut 刀片 22um 与单边裕量 9um 反推开槽宽度仍为 40um（22+2×9），与「开槽宽度…增加到9um」字面不符；【待确认】。"
+  - "PDF p4 切割道分布示意图为示意图，未标注刻度；红色矩形框（崩边切割道）目视间距约 10 道切割道，与报告「隔 11 道左右」量级一致，但精确道数【待确认】。"
+  - "PDF p5「切割偏移均未超过设置的报警值 4um，但大部分偏移已超过 3um」为报告转述的机台运行记录，原始记录未附，无法核对样本量与分布。"
+  - "PDF p2 引用 Lot T23K313 的 IR 分析结论（die 侧面 Sidewall Chipping）属报告对既往案例的转述，本报告未附该次 IR 图像或数据，【待确认】。"
+  - "保留图片为原报告整页渲染（未做像素级脱敏），图中仍含原报告页眉/页脚文字（模组厂B 名称、Confidential 标记、Logo），属原报告标注：客户机密；所有文字产物已按脱敏规则替换为「模组厂B」，人员姓名替换为责任人A/责任人B/责任人C。"

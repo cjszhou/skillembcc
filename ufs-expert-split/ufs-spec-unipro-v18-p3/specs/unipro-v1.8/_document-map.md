@@ -1,0 +1,526 @@
+# MIPI UniPro v1.8 全文目录索引
+
+> **拆分说明**：本文件保留全文目录（用于按章节号/页码定位）；本分片实际包含章节见 `_chunk-info.md`（共 20 个章节文件），未包含章节位于同规范其他分片 Skill。
+
+
+> 适配 UFS 3.1。规范短名：`UniPro`｜语料子目录：`unipro-v1.8/`（前缀为语料根目录，定位规则见 `ufs-support-expert` 的 `references/standards-qa.md`）。
+> ⚠️ **版本缺口**：本语料为 UniPro v1.8（对应 UFS 3.1），而本 skill 默认基于 UFS 4.1 回答；UFS 4.x 配套为 UniPro 2.0。引用本语料回答链路层行为时必须声明该限制并标注【待确认】。
+> 下方章节号与页码用于定位；实际检索用 `Grep` 在语料目录中以英文原词搜索，命中后 `Read` 打开对应章节文件。
+
+- Contents — p7
+- Figures — p13
+- Tables — p18
+- 1 Introduction — p23
+  - 1.1 Scope — p23
+  - 1.2 Purpose — p24
+- 2 Terminology — p25
+  - 2.1 Definitions — p25
+  - 2.2 Service Primitives — p29
+  - 2.3 Abbreviations — p30
+  - 2.4 Acronyms — p30
+- 3 References — p33
+- 4 Architecture Overview (informative) — p35
+  - 4.1 UniPro Layering — p35
+  - 4.2 Comparison of UniPro to the OSI/RM — p35
+  - 4.3 Service Access Points (SAP) — p36
+    - 4.3.1 Service Primitives — p36
+    - 4.3.2 SAP Significance — p37
+    - 4.3.3 Data Flow Through the Stack — p37
+  - 4.4 Signal Interfaces — p38
+    - 4.4.1 CPort Signal Interface — p38
+    - 4.4.2 Interface to the Physical Layer — p38
+    - 4.4.3 T-MPI Interface for Testing (M-PHY Oriented) — p38
+  - 4.5 Protocol Data Units (PDU) — p38
+  - 4.6 Physical Layer (L1) — p39
+    - 4.6.1 M-PHY Technology — p39
+      - 4.6.1.1 Supported M-PHY Capabilities — p39
+    - 4.6.2 L1 Symbol Encoding — p39
+      - 4.6.2.1 M-PHY and Symbol Encoding — p39
+    - 4.6.3 M-PHY Data Rates — p40
+    - 4.6.4 M-PHY Power States — p40
+    - 4.6.5 L1 Idles — p41
+  - 4.7 PHY Adapter Layer (L1.5) — p42
+    - 4.7.1 L1.5 Multi-Lane Support — p42
+      - 4.7.1.1 L1.5 Multi-Lane Features for M-PHY — p42
+    - 4.7.2 L1.5 Power States and Power Modes — p42
+      - 4.7.2.1 L1.5 Controlling Power Modes for M-PHY — p43
+    - 4.7.3 L1.5 and Symbol Encoding — p44
+    - 4.7.4 PACP frames as Used with M-PHY — p44
+    - 4.7.5 L1.5 Automatic Capability Discovery (M-PHY only) — p45
+    - 4.7.6 PHY Testing — p45
+  - 4.8 Data Link Layer (L2) — p46
+    - 4.8.1 L2 Data Frames — p46
+    - 4.8.2 L2 Control Frames — p46
+    - 4.8.3 L2 Retransmission on Errors — p47
+    - 4.8.4 L2 Flow Control — p47
+    - 4.8.5 L2 Traffic Classes and Priorities — p47
+      - 4.8.5.1 Frame Preemption — p48
+      - 4.8.5.2 Single-TC Devices — p48
+  - 4.9 Network Layer (L3) — p48
+    - 4.9.1 L3 Packets — p48
+      - 4.9.1.1 Short Header Packets — p48
+      - 4.9.1.2 Long Header Packets — p48
+    - 4.9.2 L3 Devices and DeviceIDs — p49
+  - 4.10 Transport Layer (L4) — p49
+    - 4.10.1 L4 Connections — p49
+    - 4.10.2 L4 Segments — p49
+      - 4.10.2.1 Short Header Segments — p49
+    - 4.10.3 Communicating between L4 CPorts — p50
+    - 4.10.4 The L4 SAP and Messages — p50
+    - 4.10.5 End-to-End Flow Control in L4 — p50
+    - 4.10.6 CSD and CSV Mechanisms within a CPort — p51
+    - 4.10.7 Test Features — p51
+  - 4.11 DME — p51
+    - 4.11.1 Control Attributes — p51
+    - 4.11.2 Control Interfaces — p52
+  - 4.12 Backward Compatibility — p52
+  - 4.13 Supported Topologies — p52
+    - 4.13.1 Point-to-Point Links — p52
+    - 4.13.2 UniPro Networks — p54
+- 5 PHY Adapter Layer (L1.5) — p55
+  - 5.1 PHY Adapter Layer Service Functionality and Features — p55
+  - 5.2 Features Assumed from the PHY Layer — p56
+  - 5.3 PA_SAP — p56
+    - 5.3.1 Data Transfer Primitives — p56
+      - 5.3.1.1 PA_DATA.req — p57
+      - 5.3.1.2 PA_DATA.cnf_L — p57
+      - 5.3.1.3 PA_DATA.ind — p57
+      - 5.3.1.4 PA_DATA.rsp_L — p58
+      - 5.3.1.5 PA_ESCDATA.req — p58
+      - 5.3.1.6 PA_ESCDATA.cnf_L — p58
+      - 5.3.1.7 PA_ESCDATA.ind — p59
+      - 5.3.1.8 PA_ESCDATA.rsp_L — p59
+    - 5.3.2 Control Primitives — p59
+      - 5.3.2.1 PA_INIT.req — p60
+      - 5.3.2.2 PA_INIT.cnf_L — p60
+      - 5.3.2.3 PA_DL_PAUSE.ind — p61
+      - 5.3.2.4 PA_DL_PAUSE.rsp_L — p61
+      - 5.3.2.5 PA_DL_RESUME.ind — p61
+      - 5.3.2.6 PA_LANE_ALIGN.req — p62
+      - 5.3.2.7 PA_LANE_ALIGN.cnf_L — p62
+      - 5.3.2.8 PA_INIT.ind — p62
+    - 5.3.3 Status Primitives — p63
+      - 5.3.3.1 PA_ERROR.ind — p63
+  - 5.4 PA_LM_SAP — p64
+    - 5.4.1 Configuration Primitives — p64
+      - 5.4.1.1 PA_LM_GET.req — p66
+      - 5.4.1.2 PA_LM_GET.cnf_L — p66
+      - 5.4.1.3 PA_LM_SET.req — p67
+      - 5.4.1.4 PA_LM_SET.cnf_L — p67
+      - 5.4.1.5 PA_LM_PWR_MODE.ind — p68
+      - 5.4.1.6 PA_LM_PWR_MODE.rsp_L — p68
+      - 5.4.1.7 PA_LM_PWR_MODE_CHANGED.ind — p68
+      - 5.4.1.8 PA_LM_PEER_GET.ind — p69
+      - 5.4.1.9 PA_LM_PEER_GET.rsp — p69
+      - 5.4.1.10 PA_LM_PEER_SET.ind — p70
+      - 5.4.1.11 PA_LM_PEER_SET.rsp — p70
+      - 5.4.1.12 PA_LM_PEER_GET.req — p71
+      - 5.4.1.13 PA_LM_PEER_GET.cnf — p71
+      - 5.4.1.14 PA_LM_PEER_SET.req — p72
+      - 5.4.1.15 PA_LM_PEER_SET.cnf — p72
+    - 5.4.2 Control Primitives — p73
+      - 5.4.2.1 PA_LM_RESET.req — p74
+      - 5.4.2.2 PA_LM_RESET.cnf_L — p74
+      - 5.4.2.3 PA_LM_ENABLE_LAYER.req — p74
+      - 5.4.2.4 PA_LM_ENABLE_LAYER.cnf_L — p75
+      - 5.4.2.5 PA_LM_LINKSTARTUP.req — p75
+      - 5.4.2.6 PA_LM_LINKSTARTUP.cnf_L — p75
+      - 5.4.2.7 PA_LM_LINKSTARTUP.ind — p76
+      - 5.4.2.8 PA_LM_ENDPOINTRESET.req — p76
+      - 5.4.2.9 PA_LM_ENDPOINTRESET.cnf_L — p76
+      - 5.4.2.10 PA_LM_ENDPOINTRESET.ind — p77
+      - 5.4.2.11 PA_LM_HIBERNATE_ENTER.req — p77
+      - 5.4.2.12 PA_LM_HIBERNATE_ENTER.cnf_L — p77
+      - 5.4.2.13 PA_LM_HIBERNATE_ENTER.ind — p78
+      - 5.4.2.14 PA_LM_HIBERNATE_EXIT.req — p78
+      - 5.4.2.15 PA_LM_HIBERNATE_EXIT.cnf_L — p78
+      - 5.4.2.16 PA_LM_HIBERNATE_EXIT.ind — p79
+      - 5.4.2.17 PA_LM_PRE_HIBERNATE_EXIT.ind — p79
+      - 5.4.2.18 PA_LM_PRE_HIBERNATE_EXIT.rsp_L — p79
+      - 5.4.2.19 PA_LM_TEST_MODE.ind — p80
+      - 5.4.2.20 PA_LM_TEST_MODE.req — p80
+      - 5.4.2.21 PA_LM_TEST_MODE.cnf_L — p80
+      - 5.4.2.22 PA_LM_PHY_RESET.ind — p81
+      - 5.4.2.23 PA_LM_RX_SYMBOL_CNT.ind — p81
+      - 5.4.2.24 PA_LM_TX_SYMBOL_CNT.ind — p81
+  - 5.5 Structure and Encoding of Protocol Data Units — p82
+    - 5.5.1 Data PA_PDU — p82
+    - 5.5.2 Escaped Data PA_PDU — p82
+      - 5.5.2.1 DL Escaped Data PA_PDU — p82
+      - 5.5.2.2 PA Escaped Data PA_PDU — p83
+  - 5.6 Protocol Features — p83
+    - 5.6.1 UniPro Link Management — p83
+      - 5.6.1.1 Power Modes — p83
+    - 5.6.2 Lane Distribution and Merging — p85
+    - 5.6.3 Link Startup Sequence — p86
+      - 5.6.3.1 Phases of the Link Startup Sequence — p86
+      - 5.6.3.2 Terminating a Link Startup — p87
+      - 5.6.3.3 Error Processing during Link Startup — p87
+  - 5.7 PHY Adapter to MPHY Interaction — p88
+    - 5.7.1 Data Transmission — p88
+    - 5.7.2 PHY Control and Attributes — p88
+      - 5.7.2.1 LINERESET — p90
+    - 5.7.3 Symbol Translation — p90
+      - 5.7.3.1 Mapping of PA_PDU to PHY_SAP Symbols — p90
+      - 5.7.3.2 Burst Start and Deskew Pattern — p91
+      - 5.7.3.3 Dummy Burst — p91
+      - 5.7.3.4 Burst End — p91
+      - 5.7.3.5 Mapping of IDLE Sequences — p93
+      - 5.7.3.6 M-PHY Data Scrambling — p93
+      - 5.7.3.7 Skip Symbol Insertion — p95
+    - 5.7.4 Power State Mapping — p97
+    - 5.7.5 Error Mapping — p98
+    - 5.7.6 Trigger Mapping — p98
+    - 5.7.7 PA Control Protocol (PACP) — p99
+      - 5.7.7.1 PACP_PWR_req — p101
+      - 5.7.7.2 PACP_PWR_cnf — p103
+      - 5.7.7.3 PACP_CAP_ind — p104
+      - 5.7.7.4 PACP_CAP_EXT1_ind — p105
+      - 5.7.7.5 PACP_CAP_EXT2_ind — p106
+      - 5.7.7.6 PACP_EPR_ind — p108
+      - 5.7.7.7 PACP_TEST_MODE_req — p108
+      - 5.7.7.8 PACP_GET_req — p108
+      - 5.7.7.9 PACP_GET_cnf — p109
+      - 5.7.7.10 PACP_SET_req — p109
+      - 5.7.7.11 PACP_SET_cnf — p110
+      - 5.7.7.12 PACP_TEST_DATA — p110
+    - 5.7.8 Link Startup Sequence — p110
+      - 5.7.8.1 Initialization Phase — p111
+      - 5.7.8.2 Data Lane Discovery (Phases 0 and 0b) — p111
+      - 5.7.8.3 Data Lane Realignment (Phases 1 and 2) — p112
+      - 5.7.8.4 Link Startup Sequence Termination (Phases 3 and 4) — p113
+      - 5.7.8.5 Capability Exchange — p114
+    - 5.7.9 Capability Management — p115
+    - 5.7.10 (Re-)Initialization — p120
+    - 5.7.11 Lane Synchronization — p121
+    - 5.7.12 Link Configuration Procedure — p121
+      - 5.7.12.1 Error Handling — p122
+      - 5.7.12.2 Detailed Link Configuration Operation — p123
+      - 5.7.12.3 Configuring M-PHY MODULEs — p126
+      - 5.7.12.4 Power Mode Change Process with ADAPT — p129
+      - 5.7.12.5 User Data Within PACP_PWR Frames — p134
+      - 5.7.12.6 Error Recovery — p135
+    - 5.7.13 PA Hibernate — p137
+      - 5.7.13.1 Entering Hibernate — p137
+      - 5.7.13.2 Retained State Information — p139
+      - 5.7.13.3 Exiting Hibernate — p140
+    - 5.7.14 PEER Attribute GET and SET — p141
+      - 5.7.14.1 GET Operation — p142
+      - 5.7.14.2 SET Operation — p142
+      - 5.7.14.3 Replay Mechanism — p142
+    - 5.7.15 PHY Testing — p143
+      - 5.7.15.1 CJTPAT Sequences — p146
+      - 5.7.15.2 CRPAT Sequences — p146
+    - 5.7.16 Physical Layer Requirements — p147
+  - 5.8 Management Information Base and Protocol Constants — p147
+    - 5.8.1 PHY Adapter Common Attributes — p148
+    - 5.8.2 PHY Adapter M-PHY-Specific Attributes — p150
+- 6 Data Link Layer (L2) — p159
+  - 6.1 Data Link Layer Service Functionality and Features — p159
+  - 6.2 Services Assumed from PHY Adapter Layer — p160
+  - 6.3 DL_TCx_SAP — p160
+    - 6.3.1 Data Transfer Primitives — p160
+      - 6.3.1.1 DL_DATA.req — p160
+      - 6.3.1.2 DL_DATA.cnf_L — p161
+      - 6.3.1.3 DL_DATA.ind — p161
+      - 6.3.1.4 DL_DATA.rsp_L — p162
+  - 6.4 DL_LM_SAP — p162
+    - 6.4.1 Configuration Primitives — p162
+      - 6.4.1.1 DL_LM_GET.req — p163
+      - 6.4.1.2 DL_LM_GET.cnf_L — p164
+      - 6.4.1.3 DL_LM_SET.req — p164
+      - 6.4.1.4 DL_LM_SET.cnf_L — p165
+    - 6.4.2 Control Primitives — p166
+      - 6.4.2.1 DL_LM_RESET.req — p166
+      - 6.4.2.2 DL_LM_RESET.cnf_L — p167
+      - 6.4.2.3 DL_LM_ENABLE_LAYER.req — p167
+      - 6.4.2.4 DL_LM_ENABLE_LAYER.cnf_L — p167
+      - 6.4.2.5 DL_LM_LINKSTARTUP.req — p168
+      - 6.4.2.6 DL_LM_LINKSTARTUP.cnf_L — p168
+      - 6.4.2.7 DL_LM_HIBERNATE_ENTER.req — p169
+      - 6.4.2.8 DL_LM_HIBERNATE_ENTER.cnf_L — p169
+      - 6.4.2.9 DL_LM_HIBERNATE_EXIT.req — p170
+      - 6.4.2.10 DL_LM_HIBERNATE_EXIT.cnf_L — p170
+      - 6.4.2.11 DL_LM_PRE_HIBERNATE_EXIT.req — p170
+      - 6.4.2.12 DL_LM_PRE_HIBERNATE_EXIT.cnf_L — p171
+    - 6.4.3 Status Primitives — p171
+      - 6.4.3.1 DL_LM_ERROR.ind — p172
+      - 6.4.3.2 DL_LM_CTRL_NOFRAME.ind — p173
+      - 6.4.3.3 DL_LM_TC1_NOFRAME.ind — p174
+      - 6.4.3.4 DL_LM_TC0_NOFRAME.ind — p174
+      - 6.4.3.5 DL_LM_CTRL_FRAME.ind — p174
+      - 6.4.3.6 DL_LM_TC1_FRAME.ind — p175
+      - 6.4.3.7 DL_LM_TC0_FRAME.ind — p175
+  - 6.5 Structure and Encoding of Protocol Data Units — p176
+    - 6.5.1 Data Symbol — p177
+    - Control Symbol — p177
+    - 6.5.3 Data Frames — p179
+    - 6.5.4 Control Frames — p182
+      - 6.5.4.1 Data Link Layer Acknowledgment and Flow Control Frame — p182
+      - 6.5.4.2 Data Link Layer Negative Acknowledgment Control Frame — p183
+  - 6.6 Protocol Features — p183
+    - 6.6.1 PDU Composition Feature — p183
+      - 6.6.1.1 Preemption — p184
+    - 6.6.2 PDU Decomposition Feature — p185
+    - 6.6.3 Buffering Mechanism — p186
+    - 6.6.4 Arbitration Scheme — p186
+    - 6.6.5 Change of Certain Link Properties — p187
+    - 6.6.6 TCx Data Frame Transmission — p188
+    - 6.6.7 Flow Control — p188
+    - 6.6.8 Acknowledgment Operation — p194
+      - 6.6.8.1 Frame Sequence Number Identification — p195
+      - 6.6.8.2 Retransmission and Frame Acknowledgment Timeout Mechanism — p195
+    - 6.6.9 AFCx Frame Transmission — p198
+    - 6.6.10 NAC Frame Transmission — p198
+    - 6.6.11 Error Detection Mechanism — p200
+    - 6.6.12 PHY Initialization Condition — p200
+  - 6.7 Data Link Layer Initialization — p201
+  - 6.8 Management Information Base and Protocol Constants — p202
+- 7 Network Layer (L3) — p209
+  - 7.1 Network Layer Service Functionality and Features — p209
+  - 7.2 Network Layer Addressing — p210
+  - 7.3 Data Communication Between Devices — p211
+  - 7.4 Services Assumed From the Data Link Layer — p212
+  - 7.5 Limitations and Compatibility Issues — p212
+  - 7.6 N_TCx_SAP — p213
+    - 7.6.1 Data Transfer Primitives — p213
+      - 7.6.1.1 N_DATA_SHDR.req — p214
+      - 7.6.1.2 N_DATA_SHDR.cnf_L — p214
+      - 7.6.1.3 N_DATA_SHDR.ind — p215
+      - 7.6.1.4 N_DATA_SHDR.rsp_L — p215
+      - 7.6.1.5 N_DATA_LHDR_TRAP.req — p215
+      - 7.6.1.6 N_DATA_LHDR_TRAP.cnf_L — p216
+      - 7.6.1.7 N_DATA_LHDR_TRAP.ind — p216
+      - 7.6.1.8 N_DATA_LHDR_TRAP.rsp_L — p217
+  - 7.7 N_LM_SAP — p217
+    - 7.7.1 Configuration Primitives — p217
+      - 7.7.1.1 N_LM_GET.req — p218
+      - 7.7.1.2 N_LM_GET.cnf_L — p219
+      - 7.7.1.3 N_LM_SET.req — p219
+      - 7.7.1.4 N_LM_SET.cnf_L — p220
+    - 7.7.2 Control Primitives — p221
+      - 7.7.2.1 N_LM_RESET.req — p221
+      - 7.7.2.2 N_LM_RESET.cnf_L — p222
+      - 7.7.2.3 N_LM_ENABLE_LAYER.req — p222
+      - 7.7.2.4 N_LM_ENABLE_LAYER.cnf_L — p222
+      - 7.7.2.5 N_LM_HIBERNATE_ENTER.req — p223
+      - 7.7.2.6 N_LM_HIBERNATE_ENTER.cnf_L — p223
+      - 7.7.2.7 N_LM_HIBERNATE_EXIT.req — p223
+      - 7.7.2.8 N_LM_HIBERNATE_EXIT.cnf_L — p224
+      - 7.7.2.9 N_LM_PRE_HIBERNATE_EXIT.req — p224
+      - 7.7.2.10 N_LM_PRE_HIBERNATE_EXIT.cnf_L — p224
+    - 7.7.3 Status Primitives — p225
+      - 7.7.3.1 N_LM_DISCARD.ind — p225
+  - 7.8 Structure and Encoding of Network Protocol Data Units — p226
+    - 7.8.1 Data N_PDUs — p226
+      - 7.8.1.1 DT SH N_PDU — p226
+    - 7.8.2 N_PDU Fields — p226
+      - 7.8.2.1 L3 Header Type Field (L3s) — p227
+      - 7.8.2.2 Destination Device ID — p227
+      - 7.8.2.3 Payload – Network Service Data Unit — p227
+    - 7.8.3 Relationship of N_PDU Type Selection and Service Primitive Usage — p228
+  - 7.9 Protocol Features — p228
+    - 7.9.1 N_PDU Composition Feature — p228
+    - 7.9.2 N_PDU Decomposition Feature — p229
+    - 7.9.3 Header Format Analysis Feature — p229
+    - 7.9.4 Discard N_PDU Feature — p229
+  - 7.10 Packet Transmission — p230
+  - 7.11 Packet Reception — p230
+  - 7.12 Long Header Trap — p230
+  - 7.13 Network Layer and Data Link Layer Interaction — p231
+  - 7.14 Management Information Base and Protocol Constants — p231
+- 8 Transport Layer (L4) — p233
+  - 8.1 Transport Layer Service Functionality and Features — p233
+  - 8.2 Transport Layer Addressing — p234
+  - 8.3 Connection-Oriented (CO) Data Communication — p235
+  - 8.4 Segmentation and Reassembly — p236
+  - 8.5 End-to-End Flow Control (E2E FC) — p236
+  - 8.6 Services Assumed From the Network Layer — p236
+  - 8.7 Limitations and Compatibility Issues — p237
+  - 8.8 T_CO_SAP — p237
+    - 8.8.1 Data Transfer Primitives — p237
+      - 8.8.1.1 T_CO_DATA.req — p239
+      - 8.8.1.2 T_CO_DATA.cnf_L — p239
+      - 8.8.1.3 T_CO_DATA.ind — p240
+      - 8.8.1.4 T_CO_DATA.rsp_L — p240
+      - 8.8.1.5 T_CO_FLOWCONTROL.req — p241
+      - 8.8.1.6 T_CO_FLOWCONTROL.cnf_L — p242
+  - 8.9 T_LM_SAP — p242
+    - 8.9.1 Configuration Primitives — p242
+      - 8.9.1.1 T_LM_GET.req — p243
+      - 8.9.1.2 T_LM_GET.cnf_L — p244
+      - 8.9.1.3 T_LM_SET.req — p245
+      - 8.9.1.4 T_LM_SET.cnf_L — p245
+    - 8.9.2 Control Primitives — p247
+      - 8.9.2.1 T_LM_RESET.req — p247
+      - 8.9.2.2 T_LM_RESET.cnf_L — p248
+      - 8.9.2.3 T_LM_ENABLE_LAYER.req — p248
+      - 8.9.2.4 T_LM_ENABLE_LAYER.cnf_L — p248
+      - 8.9.2.5 T_LM_HIBERNATE_ENTER.req — p249
+      - 8.9.2.6 T_LM_HIBERNATE_ENTER.cnf_L — p249
+      - 8.9.2.7 T_LM_HIBERNATE_EXIT.req — p249
+      - 8.9.2.8 T_LM_HIBERNATE_EXIT.cnf_L — p250
+      - 8.9.2.9 T_LM_PRE_HIBERNATE_EXIT.req — p250
+      - 8.9.2.10 T_LM_PRE_HIBERNATE_EXIT.cnf_L — p250
+    - 8.9.3 Status Primitives — p251
+      - 8.9.3.1 T_LM_DISCARD.ind — p252
+  - 8.10 Structure and Encoding of Transport Protocol Data Units — p253
+    - 8.10.1 Data T_PDUs — p253
+      - 8.10.1.1 DT SH T_PDU — p253
+    - 8.10.2 T_PDU Fields — p254
+      - 8.10.2.1 L4 Header Type Field (L4s) — p254
+      - 8.10.2.2 DestCPortID_Enc — p255
+      - 8.10.2.3 Flow Control Token (FCT) — p255
+      - 8.10.2.4 End of Message (EOM) — p255
+      - 8.10.2.5 Payload — p256
+    - 8.10.3 Connection Management Feature — p256
+    - 8.10.4 Address Translation Feature — p257
+    - 8.10.5 Segmentation Feature — p257
+    - 8.10.6 Reassembly Feature — p258
+    - 8.10.7 T_PDU Composition Feature — p259
+    - 8.10.8 T_PDU Decomposition Feature — p259
+    - 8.10.9 Header Format Analysis Feature — p260
+    - 8.10.10 Explicit Flow Control Features — p260
+      - 8.10.10.1 End-to-End Flow Control Feature — p261
+      - 8.10.10.2 Controlled Segment Dropping Feature — p264
+    - 8.10.11 CPort Safety Valve — p267
+    - 8.10.12 Error Reporting for CSD and CSV — p268
+    - 8.10.13 Discard T_PDU Feature — p268
+  - 8.11 Segment Transmission — p268
+  - 8.12 Segment Reception — p269
+  - 8.13 CPort Arbitration — p269
+  - 8.14 UniPro Test Feature — p270
+    - 8.14.1 Algorithm for Discovering the Test Feature Instances in a DUT (informative) — p271
+    - 8.14.2 Configuration Primitives — p272
+    - 8.14.3 Traffic Generator (TstSrc) — p272
+      - 8.14.3.1 Activation — p272
+      - 8.14.3.2 Number of Generated Messages — p272
+      - 8.14.3.3 Message Length — p272
+      - 8.14.3.4 Byte Pattern — p272
+      - 8.14.3.5 Inter-Message Gap — p273
+      - 8.14.3.6 Summary of the General Test Feature and TstSrc Attributes — p274
+    - 8.14.4 Traffic Analyzer (TstDst) — p275
+      - 8.14.4.1 Activation — p275
+      - 8.14.4.2 End-to-End Flow Control — p275
+      - 8.14.4.3 Message Counting — p277
+      - 8.14.4.4 Message Analysis — p277
+      - 8.14.4.5 Summary of TstDst Attributes — p279
+  - 8.15 Transport Layer and Network Layer Interaction — p280
+  - 8.16 Management Information Base and Protocol Constants — p281
+- 9 Device Management Entity (DME) — p285
+  - 9.1 DME Control — p286
+  - 9.2 DME Configuration — p286
+    - 9.2.1 Attributes — p286
+    - 9.2.2 Attribute Routing — p286
+  - 9.3 DME Service Functionality and Features — p287
+    - 9.3.1 UniPro Cold Reset — p287
+    - 9.3.2 UniPro Warm Reset — p288
+    - 9.3.3 EndPointReset — p288
+  - 9.4 Initializing UniPro Attributes after Reset — p288
+  - 9.5 Hibernate — p289
+    - 9.5.1 Entering Hibernate — p289
+      - 9.5.1.1 Hibernate Entry Phase 1 Flow for Peer-to-Peer (P2P) Devices — p290
+      - 9.5.1.2 Hibernate Entry Phase 2 Flow — p291
+    - 9.5.2 Exiting Hibernate (Un-hibernate) — p291
+    - 9.5.3 Failing to Enter or Exit Hibernate — p292
+  - 9.6 DME Power Mode Change — p293
+    - 9.6.1 Issuing the Request — p293
+    - 9.6.2 Updating L2 Timer Values — p294
+    - 9.6.3 Completion — p294
+  - 9.7 Features Assumed From Other Layers — p294
+  - 9.8 DME_SAP — p295
+    - 9.8.1 Configuration Primitives — p295
+      - 9.8.1.1 DME_GET.req — p298
+      - 9.8.1.2 DME_GET.cnf_L — p298
+      - 9.8.1.3 DME_SET.req — p298
+      - 9.8.1.4 DME_SET.cnf_L — p299
+      - 9.8.1.5 DME_PEER_GET.req — p299
+      - 9.8.1.6 DME_PEER_GET.cnf — p299
+      - 9.8.1.7 DME_PEER_SET.req — p300
+      - 9.8.1.8 DME_PEER_SET.cnf — p300
+    - 9.8.2 Control Primitives — p301
+      - 9.8.2.1 DME_POWERON.req — p304
+      - 9.8.2.2 DME_POWERON.cnf_L — p304
+      - 9.8.2.3 DME_POWEROFF.req — p304
+      - 9.8.2.4 DME_POWEROFF.cnf_L — p305
+      - 9.8.2.5 DME_ENABLE.req — p305
+      - 9.8.2.6 DME_ENABLE.cnf_L — p305
+      - 9.8.2.7 DME_RESET.req — p305
+      - 9.8.2.8 DME_RESET.cnf_L — p306
+      - 9.8.2.9 DME_ENDPOINTRESET.req — p306
+      - 9.8.2.10 DME_ENDPOINTRESET.cnf_L — p306
+      - 9.8.2.11 DME_ENDPOINTRESET.ind — p307
+      - 9.8.2.12 DME_LINKSTARTUP.req — p307
+      - 9.8.2.13 DME_LINKSTARTUP.cnf_L — p307
+      - 9.8.2.14 DME_LINKSTARTUP.ind — p308
+      - 9.8.2.15 DME_LINKLOST.ind — p308
+      - 9.8.2.16 DME_HIBERNATE_ENTER.req — p308
+      - 9.8.2.17 DME_HIBERNATE_ENTER.cnf_L — p309
+      - 9.8.2.18 DME_HIBERNATE_ENTER.ind — p309
+      - 9.8.2.19 DME_HIBERNATE_EXIT.req — p309
+      - 9.8.2.20 DME_HIBERNATE_EXIT.cnf_L — p310
+      - 9.8.2.21 DME_HIBERNATE_EXIT.ind — p310
+      - 9.8.2.22 DME_POWERMODE.req — p310
+      - 9.8.2.23 DME_POWERMODE.cnf_L — p311
+      - 9.8.2.24 DME_POWERMODE.ind — p311
+      - 9.8.2.25 DME_TEST_MODE.req — p311
+      - 9.8.2.26 DME_TEST_MODE.cnf_L — p312
+      - 9.8.2.27 DME_TEST_MODE.ind — p312
+      - 9.8.2.28 DME_ERROR.ind — p313
+      - 9.8.2.29 DME_QoS.ind — p313
+  - 9.9 UniPro Versioning — p314
+  - 9.10 UniPro States — p315
+  - 9.11 Reset and Boot Procedures — p317
+    - 9.11.1 Reset Procedure — p317
+    - 9.11.2 Boot Procedure — p317
+    - 9.11.3 Boot Procedure Example (informative) — p318
+  - 9.12 DME DDB L1 — p321
+  - 9.13 Quality of Service Monitoring — p322
+    - 9.13.1 PA_INIT Monitoring — p322
+    - 9.13.2 Inbound Link Monitoring — p323
+    - 9.13.3 Outbound Link Monitoring — p323
+  - 9.14 DME Attributes for QoS Measurement — p324
+- Annex A Lane Management and Link Errors — p327
+  - A.1 PowerMode Change — p328
+  - A.2 Hibernate — p335
+- Annex B Data Link Layer (informative) — p337
+  - B.1 Reliability Scenarios — p337
+    - B.1.1 Timeout Mechanism — p337
+    - B.1.2 Retransmission Mechanism — p340
+  - B.2 Preemption Scenarios — p349
+    - B.2.1 Forward Link — p349
+    - B.2.2 Reverse Link — p350
+  - B.3 CCITT CRC-16 Example — p354
+- Annex C SAP Primitive Formalism (informative) — p355
+  - C.1 Additional SAP Primitives — p356
+- Annex D CPort Signal Interface (informative) — p359
+  - D.1 Multiplexed CPort Signal Interface — p360
+    - D.1.1 Signal Definition — p361
+    - D.1.2 Timing Diagrams — p368
+  - D.2 Non-Multiplexed CPort Signal Interface — p372
+    - D.2.1 Signal Definition — p372
+    - D.2.2 Timing Diagrams — p378
+- Annex E Options and Tunable Parameters (informative) — p381
+  - E.1 PHY Adapter Layer (L1.5) — p381
+    - E.1.1 Access to Attributes of a Peer Device — p381
+    - E.1.2 PHY Test Mode — p381
+  - E.2 Data Link Layer (L2) — p381
+    - E.2.1 Supported Traffic Classes — p381
+    - E.2.2 TX and RX Buffer Sizes — p382
+    - E.2.3 Maximum Supported Frame Size — p382
+    - E.2.4 Support for Preemption — p382
+  - E.3 Network Layer (L3) — p382
+    - E.3.1 Maximum Supported Packet Size — p382
+  - E.4 Transport Layer (L4) — p382
+    - E.4.1 Number of CPorts — p382
+    - E.4.2 Number of Test Features — p383
+    - E.4.3 CPort Arbitration Algorithm — p383
+    - E.4.4 Maximum Supported Segment Size — p383
+    - E.4.5 Static Connections — p383
+  - E.5 Device Management Entity — p383
+    - E.5.1 Powering On or Off the UniPro Stack — p383
+    - E.5.2 Access to Attributes of a Peer Device — p383
+    - E.5.3 Testing Mode — p383
+  - E.6 Static Configuration of a UniPro Device — p383
+- Annex F Recommended Pre-condition Messages for Hibernate Entry and Exit (informative) — p385
+- Annex G Alternative High Level Power Mode Change Control (informative) — p387

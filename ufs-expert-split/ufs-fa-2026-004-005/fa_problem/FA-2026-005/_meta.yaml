@@ -1,0 +1,31 @@
+case_id: "FA-2026-005"
+source_files:
+  - path: "downloads/SM2754BB1_H8_leakage_current_increase_20240730v1.pdf"
+    type: "pdf"
+    pages: 18
+    size_bytes: 1467339
+    sha256: "e8ba28318bd4f8002ff130002e7f12e248111da1c63184626b18ffe45538d53a"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 18
+  ocr_pages: 0
+  tables_extracted: 5
+  visual_pages_reviewed: [2, 4, 5, 8, 10, 11, 12, 16, 17]
+  images_preserved: 6
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 15
+hypothesis_count: 8
+
+known_issues:
+  - "p16/p17 为 Appendix 图表页，文字层仅页码（各 2 字符），内容依靠 PNG 视觉核对；图中纵轴标注为「电流(uA)」但刻度 0~1,500,000 与正文 LV2 300~350uA / LV3 约 150uA 量级不符，若按 nA 解读则与正文量级一致，纵轴单位标注【待确认】。"
+  - "p12 图表标注 25°C = 322.23022uA、85°C = 338.54404uA，差值为 16.31uA；正文写「+16.5uA」（对应 338.5-322.0）。保留原值并标【待确认】。"
+  - "p7 与 p9 的续航影响估算口径不一致（168h→166.5h 损失约 0.89%，48h→47.89h 损失约 0.23%），报告未给出基准功耗，【待确认】。"
+  - "p9 的异常差异下限「120uA」无法由「正常 450~780uA、异常接近 1mA」直接推出，【待确认】。"
+  - "根因结论（CDC 亚稳态）基于电路/时序分析与电路仿真，报告未提供硅上复现、片内观测点或电路修改后的对照实验，故 root_cause_status 只能为 candidate。"
+  - "logs/ 目录本批无独立日志文件，仅保留 .gitkeep 说明。"

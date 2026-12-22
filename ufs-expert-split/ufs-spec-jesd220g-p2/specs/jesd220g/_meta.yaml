@@ -1,0 +1,133 @@
+spec: JESD220G
+spec_version: UFS 4.1
+source_pdf: JESD220G.pdf
+source_pages: 542
+printed_offset: 20
+converted_at: '2026-09-24'
+scope: 全文：Chapters 1-15 与 Annex A-E（器件协议层：UPIU、SCSI 命令、Descriptor/Flag/Attribute、电源管理、RPMB
+  安全、WriteBooster）
+tool: pymupdf 1.28.2 (text layer + find_tables lines_strict)
+preprocessing: 'The source PDF carries a diagonal ''ramaxel'' watermark (text color
+  0xD0D0D0). It was removed by redaction + TextWriter rebuild into .work/JESD220G.clean.pdf,
+  preserving the embedded TOC (593 entries) via get_toc/set_toc. All conversion reads
+  the cleaned PDF; every file''s `pdf_pages` refers to that cleaned copy, whose page
+  numbering is identical to the original.
+
+  '
+chapters_converted:
+- section: 12.4.7.3
+  file: ch-12.4.7.3-rpmb-operations-in-normal-rpmb-mode.md
+  pdf_pages: 325-345
+  printed_pages: 305-325
+  tables: 11
+  tables_verified: true
+- section: 12.4.7.4
+  file: ch-12.4.7.4-rpmb-operations-in-advanced-rpmb-mode.md
+  pdf_pages: 345-373
+  printed_pages: 325-353
+  tables: 30
+  tables_verified: true
+- section: '12.5'
+  file: ch-12.5-malware-protection.md
+  pdf_pages: 373-374
+  printed_pages: 353-354
+  tables: 1
+  tables_verified: true
+chapters_skipped:
+- section: '5'
+  reason: no body of its own (heading-only section)
+- section: '6'
+  reason: no body of its own (heading-only section)
+- section: '7'
+  reason: no body of its own (heading-only section)
+- section: '8'
+  reason: no body of its own (heading-only section)
+- section: '9'
+  reason: no body of its own (heading-only section)
+- section: '10'
+  reason: no body of its own (heading-only section)
+- section: '10.9'
+  reason: no body of its own (heading-only section)
+- section: '11'
+  reason: no body of its own (heading-only section)
+- section: '11.5'
+  reason: no body of its own (heading-only section)
+- section: '12.3'
+  reason: no body of its own (heading-only section)
+- section: '12.4'
+  reason: no body of its own (heading-only section)
+- section: '13'
+  reason: no body of its own (heading-only section)
+- section: '13.1'
+  reason: no body of its own (heading-only section)
+- section: '13.2'
+  reason: no body of its own (heading-only section)
+- section: '13.3'
+  reason: no body of its own (heading-only section)
+- section: '13.4'
+  reason: no body of its own (heading-only section)
+- section: '14'
+  reason: no body of its own (heading-only section)
+figures_total: 20
+figures_described: 20
+figures_human_verified: 20
+verification:
+  sections_in_scope: 289/289 covered
+  yaml_filename_h1_consistency: 155/155
+  keywords_greppable: hit (bRefClkFreq 11, fDeviceInit 17, HIBERN8 18, bBootLunEn
+    16, WriteBooster 100, RPMB 399)
+  tables_line_verified:
+  - '11.71'
+  - '10.19'
+  - '12.10'
+  - '6.12'
+  - '11.27'
+  figures_described: 100/100
+  no_silent_loss: 18197 PDF text lines over 522 pages, 0 not found in the corpus (20
+    front-matter lines excluded)
+  checks_script: .work/check_spec.py
+  result: ALL PASS
+known_issues:
+- Table 14.28 prints attribute IDN '1E' without the trailing 'h' in the source PDF
+  (verified against the original JESD220G.pdf, not a conversion artifact). The corpus
+  is faithful; do not silently 'correct' it.
+- This PDF reuses table numbers (e.g. Tables 14.4-14.9 each appear twice). A table
+  number is therefore NOT a unique key - always cite the section/file together with
+  the number.
+- 'Table 11.16 (Read Capacity (16) Parameter Data, pdf p222): the merged cell holding
+  ''LOWEST ALIGNED LOGICAL BLOCK ADDRESS'' has no interior ruling lines, so PyMuPDF''s
+  grid detection cannot see that cell. Its text is preserved but placed in the nearest
+  detected column, so that row''s column alignment is approximate.'
+- PyMuPDF groups same-baseline text runs into one line even across table columns (e.g.
+  the wrapped name 'oosterBufferSize' plus 'Read only' from the neighbouring column).
+  Such lines are split back at gaps wider than 6pt. If a future revision shows two
+  cells' text fused, this threshold is the first thing to check.
+- Chapter 11's title dash differs between the running text and the embedded TOC; the
+  corpus reproduces the TOC form, which appears in parent_sections ('11 UFS Application
+  (UAP) Layer - SCSI Commands').
+- 'figures.md descriptions are machine-generated: each one is a verbatim transcription
+  of the printed text inside the figure''s bounding box (from the PDF text layer).
+  Arrow directions, branch conditions and timing order are NOT recoverable from the
+  text layer, so an entry is trustworthy only after proofreading. Thirty-four figures
+  were proofread - core state machines 7.5/7.8/12.1/13.5/13.24, timing diagrams 6.2/7.3/13.3/10.4/10.5/10.6,
+  and the whole RPMB set 12.2-12.24: each carries a per-row source citation (section
+  or table number) and the body text takes precedence over the drawing. All other
+  entries remain 未校对 and their transition semantics are treated as 【待确认】.'
+- Section spans are page-inclusive (a section's text spills onto the next section's
+  start page). The last page of a span also carries the first lines of the following
+  section; those lines belong to that next section's own file and are deliberately
+  not repeated here.
+- Sections 11, 11.5 and 14 are heading-only containers with no prose of their own.
+- 'Some sections were split or merged differently from the earlier ch11/14-only corpus:
+  11.3.16 (WRITE (16)) and 11.3.17 (REQUEST SENSE) are now separate files (each over
+  the 50-line merge threshold), so a citation to the old ''ch-11.3.16-11.3.17-write-16-command.md''
+  no longer resolves.'
+split:
+  skill: ufs-spec-jesd220g-p2
+  part: 2
+  of: 3
+  original_chapters: 155
+  original_figures: 100
+  other_skills:
+  - ufs-spec-jesd220g-p1
+  - ufs-spec-jesd220g-p3

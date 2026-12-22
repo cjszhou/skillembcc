@@ -1,0 +1,34 @@
+case_id: "FA-2026-015"
+source_files:
+  - path: "downloads/[FAR][UnionMem][SM2754BB1][BICS5] QD30 Write stuck isssue_X0827.pdf"
+    type: "pdf"
+    pages: 14
+    size_bytes: 1781389
+    sha256: "09fa3d6b521125332d95cb6927786fe86fa7ee07e9b5b22de8d7d82df27976c2"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 14
+  ocr_pages: 0
+  tables_extracted: 4
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13]
+  images_preserved: 6
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 11
+hypothesis_count: 7
+
+known_issues:
+  - "本案例无独立日志文件；报告内 RMA log 与 PA trace 信息以页级证据记录（E003 PA trace、E004 RMA log、E005 SRAM test tinycode 日志截图），logs/ 目录仅保留 .gitkeep。"
+  - "报告仅建议以 PFA 确认 RTT SRAM 状态（PDF p7），RTT SRAM 的物理确认未完成，因此根因只能写候选（root_cause_status: candidate），不得升级为已验证。"
+  - "Address Multi 0xEC0 若按字节偏移解释为 3776 字节，超过 RTT SRAM 合计 2880 字节（2.8125KB）；报告未明示该字段的计量单位。按报告给出的位域解码（bit[11:5]=rtt_addr[6:0]=0x76、bit[4:0]=width position=0x0）与表格 depth 128、width position 0x0~0x13 自洽，但地址编码方式【待确认】。"
+  - "PDF p9 表格中 UPIU Mem 一行文字为红色标注，报告未说明该标注含义，也未明确 RTT SRAM 是否属于 UPIU Mem，二者关系【待确认】；不得据此断言 RTT SRAM 仅有 SED 纠错。"
+  - "PDF p10 右侧晶圆分布图的图题与图例被水印遮挡，图例含义【待确认】；样品坐标（Fab ID 0 / Lot ID P41W88 / Wafer 3 / Die Location X 41 / Die Location Y 54）与 EFuse 值清晰可读，已逐项核对。"
+  - "报告 Summary 写作 Device SM2754BB，而原始文件名与页面水印写作 SM2754BB1；产品代号以报告正文为准并保留两种写法，未做推断。"
+  - "保留图片为原报告整页渲染（未做像素级脱敏），图中仍含原报告水印文字（客户名与 Confidential 标记，属原报告标注：客户机密）；所有文字产物已按脱敏规则替换为「模组厂A」。"
+  - "报告未提供 QD30 测试所用的测试程序/平台版本、测试温度条件；Fail time 仅给出「<3 mins」上限，未给出实际时长。"
+  - "源 PDF 文件名含客户简称，仅在 _meta.yaml 的 path 字段保留以维持可追溯性，其余产物统一使用「模组厂A」。"

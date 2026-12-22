@@ -1,0 +1,26 @@
+# FA-2026-016 假设与排除项
+
+说明：状态取值限定为 `未评估` / `弱支持` / `候选` / `已排除` / `已验证`。「疑似」「可能」「怀疑」「分析认为」一律只能落到 `候选` 或 `弱支持`。本表引用证据编号见 `evidence/evidence-index.md`。
+
+| Hypothesis ID | 假设 | 支持证据 | 反证/排除证据 | 未完成验证 | 当前状态 |
+|---|---|---|---|---|---|
+| H01 | 模组厂A UFS FW 在 S3 唤醒 UniPro Link Startup / Relink Flow 中执行 FTL FBL 时存在 Bug，导致 UFS link Status Check 失败、FW 卡在等待 `UFSDC_DEVICE_CONTROL_STATUS_UCRDY` 寄存器而 hang，最终平台蓝屏/黑屏（原报告主张的根因） | E004（交叉测试：Fail 现象跟随 UFS 样品走；更换 PASS UFS 后同平台 500 Cycle × 2 轮 PASS，换回原 Fail UFS 复测再次 Fail）；E006（同平台友商 UFS 对比：#2 平台模组厂A 蓝屏、竞品厂商A/B PASS）；E022（TFW-Y0226-V8 观察到 Link lost 后 relink 到一半卡在 UniPro Task done）；E024（Uart log：UniPro Link Lost，relink 一半卡在 UniPro Task done）；E025（Pass/Fail PA 与 Uart Log 显示 FW 等待 UFSDC_DEVICE_CONTROL_STATUS_UCRDY；FBL Flow 标注 Stuck Here!）；E026（Fail Analysis 流程的 Relink flow 分支）；E027（**删除 Relink Flow 中 FTL FBL 流程后 #1,#2,#3,#4 共 4pcs 原 Fail 平台各 500 Cycle PASS**）；E028（报告 Root Cause 表述） | 无（未发现与「现象跟随样品走」相矛盾的数据） | 1) 修复后放测 FW 的正式版本号与量产导入状态报告未提供（E023 仅写「使用移除 Uart 功能的 TFW 进行放测」）；2) 未做「保留 FTL FBL 但仅修正其他项」的反向对照以单独确认 FTL FBL 的必要性 | 已验证 |
+| H02 | 平台 S3 Sleep 期间 UFS VCC/VCCQ 完全掉电（Power IC Enable 使用 SOC 的 SLP-S3 信号）是本次蓝屏/黑屏的根因 | E007（SMI Remote 检查发现不确定的 SPOR 记录，怀疑 S3 测试中存在异常掉电）；E008（示波器实测 S3 Sleep 时 VCC/VCCQ 完全掉电，约 60s）；E009（电源方案分析：SLP-S3 拉低导致 Power IC 停止工作）；E010（掉电沿 2.96 ms / 上电沿 0.92 ms）；E014（报告明确 S3 Sleep 期间 VCCQ 掉电违反 SPEC） | E004（**在同一掉电条件下的 #1/#2 Fail 平台上更换 S3 测试 PASS 的 UFS 后，500 Cycle × 2 轮 PASS；换回原 Fail UFS 复测再次 Fail**，说明掉电条件本身不足以解释蓝屏）；E011（代工厂B 900W Gen5 + 模组厂A UFS2.2 采用 Modern Standby、Power IC Enable 用 S0、VCC/VCCQ 不掉电且未见异常） | 1) 报告未做「掉电 / 不掉电」的对照实验（如保持 SLP-S3 高电平或在 S3 期间维持供电）；2) 平台侧电源方案是否被修改、修改后是否复现，报告未记录；3) 该掉电本身作为 SPEC 违规项仍需平台侧单独闭环 | 已排除（**范围限定**：仅在「同一掉电条件下更换为 PASS UFS 后 500 Cycle × 2 轮 PASS」与「不掉电的 Modern Standby 对照方案未见异常」的范围内排除其作为本次蓝屏根因；报告未做掉电/不掉电对照实验，该掉电违反 SPEC 属独立的平台电源方案问题，不得据此写成全局结论「已排除电源掉电」） |
+| H03 | Windows 系统版本（Win10 22H2 19045.2728）是本次蓝屏的根因 | E005（Win10-22H2-2728 在 500Cycle 内 100% 复现；Lan Update 到 Win10-22H2-5487 后无蓝屏和黑屏；切到 Win11 24H2 1150 后无蓝屏和黑屏）；E014（S3 期间 VCCQ 掉电场景下问题暴露） | E027（**在未变更 Windows 版本的前提下，仅删除 Relink Flow 中 FTL FBL 流程后，原 Fail 平台各 500 Cycle PASS**，说明系统版本不是根因）；E005 同页测试日报中 Win11 平台后续仍有黑屏/蓝屏记录（如「Win11 1780 Cycle 黑屏」） | 1) 报告未给出 Win10 5487 / Win11 24H2 1150 与 Win10 2728 在 S3 唤醒包序列上的逐项差异；2) 系统版本影响复现率/复现时间的机理未验证 | 已排除（作为根因；**保留限定**：Windows 系统版本显著影响复现率与复现时间，Win10 22H2 19045.2728 是本案例的高复现环境，属复现条件而非根因） |
+| H04 | 主机侧内存/软件因素导致 `svchost.exe` 崩溃，从而引发蓝屏（报告 DMP 分析方向） | E012（DMP 字段：`BUGCHECK_CODE: ef`、`CRITICAL_PROCESS: svchost.exe`、`ERROR_CODE: (NTSTATUS) 0x92626040`、`SYMBOL_NAME: ntdll!RtlDispatchException+3e`）；E013（报告列出驱动程序问题、软件冲突、内存问题、系统文件损坏四项可能原因） | E004（Fail 现象跟随 UFS 样品走，同平台换 UFS 后 500 Cycle × 2 轮 PASS）；E006（同平台友商 UFS 未复现）；E027（仅修改 UFS FW 后原 Fail 平台各 500 Cycle PASS） | 1) 报告未做主机内存诊断（如内存测试、替换内存）与软件环境对照；2) `ERROR_CODE 0x92626040` 为自定义错误码、无标准描述，DMP 侧无法进一步定位；3) 未验证 DMP 中的进程崩溃是蓝屏的原因还是 S3 唤醒失败的结果 | 已排除（作为根因；**范围限定**：排除依据来自交叉测试与 FW 修复验证，而非主机侧硬件/软件诊断，报告未做主机侧内存与软件环境对照实验） |
+| H05 | 抓包中 `PACP_EPR_ind` UPIU 的出现时机可用于区分 S3 测试 PASS / Fail | E020（蓝屏 PA 中 2861.37s 出现 PACP_EPR_ind，随后 Line-Reset 后 Device 卡住）；E021（S3 PASS 与 S3 BSOD 抓包均出现 Line-Reset → PACP EPR ind → Line-Reset 序列） | E029（8 组抓包中 PASS / 黑屏 / 黑屏0213 / BSOD / Win11-PASS 场景均出现该 UPIU，△t(line-reset-EPR) 与 △t(EPR-line-reset) 在不同场景下量级一致）；E030（报告结论：各种 PASS/Fail 场景下 PACP_EPR_ind UPIU 出现的时机无特殊规律） | 1) 第 8 列 △t(EPR-line-reset) = 302.67003 ms 与同列约 2.62 ms 量级不一致，是否属异常点未确认（【待确认】） | 已排除 |
+| H06 | S3 唤醒后 Initial 前后 Host 多笔 UPIU 无 Device Response，属 UFS Device 侧无响应（UFS 侧缺陷线索） | E018（PASS PA 中唤醒后 Initial 前后 Host 很多 UPIU Device 都没有 Response，多次录取现象一致；红框标注「Device无响应」） | E019（**使用示波器确认 S3 PASS 时 Device 有响应 Response，PA 中无 Response 属协议分析仪在此处存在丢包所致**；Fail 波形中 Host 有继续发命令、Device 也有回复） | 1) 协议分析仪丢包的具体触发条件（速率/负载/探头设置）报告未说明 | 已排除 |
+| H07 | 平台/主机侧在 S3 唤醒时额外发送 End Point Reset（PACP_EPR_ind）属主机侧缺陷，是本次失效的根因 | E020（Host 在 2861.37s 发送 PACP_EPR_ind，随后再次发送 Line-Reset，Device 响应后卡住）；E025（主机在第一次 line-Reset 之后又发送了一次 End Point Reset）；E030（代工厂B 900W Gen4 便携本平台「有」PACP_EPR_ind） | E021（S3 PASS 抓包同样出现该序列）；E030（报告结论：出现时机无特殊规律；另 3 类平台无该 UPIU 但其中 V 系列为 UFS2.2/Modern Standby、Raptor Lake 为 ChromeOS/Suspend，不构成同条件对照）；E027（**未修改 Host/平台侧，仅删除 UFS FW 的 FTL FBL 流程后原 Fail 平台各 500 Cycle PASS**） | 1) 未做「平台侧不发送 End Point Reset」的对照实验；2) 该 Host 行为在其他平台上的必要性（协议层面）未评估 | 已排除（作为根因；平台侧行为在 PASS 与 Fail 场景均出现，且仅改 FW 即消失） |
+| H08 | Uart 打印功能（H8 唤醒时打印 Uart）影响 S3 测试结果 | E022（TFW-Y0227-V1 关闭 H8 唤醒打印 Uart 时无 Uart 印出并复现蓝屏；TFW-Y0227-V2 打开后 PASS；TFW-Y0228-V3 移除 Uart 功能后 657+ Cycle PASS；TFW-Y0224-V1、TFW-Y0225-V5 开机卡顿无法正常运行）；E023（报告选择使用移除 Uart 功能的 TFW 进行放测） | E022（同为 Support Uart 版本，Y0225-V2/V3、Y0226-V6 均 PASS，Y0225-V4、Y0226-V7、Y0226-V8 均复现蓝屏，Uart 功能状态相同而结果不同）；E022（TFW-Y0228-V2 保留了 Uart 且 855+ Cycle PASS，说明移除 Uart 并非 PASS 的必要条件） | 1) 报告未给出「仅保留 Uart、不删除 FTL FBL」的对照版本测试结果；2) Uart 打印对唤醒时序的干扰量（耗时/中断影响）未量化；3) 移除 Uart 是否影响其他功能未评估 | 弱支持（不能单独归因；报告的放测选择基于移除 Uart 的版本，但 V2 保留 Uart 亦 PASS） |
+
+## 状态汇总
+
+| 状态 | 条数 | Hypothesis ID |
+|---|---:|---|
+| 已验证 | 1 | H01 |
+| 已排除 | 6 | H02（含范围限定）、H03（含限定）、H04（含范围限定）、H05、H06、H07 |
+| 弱支持 | 1 | H08 |
+| 候选 | 0 | — |
+| 未评估 | 0 | — |
+
+（合计：1 + 6 + 1 = 8 条，与 `_meta.yaml` 的 `hypothesis_count: 8` 一致。）

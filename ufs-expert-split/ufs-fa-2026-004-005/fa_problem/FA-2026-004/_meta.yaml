@@ -1,0 +1,32 @@
+case_id: "FA-2026-004"
+source_files:
+  - path: "downloads/SM2754 PLLBW.pdf"
+    type: "pdf"
+    pages: 7
+    size_bytes: 1791356
+    sha256: "0d6608cb3553248e90a464945c0aeecdbe11fc68b3316ce013c9877365709238"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+deidentification_note: "source_files.path 保留原始 PDF 文件名，仅用于回查定位（按 CASE_REGISTRY.md 第 3 节模板要求）。"
+
+extraction:
+  text_pages: 7
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7]
+  images_preserved: 4
+
+case_status: "evidence-extracted"
+root_cause_status: "not-verified"
+evidence_count: 11
+hypothesis_count: 5
+
+known_issues:
+  - "本文为设计说明（design note），不是失效分析报告：全文无客户问题、无失效样品、无失效现象，case.md 与 conclusion.md 的失效相关小节按「无/不适用/未评估」处理，不得据此生成失效根因。"
+  - "本批无独立日志文件，logs/ 仅保留 .gitkeep。"
+  - "原文 p2 出现「900MHz相容問題片」表述，与全文 PLL 带宽默认值 900KHz 量纲不一致（疑为原文笔误），保留原值并标【待确认】。"
+  - "p4 数据表仅给出 Free-run / 300 KHz / 2100 KHz 三档 Fp-p 值，未给出默认值 900 KHz 的对应实测值。"
+  - "p5/p6 的抖动滤波效应由示波器眼图截图呈现，图中可读的量化结论有限，眼图上的细微差异需按图片观察描述，不额外推断数值。"
+  - "PDF 元数据 author 字段含人员姓名，已按脱敏规则不进入任何产物；主控代号 SM2754 保留。"

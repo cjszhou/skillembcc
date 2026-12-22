@@ -1,0 +1,421 @@
+spec: JESD220G
+spec_version: UFS 4.1
+source_pdf: JESD220G.pdf
+source_pages: 542
+printed_offset: 20
+converted_at: '2026-09-24'
+scope: 全文：Chapters 1-15 与 Annex A-E（器件协议层：UPIU、SCSI 命令、Descriptor/Flag/Attribute、电源管理、RPMB
+  安全、WriteBooster）
+tool: pymupdf 1.28.2 (text layer + find_tables lines_strict)
+preprocessing: 'The source PDF carries a diagonal ''ramaxel'' watermark (text color
+  0xD0D0D0). It was removed by redaction + TextWriter rebuild into .work/JESD220G.clean.pdf,
+  preserving the embedded TOC (593 entries) via get_toc/set_toc. All conversion reads
+  the cleaned PDF; every file''s `pdf_pages` refers to that cleaned copy, whose page
+  numbering is identical to the original.
+
+  '
+chapters_converted:
+- section: 13.1.1-13.1.3
+  file: ch-13.1.1-13.1.3-introduction.md
+  pdf_pages: 374-380
+  printed_pages: 354-360
+  tables: 3
+  tables_verified: true
+- section: 13.1.4-13.1.7
+  file: ch-13.1.4-13.1.7-initialization-process-without-boot-code-download.md
+  pdf_pages: 380-382
+  printed_pages: 360-362
+  tables: 1
+  tables_verified: true
+- section: 13.2.1-13.2.2
+  file: ch-13.2.1-13.2.2-introduction.md
+  pdf_pages: 382-385
+  printed_pages: 362-365
+  tables: 1
+  tables_verified: true
+- section: 13.2.3
+  file: ch-13.2.3-logical-unit-configuration.md
+  pdf_pages: 385-391
+  printed_pages: 365-371
+  tables: 1
+  tables_verified: true
+- section: 13.3.1-13.3.3
+  file: ch-13.3.1-13.3.3-overview.md
+  pdf_pages: 391-392
+  printed_pages: 371-372
+  tables: 0
+  tables_verified: true
+- section: 13.4.1-13.4.3
+  file: ch-13.4.1-13.4.3-overview.md
+  pdf_pages: 392-393
+  printed_pages: 372-373
+  tables: 1
+  tables_verified: true
+- section: 13.4.4
+  file: ch-13.4.4-background-operations-mode.md
+  pdf_pages: 393-396
+  printed_pages: 373-376
+  tables: 1
+  tables_verified: true
+- section: 13.4.5-13.4.7
+  file: ch-13.4.5-13.4.7-power-off-notification.md
+  pdf_pages: 396-402
+  printed_pages: 376-382
+  tables: 1
+  tables_verified: true
+- section: 13.4.8-13.4.12
+  file: ch-13.4.8-13.4.12-real-time-clock-information.md
+  pdf_pages: 402-411
+  printed_pages: 382-391
+  tables: 1
+  tables_verified: true
+- section: 13.4.13-13.4.15
+  file: ch-13.4.13-13.4.15-queue-depth-definition.md
+  pdf_pages: 411-416
+  printed_pages: 391-396
+  tables: 0
+  tables_verified: true
+- section: 13.4.16-13.4.17
+  file: ch-13.4.16-13.4.17-temperature-event-notification.md
+  pdf_pages: 416-417
+  printed_pages: 396-397
+  tables: 0
+  tables_verified: true
+- section: 13.4.18
+  file: ch-13.4.18-writebooster.md
+  pdf_pages: 417-426
+  printed_pages: 397-406
+  tables: 0
+  tables_verified: true
+- section: 13.4.19
+  file: ch-13.4.19-barrier-command.md
+  pdf_pages: 426-429
+  printed_pages: 406-409
+  tables: 0
+  tables_verified: true
+- section: 13.4.20
+  file: ch-13.4.20-host-initiated-defragmentation.md
+  pdf_pages: 429-436
+  printed_pages: 409-416
+  tables: 0
+  tables_verified: true
+- section: 13.4.21
+  file: ch-13.4.21-fast-recovery-mode.md
+  pdf_pages: 436-437
+  printed_pages: 416-417
+  tables: 0
+  tables_verified: true
+- section: 13.5-13.6
+  file: ch-13.5-13.6-ufs-cache.md
+  pdf_pages: 437-438
+  printed_pages: 417-418
+  tables: 0
+  tables_verified: true
+- section: 13.6.1-13.6.2
+  file: ch-13.6.1-13.6.2-introduction.md
+  pdf_pages: 438-442
+  printed_pages: 418-422
+  tables: 0
+  tables_verified: true
+- section: '14.1'
+  file: ch-14.1-ufs-descriptors.md
+  pdf_pages: 442-443
+  printed_pages: 422-423
+  tables: 1
+  tables_verified: true
+- section: 14.1.1-14.1.4
+  file: ch-14.1.1-14.1.4-descriptor-types.md
+  pdf_pages: 443-447
+  printed_pages: 423-427
+  tables: 0
+  tables_verified: true
+- section: 14.1.5
+  file: ch-14.1.5-descriptor-definitions.md
+  pdf_pages: 447-487
+  printed_pages: 427-467
+  tables: 35
+  tables_verified: true
+- section: '14.2'
+  file: ch-14.2-flags.md
+  pdf_pages: 487-492
+  printed_pages: 467-472
+  tables: 3
+  tables_verified: true
+- section: '14.3'
+  file: ch-14.3-attributes.md
+  pdf_pages: 492-519
+  printed_pages: 472-499
+  tables: 2
+  tables_verified: true
+- section: 15-Annex A
+  file: ch-15-Annex A-ufs-mechanical-standard.md
+  pdf_pages: 519-520
+  printed_pages: 499-500
+  tables: 0
+  tables_verified: true
+- section: A.1-A.2
+  file: ch-A.1-A.2-overview.md
+  pdf_pages: 520-521
+  printed_pages: 500-501
+  tables: 1
+  tables_verified: true
+- section: Annex B
+  file: ch-Annex B-annex-b-informative-reference-clock-measurement-procedure.md
+  pdf_pages: 521-521
+  printed_pages: 501-501
+  tables: 0
+  tables_verified: true
+- section: B.1-B.3
+  file: ch-B.1-B.3-random-rms-jitter-measurement-procedure.md
+  pdf_pages: 521-523
+  printed_pages: 501-503
+  tables: 1
+  tables_verified: true
+- section: B.4
+  file: ch-B.4-test-setup.md
+  pdf_pages: 523-524
+  printed_pages: 503-504
+  tables: 0
+  tables_verified: true
+- section: Annex C
+  file: ch-Annex C-annex-c-informative-reference-clock-detection-in-hs-lss-an-implementation-example.md
+  pdf_pages: 524-524
+  printed_pages: 504-504
+  tables: 0
+  tables_verified: true
+- section: C.1-C.2
+  file: ch-C.1-C.2-overview.md
+  pdf_pages: 524-525
+  printed_pages: 504-505
+  tables: 0
+  tables_verified: true
+- section: Annex D
+  file: ch-Annex D-annex-d-informative-board-design-guideline.md
+  pdf_pages: 525-525
+  printed_pages: 505-505
+  tables: 0
+  tables_verified: true
+- section: D.1-D.2
+  file: ch-D.1-D.2-overview.md
+  pdf_pages: 525-528
+  printed_pages: 505-508
+  tables: 3
+  tables_verified: true
+- section: D.3
+  file: ch-D.3-system-board-pcb-noise-margin-recommendation.md
+  pdf_pages: 528-529
+  printed_pages: 508-509
+  tables: 2
+  tables_verified: true
+- section: Annex E
+  file: ch-Annex E-annex-e-informative-differences-between-revisions.md
+  pdf_pages: 529-529
+  printed_pages: 509-509
+  tables: 0
+  tables_verified: true
+- section: E.1
+  file: ch-E.1-changes-between-jesd220g-and-its-predecessor-jesd220f-august-2022.md
+  pdf_pages: 529-529
+  printed_pages: 509-509
+  tables: 0
+  tables_verified: true
+- section: E.1.1-E.1.2
+  file: ch-E.1.1-E.1.2-new-features.md
+  pdf_pages: 529-529
+  printed_pages: 509-509
+  tables: 0
+  tables_verified: true
+- section: E.1.3
+  file: ch-E.1.3-changes-in-features-already-defined-in-ufs-4-0.md
+  pdf_pages: 529-530
+  printed_pages: 509-510
+  tables: 0
+  tables_verified: true
+- section: E.2
+  file: ch-E.2-changes-between-jesd220f-and-its-predecessor-jesd220e-january-2020.md
+  pdf_pages: 530-530
+  printed_pages: 510-510
+  tables: 0
+  tables_verified: true
+- section: E.2.1-E.2.2
+  file: ch-E.2.1-E.2.2-new-features-or-new-definitions.md
+  pdf_pages: 530-531
+  printed_pages: 510-511
+  tables: 0
+  tables_verified: true
+- section: E.2.3
+  file: ch-E.2.3-changes-in-features-already-defined-in-ufs-3-1.md
+  pdf_pages: 531-532
+  printed_pages: 511-512
+  tables: 0
+  tables_verified: true
+- section: E.3
+  file: ch-E.3-changes-between-jesd220e-and-its-predecessor-jesd220d-january-2018.md
+  pdf_pages: 532-532
+  printed_pages: 512-512
+  tables: 0
+  tables_verified: true
+- section: E.3.1-E.3.2
+  file: ch-E.3.1-E.3.2-new-features-or-new-definitions.md
+  pdf_pages: 532-532
+  printed_pages: 512-512
+  tables: 0
+  tables_verified: true
+- section: E.3.3
+  file: ch-E.3.3-changes-in-features-already-defined-in-ufs-3-0.md
+  pdf_pages: 532-533
+  printed_pages: 512-513
+  tables: 0
+  tables_verified: true
+- section: E.4
+  file: ch-E.4-changes-between-jesd220d-and-its-predecessor-jesd220c-march-2016.md
+  pdf_pages: 533-533
+  printed_pages: 513-513
+  tables: 0
+  tables_verified: true
+- section: E.4.1-E.4.2
+  file: ch-E.4.1-E.4.2-new-features-or-new-definitions.md
+  pdf_pages: 533-533
+  printed_pages: 513-513
+  tables: 0
+  tables_verified: true
+- section: E.4.3
+  file: ch-E.4.3-changes-in-features-already-defined-in-ufs-2-1.md
+  pdf_pages: 533-534
+  printed_pages: 513-514
+  tables: 0
+  tables_verified: true
+- section: E.5
+  file: ch-E.5-changes-between-jesd220c-and-its-predecessor-jesd220b-september-2013.md
+  pdf_pages: 534-534
+  printed_pages: 514-514
+  tables: 0
+  tables_verified: true
+- section: E.5.1-E.5.2
+  file: ch-E.5.1-E.5.2-new-features-or-new-definitions.md
+  pdf_pages: 534-534
+  printed_pages: 514-514
+  tables: 0
+  tables_verified: true
+- section: E.5.3
+  file: ch-E.5.3-changes-in-features-already-defined-in-ufs-2-0.md
+  pdf_pages: 534-537
+  printed_pages: 514-517
+  tables: 0
+  tables_verified: true
+- section: E.6
+  file: ch-E.6-changes-between-jesd220b-and-its-predecessor-jesd220a-june-2012.md
+  pdf_pages: 537-537
+  printed_pages: 517-517
+  tables: 0
+  tables_verified: true
+- section: E.6.1-E.6.2
+  file: ch-E.6.1-E.6.2-new-features-or-new-definitions.md
+  pdf_pages: 537-537
+  printed_pages: 517-517
+  tables: 0
+  tables_verified: true
+- section: E.6.3
+  file: ch-E.6.3-changes-in-features-already-defined-in-ufs-1-1.md
+  pdf_pages: 537-542
+  printed_pages: 517-522
+  tables: 0
+  tables_verified: true
+chapters_skipped:
+- section: '5'
+  reason: no body of its own (heading-only section)
+- section: '6'
+  reason: no body of its own (heading-only section)
+- section: '7'
+  reason: no body of its own (heading-only section)
+- section: '8'
+  reason: no body of its own (heading-only section)
+- section: '9'
+  reason: no body of its own (heading-only section)
+- section: '10'
+  reason: no body of its own (heading-only section)
+- section: '10.9'
+  reason: no body of its own (heading-only section)
+- section: '11'
+  reason: no body of its own (heading-only section)
+- section: '11.5'
+  reason: no body of its own (heading-only section)
+- section: '12.3'
+  reason: no body of its own (heading-only section)
+- section: '12.4'
+  reason: no body of its own (heading-only section)
+- section: '13'
+  reason: no body of its own (heading-only section)
+- section: '13.1'
+  reason: no body of its own (heading-only section)
+- section: '13.2'
+  reason: no body of its own (heading-only section)
+- section: '13.3'
+  reason: no body of its own (heading-only section)
+- section: '13.4'
+  reason: no body of its own (heading-only section)
+- section: '14'
+  reason: no body of its own (heading-only section)
+figures_total: 27
+figures_described: 27
+figures_human_verified: 3
+verification:
+  sections_in_scope: 289/289 covered
+  yaml_filename_h1_consistency: 155/155
+  keywords_greppable: hit (bRefClkFreq 11, fDeviceInit 17, HIBERN8 18, bBootLunEn
+    16, WriteBooster 100, RPMB 399)
+  tables_line_verified:
+  - '11.71'
+  - '10.19'
+  - '12.10'
+  - '6.12'
+  - '11.27'
+  figures_described: 100/100
+  no_silent_loss: 18197 PDF text lines over 522 pages, 0 not found in the corpus (20
+    front-matter lines excluded)
+  checks_script: .work/check_spec.py
+  result: ALL PASS
+known_issues:
+- Table 14.28 prints attribute IDN '1E' without the trailing 'h' in the source PDF
+  (verified against the original JESD220G.pdf, not a conversion artifact). The corpus
+  is faithful; do not silently 'correct' it.
+- This PDF reuses table numbers (e.g. Tables 14.4-14.9 each appear twice). A table
+  number is therefore NOT a unique key - always cite the section/file together with
+  the number.
+- 'Table 11.16 (Read Capacity (16) Parameter Data, pdf p222): the merged cell holding
+  ''LOWEST ALIGNED LOGICAL BLOCK ADDRESS'' has no interior ruling lines, so PyMuPDF''s
+  grid detection cannot see that cell. Its text is preserved but placed in the nearest
+  detected column, so that row''s column alignment is approximate.'
+- PyMuPDF groups same-baseline text runs into one line even across table columns (e.g.
+  the wrapped name 'oosterBufferSize' plus 'Read only' from the neighbouring column).
+  Such lines are split back at gaps wider than 6pt. If a future revision shows two
+  cells' text fused, this threshold is the first thing to check.
+- Chapter 11's title dash differs between the running text and the embedded TOC; the
+  corpus reproduces the TOC form, which appears in parent_sections ('11 UFS Application
+  (UAP) Layer - SCSI Commands').
+- 'figures.md descriptions are machine-generated: each one is a verbatim transcription
+  of the printed text inside the figure''s bounding box (from the PDF text layer).
+  Arrow directions, branch conditions and timing order are NOT recoverable from the
+  text layer, so an entry is trustworthy only after proofreading. Thirty-four figures
+  were proofread - core state machines 7.5/7.8/12.1/13.5/13.24, timing diagrams 6.2/7.3/13.3/10.4/10.5/10.6,
+  and the whole RPMB set 12.2-12.24: each carries a per-row source citation (section
+  or table number) and the body text takes precedence over the drawing. All other
+  entries remain 未校对 and their transition semantics are treated as 【待确认】.'
+- Section spans are page-inclusive (a section's text spills onto the next section's
+  start page). The last page of a span also carries the first lines of the following
+  section; those lines belong to that next section's own file and are deliberately
+  not repeated here.
+- Sections 11, 11.5 and 14 are heading-only containers with no prose of their own.
+- 'Some sections were split or merged differently from the earlier ch11/14-only corpus:
+  11.3.16 (WRITE (16)) and 11.3.17 (REQUEST SENSE) are now separate files (each over
+  the 50-line merge threshold), so a citation to the old ''ch-11.3.16-11.3.17-write-16-command.md''
+  no longer resolves.'
+split:
+  skill: ufs-spec-jesd220g-p3
+  part: 3
+  of: 3
+  original_chapters: 155
+  original_figures: 100
+  other_skills:
+  - ufs-spec-jesd220g-p1
+  - ufs-spec-jesd220g-p2

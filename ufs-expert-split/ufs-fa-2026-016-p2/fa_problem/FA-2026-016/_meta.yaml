@@ -1,0 +1,40 @@
+case_id: "FA-2026-016"
+source_files:
+  - path: "downloads/[内部]RM750 UFS3.1 BSOD In S3 Test Analysis....pdf"
+    type: "pdf"
+    pages: 27
+    size_bytes: 3344078
+    sha256: "3f113a52aff66062c52e05d2e36e2e5a37eb3d294e8a795ba21887825200377c"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名（模组厂A / 品牌商A / 代工厂B / 竞品厂商A / 竞品厂商B / 责任人A / 平板机型A）；主控/平台/料号/机型代号/FW 版本/寄存器名保留"
+
+extraction:
+  text_pages: 27
+  ocr_pages: 0
+  tables_extracted: 5
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+  images_preserved: 22
+
+case_status: "root-cause-verified"
+root_cause_status: "verified"
+evidence_count: 30
+hypothesis_count: 8
+
+known_issues:
+  - "本案例无独立日志文件；报告内的 DMP log（p10）、EC log（p15）、Uart log（p21）、PA 抓包（p16/p18/p19）与示波器截图（p8/p9/p14/p17）均为报告内图像/文本页证据，以页级证据记录，来源页见 evidence/evidence-index.md。"
+  - "p27 附录Ⅰ 第一张表最后一列（Win11-PASS）的 △t(EPR-line-reset) = 302.67003 ms，与同列其他列约 2.62 ms 的量级不一致。算术校验显示该值与第 8 列时间戳差值一致（48265.63608 − 48265.33341 = 0.30267 s = 302.67 ms），即并非转录错误，而是该次抓包中第二个 Line-Reset 与 PACP_EPR_ind 的实际间隔确为约 302.67 ms，【待确认】（需回查原始抓包确认是否为异常点）。"
+  - "p16 正文称「UFS Packet UPIU 持续约 42s 左右(Page18)」，但 p18 抓包显示 UFS Packet 在 2802s 处以 SSU(0x20) 结束、Host 于 2861.34s 发送 Line-Reset，间隔约 59.3s，与 42s 不一致，【待确认】。"
+  - "p14 正文描述「TX 和 RX 最后保持在 HSG3B 差分模式高电平状态」，但同页波形通道标签为 D0 UFS_VCC / D1 UFS_VCCQ / A2 TI994_J2C_SDA / A3 TI994_J2C_SCL，与正文 TX/RX 描述不一致，【待确认】（疑为波形通道标签与正文描述不匹配，需回查原始抓包）。"
+  - "p6「测试日报」为低分辨率内嵌表格截图，多数单元格文字不可辨；仅可辨认列头（编号 #1~#8、平台信息、OS 版本、BIOS 版本、客户 QT 测试结果、复现测试 20250207、模组厂A 现场 Debug 复测 20250211~20250219）与部分单元格，【待确认】。本案例以同页三条文字结论为准。"
+  - "p12 中 D1 UFS_VCCQ 明确显示 Active / Sleep 60s 交替，D0 UFS_VCC 轨在该抓包中未见明显数字跳变，与 p8/p9「S3 Sleep 时 UFS VCC/VCCQ 均会完全掉电」的实测结论存在呈现差异，【待确认】（可能为量程/阈值设置差异）。"
+  - "p12 标注 S3 进入 Sleep 43.35094224 s、S3 唤醒 99.79957024 s，间隔约 56.45s，与 Flow 与测试工具配置中的 Sleep 60s 不完全一致，【待确认】（可能为标注点位置差异）。"
+  - "p19 PA 抓包表格的 Time 列单位显示为「ks」，与 p18 同源抓包表格显示的「s」不一致，且数值量级（2861.4 等）与 p18 的秒值一致，【待确认】（疑为表格单位标注问题）。"
+  - "p3 原文「如谈，我们QT 测试的时候遇到2pcs fail…」中的「如谈」按人员姓名处理，已脱敏为「责任人A」，【待确认】（无法从报告确认其为姓名还是语气词）。"
+  - "p3/p7 客户与代工厂的公司名称（含地名与品牌字样）已按共享登记表脱敏为「代工厂B（重庆）」「品牌商A」；p7 BIOS 版本中的品牌字样同步脱敏，BIOS 版本号 L3CN 38WW 与日期保留。"
+  - "p27 第二张表原文中的平板机型名含品牌特征词，已脱敏为「平板机型A」；「900W Gen4」「Raptor Lake 便携本」「V 系列 Windows 便携本」保留。"
+  - "「SMI」（主控/FW 供应商）与「SMI Remote」「SMI RD」按共享登记表规则不属于客户公司名替换清单，且为主控工具与流程锚点，故保留原文。"
+  - "p20 表格最后一行为 TFW-Y02281-V3（原文如此，疑为 TFW-Y0228-V3 的笔误），其「描述」列写「同上」，「S3测试结果」列填入了 FFU 与 EzautoRun 自动测试说明，与其余行的列填法不同，按原文保留，【待确认】。"
+  - "p25 图中版式为 Root Cause 在上、Solution 在下，与文字层提取顺序（Solution 在前）相反，本案例以图面版式记录。"
+  - "本案例达到 root-cause-verified 的依据为 p24（删除 UniPro Relink Flow 中 FTL FBL 流程后 #1~#4 共 4pcs 原 Fail 平台各 500 Cycle PASS）与 p5（交叉测试证明 Fail 现象跟随 UFS 样品走）；p9 的「S3 Sleep 期间 VCCQ 掉电违反 SPEC」属独立的平台电源方案问题，其与本次蓝屏根因的关系已在 conclusion.md「已排除项及其适用范围」中做范围限定，未写成全局排除。"

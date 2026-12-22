@@ -1,0 +1,37 @@
+case_id: "FA-2026-011"
+source_files:
+  - path: "downloads/UFS Test Bin8 fail analysis report---A23K179.pdf"
+    type: "pdf"
+    pages: 12
+    size_bytes: 1683786
+    sha256: "94bb6bd1cc5c4540abe51472a9d2acff38f94fc57870b333cf5c15875ef33055"
+  - path: "downloads/UFS Test Bin8 fail analysis report---for SMI.pdf"
+    type: "pdf"
+    pages: 1
+    size_bytes: 104767
+    sha256: "168c5f82682da4ff308dbd8f5362f8cbe620f24bc7179a0206a3cd5ac695c01b"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 12
+  ocr_pages: 0
+  tables_extracted: 5
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  images_preserved: 9
+
+case_status: "analyzing"
+root_cause_status: "not-verified"
+evidence_count: 13
+hypothesis_count: 6
+
+known_issues:
+  - "两份来源文件为同一报告：`UFS Test Bin8 fail analysis report---A23K179.pdf`（12 页，含全部分析内容）与 `UFS Test Bin8 fail analysis report---for SMI.pdf`（1 页，仅封面页，无分析内容）；两份文件为同一报告，其中 `for SMI` 版本仅含封面页，未发现差异内容。"
+  - "本案例无独立日志文件；报告内测试数据、检测图像与 SIM 分析结论以页级证据记录在 evidence/evidence-index.md。"
+  - "报告正文未提供主控型号、FW 版本、UFS 协议版本与测试平台，product_id 记为 unknown。"
+  - "PDF p8 中 I82 flash die crack 的红色尺寸标注为 3.4um / -1.8um / 0um（文字层提取值）；整页渲染图中负号与小数位清晰度有限，数值本身【待确认】。"
+  - "PDF p7 C-SAM 图中样品表面丝印为「模组厂A + 128G UFS 料号 + 日期码 2346-RB」，料号末位字符在渲染图中不清晰【待确认】；报告正文仅给出 PN 1123-80007。"
+  - "PDF p10 的 Remark 原文为「未control die侧面有chipping.」，与同页表格中 I11/I82 的 A/B/C/D 全部为 No chipping 矛盾，疑为原文笔误（应为「未发现」），按原样保留并标【待确认】。"
+  - "PDF p2 中 FT2 的 in（442）与 FT1 的 out/bin1（442）相同，报告未说明 FT2 是否包含 FT1 的 6 粒 BIN8 不良品，【待确认】；未做推断。"

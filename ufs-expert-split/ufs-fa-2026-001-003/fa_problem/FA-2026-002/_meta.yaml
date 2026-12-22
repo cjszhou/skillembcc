@@ -1,0 +1,33 @@
+case_id: "FA-2026-002"
+source_files:
+  - path: "downloads/Google_AVL_Performance_Drop_issue.pdf"
+    type: "pdf"
+    pages: 9
+    size_bytes: 1087747
+    sha256: "1d677810cfb3f4b1203010efd062bae9e9c59143ddb084c052b9499949a548b6"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 9
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [4, 5, 6, 7, 8]
+  images_preserved: 5
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 10
+hypothesis_count: 5
+
+known_issues:
+  - "本案例无独立日志文件；原报告 9 页未附 PA/RMA log 页，日志类证据缺失。"
+  - "报告给出的解决方案（前序读命令 PBA 不连续比例 > 65% 时切换 read mode）未提供修改后 FW 版本与改后实测 MB/s，故维持 root-cause-candidate / candidate。"
+  - "PDF p8 原文为 \"FW will decide to use 'sequential mode' or '4K random mode' if the discontinue percentage of previous seq. read commands is larger than 65%\"，未明确 >65% 时对应哪一种模式，判据方向存在歧义，标【待确认】。"
+  - "PDF p3 列出 8 步 AVL 测试序列，PDF p5 只列出 4 步（16k write / 4k write / 4k write qd4 / seq read）；两页序列范围不一致且报告未说明原因，标【待确认】。"
+  - "p4/p5/p7/p8 的 LBA→PBA 映射以 16 个 LBA 条目示意代表 1GB 数据范围，未附原始映射表，PBA 数值未标注单位，标【待确认】。"
+  - "报告只给出 seq read (chunksize=512KB) 的当前值 115 MB/s 与目标 250 MB/s，其余 7 个 AVL 测试项的数值未提供。"
+  - "PDF 元数据 title 为其它案例残留（含第三方厂商名与料号），与本文内容不符，按脱敏要求不引用；原报告作者署名已脱敏为责任人A。"
+  - "正文统一以「品牌商B」指代原报告中的平台品牌商名；source_files.path 与 source_report 按登记表模板保留原始文件名以便回查。"

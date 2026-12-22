@@ -1,0 +1,32 @@
+case_id: "FA-2026-012"
+source_files:
+  - path: "downloads/UUHMGKH64GSBB with 500e Gen5 MT8189 掉盘问题1209.pdf"
+    type: "pdf"
+    pages: 15
+    size_bytes: 2592657
+    sha256: "44da513476e03be27923daf7e8f417eb863c8e6934a15136a0e993f6d56f64f8"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 15
+  ocr_pages: 0
+  tables_extracted: 7
+  visual_pages_reviewed: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  images_preserved: 11
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 15
+hypothesis_count: 5
+
+known_issues:
+  - "报告署名日期为 2025年11月11日（PDF p1），与文件名中的日期「1209」不一致，【待确认】。"
+  - "PDF p3 的器件信息表标题写作「eMMC Info」，但报告后续分析全部在 UFS/UniPro 层进行（并列出 UFS2.2 64G&128G 样品），器件标签矛盾，【待确认】；本案例未擅自改写为 UFS 或 eMMC。"
+  - "PDF p7 的 fail log 截图为低分辨率终端截图，命令与错误内容不可辨，【待确认】；该页的失效笔数结论以同页表格与正文为准。"
+  - "报告称「升级 FW 可以解决问题」（PDF p14），但未提供升级后 FW 版本、复测数据与 Pass/Fail 统计，因此根因状态保持 candidate，不得升级为已验证。"
+  - "PDF p10、p11 对客户实际触发场景的判断为「怀疑」（磁盘整理、人为手动删除资料等），属分析推断，未取得客户现场日志佐证。"
+  - "本案例无独立日志文件；报告内 RMA log、PA 抓包、示波器截图属于报告内图像证据，来源页见 evidence/evidence-index.md。"
+  - "PDF p8 用例表按原文行序转录（用例组3 出现在用例组2 的剩余行之前）；用例组2 共 6 行，对应正文「测试6轮，5轮pass」，行归属按原文保留。"

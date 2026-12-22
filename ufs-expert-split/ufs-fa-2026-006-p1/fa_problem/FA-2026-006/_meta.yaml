@@ -1,0 +1,41 @@
+case_id: "FA-2026-006"
+source_files:
+  - path: "downloads/SM2754BB1_UnionMem_OSC slow issue_X0718.pdf"
+    type: "pdf"
+    pages: 18
+    size_bytes: 1414925
+    sha256: "946fc3d6386ebcc00c4677d775c4d069d28c2af20cb2473238330fbe6495bc88"
+  - path: "downloads/SM2754BB1_UnionMem_OSC slow issue_X0909.pdf"
+    type: "pdf"
+    pages: 16
+    size_bytes: 2107147
+    sha256: "b90e37dc6efc73985e254effeb4bdab8c3823d4643098522abf01f25533c6a95"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 34
+  ocr_pages: 0
+  tables_extracted: 7
+  # 本案例有两个来源文件，页码按来源文件分组登记以消除歧义
+  visual_pages_reviewed:
+    X0718: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17]
+    X0909: [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  images_preserved: 23
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 29
+hypothesis_count: 9
+
+known_issues:
+  - "本案例由同一问题的两份不同版本报告构成（X0909 较 X0718 新、结论更靠后）：X0718 为 18 页、X0909 为 16 页；两报告在 8 页/16 页范围内内容重叠。"
+  - "两份报告的 Fail Sample 编号与 UART 宽度数值对应关系不一致：X0718 p5 记 109.89us/2604→23.70MHz（未标样品号）；X0718 p6 记 Fail#2 = 113.33us→22.98MHz；X0909 p4 记封装后 Fail Sample#1 与 #2 均为 109.89us→23.7MHz；X0718 p13 与 X0909 p15 记 decap 后 Fail Sample#1 = 113.22us→23.00MHz。另 X0718 p14 的 Fail#1（CP1 24.54 / CP2 24.97）与 X0909 p3 的 Fail Sample#2（CP1 24.53987694 / CP2 24.96878815）数值吻合、X0718 Fail#2 与 X0909 Fail Sample#1 数值吻合，提示两报告的样品编号可能互换，【待确认】。"
+  - "X0718 结论未闭环：p17 Summary 明确「Wafer Data Comparison is on-going.」「FT-Trim Flow is under discussion.」，本案例保持未闭环。"
+  - "OSC 偏慢原因在两份报告中均以「懷疑/可能」表述（X0909 p4、p15；X0718 未给出封装方向结论），且无对照实验、无应力仿真或封装参数实测，故 root_cause_status 只能为 candidate。"
+  - "去封装（decap）后 OSC 仍异常（X0718 p13、X0909 p15），与「封装机械应力导致可逆频偏」的预期存在张力，报告未解释，【待确认】。"
+  - "X0909 p11/p12 图表涉及 wafer 编号 PKK995#18、P41W88#03 与 RMA 分组，报告未说明 RMA 样品与 fail sample 的对应关系，【待确认】。"
+  - "源 PDF 文件名含客户简称，仅在 _meta.yaml 的 path 字段保留以维持可追溯性，其余产物统一使用「模组厂A」。"
+  - "logs/ 目录本批无独立日志文件，仅保留 .gitkeep 说明。"

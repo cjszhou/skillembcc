@@ -1,0 +1,34 @@
+---
+spec: JESD220G
+spec_version: "UFS 4.1"
+section: "9.6-9.7"
+title: "9.6 UniPro/UFS Transport Protocol Address Mapping (cont’d) ... 9.7 Options and Tunable Parameters of UniPro"
+parent_sections: ["9 UFS UIC Layer: MIPI Unipro"]
+pdf_pages: "85-85"
+printed_pages: "65-65"
+has_tables: true
+figures: []
+---
+
+# 9.6 UniPro/UFS Transport Protocol Address Mapping (cont’d)
+
+Table 9.1 defines the Initiator Port Identifier (I) and Target Port Identifier (T) for UFS.
+
+
+**Table 9.1 — UFS Initiator and Target Port Identifiers**
+| UFS Port | UFS Port IDs |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 19 | 18 | 17 | 16 | 15 | 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+| Initiator Port Identifier (I) | Device ID = 000 0000b |  |  |  |  |  |  | CPort ID = 0 0000b |  |  |  |  | Initiator ID |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  | EXT_IID |  |  |  | IID |  |  |  |
+| Target Port Identifier (T) | Device ID = 000 0001b |  |  |  |  |  |  | CPort ID = 0 0000b |  |  |  |  | 0000b |  |  |  | 0000b |  |  |  |
+
+The Initiator ID is comprised of two fields in the UPIU (as depicted in the figure above), IID as the least significant nibble and EXT_IID as the most significant nibble. The single UniPro connection between the UTP layer of a UFS host and the UTP layer of a UFS device can be uniquely identified by the UFS I_T Nexus above. NOTE The UFS I_T Nexus elements (Device IDs and CPort IDs) can be modified by the Host after reset using the DME Service Primitives:
+- 
+The “I” element may be modified by the Host using the DME_SET primitive
+- 
+The “T” element may be modified by the Host using DME_PEER_SET primitive All attributes of the CPort on the Host side (including, e.g., “T_ConnectionState”) can be checked and modified by the Host using the DME_GET and DME_SET primitives after reset. All attributes of the CPort on the Device side (including, e.g., the “T_ConnectionState”) can be checked and modified by the Host using the DME_PEER_GET and DME_PEER_SET primitives after reset.
+
+### 9.7 Options and Tunable Parameters of UniPro
+
+MIPI UniPro has been designed as a versatile protocol specification and as such has several options and parameters which an application like UFS should specify for its specialized UniPro usage scenario. Annex E of the UniPro specification details all of the possible choices. The remaining sub-clauses define the specific requirements towards these options and parameters for this version of UFS standard. They apply to UniPro implementations for the UFS host side as well as to UniPro implementations for the UFS device side if not explicitly stated otherwise.

@@ -1,0 +1,188 @@
+spec: UniPro
+spec_version: v1.8
+source_pdf: Unipro_v1.8.pdf
+source_pages: 392
+printed_offset: 22
+converted_at: '2026-09-24'
+scope: 全文：Chapters 1-9 与 Annex A-G（链路层：L1.5 PA / L2 DL / L3 N / L4 T、DME、PACP、LinkStartup、电源模式协商）
+tool: pymupdf 1.28.2 (text layer + find_tables lines_strict)
+preprocessing: 'No watermark. Header/footer and the left-margin line numbers are dropped
+  by geometry (y_top=80, y_bottom=720, x_min=85) plus colour (0xA6A6A6). Captions
+  are ''Figure N Title'' in Arial-BoldMT, same rule as M-PHY.
+
+  '
+chapters_converted:
+- section: D.1.2
+  file: ch-D.1.2-timing-diagrams.md
+  pdf_pages: 368-372
+  printed_pages: 346-350
+  tables: 0
+  tables_verified: true
+- section: D.2
+  file: ch-D.2-non-multiplexed-cport-signal-interface.md
+  pdf_pages: 372-372
+  printed_pages: 350-350
+  tables: 0
+  tables_verified: true
+- section: D.2.1
+  file: ch-D.2.1-signal-definition.md
+  pdf_pages: 372-378
+  printed_pages: 350-356
+  tables: 4
+  tables_verified: true
+- section: D.2.2
+  file: ch-D.2.2-timing-diagrams.md
+  pdf_pages: 378-381
+  printed_pages: 356-359
+  tables: 0
+  tables_verified: true
+- section: Annex E
+  file: ch-Annex E-annex-e-options-and-tunable-parameters-informative.md
+  pdf_pages: 381-381
+  printed_pages: 359-359
+  tables: 0
+  tables_verified: true
+- section: E.1
+  file: ch-E.1-phy-adapter-layer-l1-5.md
+  pdf_pages: 381-381
+  printed_pages: 359-359
+  tables: 0
+  tables_verified: true
+- section: E.1.1-E.1.2
+  file: ch-E.1.1-E.1.2-access-to-attributes-of-a-peer-device.md
+  pdf_pages: 381-381
+  printed_pages: 359-359
+  tables: 0
+  tables_verified: true
+- section: E.2
+  file: ch-E.2-data-link-layer-l2.md
+  pdf_pages: 381-381
+  printed_pages: 359-359
+  tables: 0
+  tables_verified: true
+- section: E.2.1-E.2.2
+  file: ch-E.2.1-E.2.2-supported-traffic-classes.md
+  pdf_pages: 381-382
+  printed_pages: 359-360
+  tables: 0
+  tables_verified: true
+- section: E.2.3-E.2.4
+  file: ch-E.2.3-E.2.4-maximum-supported-frame-size.md
+  pdf_pages: 382-382
+  printed_pages: 360-360
+  tables: 0
+  tables_verified: true
+- section: E.3
+  file: ch-E.3-network-layer-l3.md
+  pdf_pages: 382-382
+  printed_pages: 360-360
+  tables: 0
+  tables_verified: true
+- section: E.3.1
+  file: ch-E.3.1-maximum-supported-packet-size.md
+  pdf_pages: 382-382
+  printed_pages: 360-360
+  tables: 0
+  tables_verified: true
+- section: E.4
+  file: ch-E.4-transport-layer-l4.md
+  pdf_pages: 382-382
+  printed_pages: 360-360
+  tables: 0
+  tables_verified: true
+- section: E.4.1-E.4.2
+  file: ch-E.4.1-E.4.2-number-of-cports.md
+  pdf_pages: 382-383
+  printed_pages: 360-361
+  tables: 0
+  tables_verified: true
+- section: E.4.3-E.4.4
+  file: ch-E.4.3-E.4.4-cport-arbitration-algorithm.md
+  pdf_pages: 383-383
+  printed_pages: 361-361
+  tables: 0
+  tables_verified: true
+- section: E.4.5
+  file: ch-E.4.5-static-connections.md
+  pdf_pages: 383-383
+  printed_pages: 361-361
+  tables: 0
+  tables_verified: true
+- section: E.5
+  file: ch-E.5-device-management-entity.md
+  pdf_pages: 383-383
+  printed_pages: 361-361
+  tables: 0
+  tables_verified: true
+- section: E.5.1-E.5.3
+  file: ch-E.5.1-E.5.3-powering-on-or-off-the-unipro-stack.md
+  pdf_pages: 383-383
+  printed_pages: 361-361
+  tables: 0
+  tables_verified: true
+- section: E.6
+  file: ch-E.6-static-configuration-of-a-unipro-device.md
+  pdf_pages: 383-385
+  printed_pages: 361-363
+  tables: 0
+  tables_verified: true
+- section: Annex F-G
+  file: ch-Annex F-G-annex-f-recommended-pre-condition-messages-for-hibernate-entry-and-exit-informative.md
+  pdf_pages: 385-388
+  printed_pages: 363-366
+  tables: 1
+  tables_verified: true
+chapters_skipped: []
+figures_total: 8
+figures_described: 8
+figures_human_verified: 0
+verification:
+  sections_in_scope: 266/266 covered
+  yaml_filename_h1_consistency: 163/163
+  keywords_greppable: hit (PA_PWRMode, DME_LINKSTARTUP, PACP_PWR_req, DL_, T_PDU,
+    AFC, NAC)
+  tables_line_verified:
+  - '69'
+  - '43'
+  - '22'
+  - '17'
+  - '102'
+  figures_described: 151/151
+  no_silent_loss: 12354 PDF text lines over 366 pages, 0 not found in the corpus (419
+    front-matter lines excluded)
+  checks_script: .work/check_spec.py
+  result: ALL PASS
+known_issues:
+- 'VERSION MISMATCH (must be declared when answering): this corpus is UniPro v1.8,
+  which pairs with UFS 3.1. The skill''s default device corpus is JESD220G (UFS 4.1),
+  whose link layer is UniPro 2.0. Link-layer behaviour read from this corpus (LinkStartup,
+  PACP power negotiation, DL retransmission) must not be stated as UFS 4.1 behaviour
+  without a 【待确认】 marker.'
+- UniPro numbers figures and tables globally (Figure 1..N, Table 1..N) with no chapter
+  prefix; always cite the spec short name together with the number.
+- 'figures.md descriptions are machine-generated: each one is a verbatim transcription
+  of the printed text inside the figure''s bounding box. Arrow directions, branch
+  conditions and timing order are NOT recoverable from the text layer, so an entry
+  is trustworthy only after proofreading. Seventeen figures were proofread - core
+  state machines / message-sequence charts 44, 45, 46, 47, 48, 50, 51, 52, 105, 116
+  and the Hibernate / Boot flows 100, 101, 102, 103, 106, 107, 108: each carries a
+  per-row source citation (section or table number) and the body text takes precedence
+  over the drawing (Figure 105''s type was also corrected from 框图 to 状态机). All other
+  entries remain 未校对 and their transition semantics are treated as 【待确认】. Note: the
+  Hibernate / Boot flows were checked against the body''s prose step descriptions
+  (§9.5.1, §9.5.2, §9.11.2), which are not printed as a numbered list - their 人工校对
+  field therefore reads ''依正文 §x.y 流程步骤核对'' rather than ''编号步骤核对''.'
+- The 'Annex F' and 'Annex G' sections are merged into a single file (ch-Annex F-annex-f-guidance...),
+  and the merged 'Annex F-G' range is the citation anchor for both.
+- Several annex pages are landscape; their figures were cropped on a page-relative
+  margin box, so a drawing that bleeds to the page edge may lose a few pixels of its
+  outer frame (text is unaffected).
+split:
+  skill: ufs-spec-unipro-v18-p3
+  part: 3
+  of: 3
+  original_chapters: 163
+  original_figures: 151
+  other_skills:
+  - ufs-spec-unipro-v18-p1
+  - ufs-spec-unipro-v18-p2

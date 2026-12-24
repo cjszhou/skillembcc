@@ -1,0 +1,214 @@
+# JESD220G (UFS 4.1) 全文目录索引
+
+> **拆分说明**：本文件保留全文目录（用于按章节号/页码定位）；本分片实际包含章节见 `_chunk-info.md`（共 51 个章节文件），未包含章节位于同规范其他分片 Skill。
+
+
+> 适配 UFS 4.1。规范短名：`JESD220G`｜语料子目录：`jesd220g/`（前缀为语料根目录，定位规则见 `ufs-support-expert` 的 `references/standards-qa.md`）。
+> 下方章节号与页码用于定位；实际检索用 `Grep` 在语料目录中以英文原词搜索，命中后 `Read` 打开对应章节文件。
+
+- 1 Scope — p11
+- 2 Normative References — p12
+- 3 Terms, Definitions, and Acronyms — p13
+  - 3.1 Terms and Definitions — p13
+  - 3.2 Acronyms — p14
+  - 3.3 Keywords — p16
+- 4 UFS System Overview — p17
+  - 4.1 System Definition — p17
+  - 4.2 UFS Layering — p17
+  - 4.3 UFS Communication Model — p18
+  - 4.4 UFS Functional Model — p19
+  - 4.5 Top Level Features — p20
+- 5 UFS Electrical Interface — p21
+  - 5.1 Power Supplies — p21
+  - 5.2 Low Voltage Differential Signaling — p21
+  - 5.3 Reference Clock — p21
+  - 5.4 Reset — p22
+- 6 UFS Boot Operations — p23
+  - 6.1 Boot Enable Conditions — p23
+  - 6.2 Boot Operations — p23
+  - 6.3 Well Known LUNs for Boot — p25
+- 7 UFS Device Operation — p27
+  - 7.1 UFS Device Enumeration — p27
+  - 7.2 UFS Device Configuration — p29
+  - 7.3 UFS Interconnect Layer — p29
+  - 7.4 UFS Functional Layer — p30
+    - 7.4.1 Device Level — p30
+    - 7.4.2 Logical Unit Level — p31
+  - 7.5 UFS Power Management — p31
+    - 7.5.1 UFS Device Power Mode and Level Transitions — p32
+    - 7.5.2 START STOP UNIT Command Usage — p35
+    - 7.5.3 Power Parameters — p36
+  - 7.6 UFS Security — p37
+  - 7.7 UFS Exception Handling — p38
+- 8 UIC Layer — p39
+  - 8.1 UIC Layer Overview — p39
+  - 8.2 UIC Reset — p39
+  - 8.3 DME Services — p40
+    - 8.3.1 DME_GET — p40
+    - 8.3.2 DME_SET — p40
+    - 8.3.3 DME_PEER_GET — p40
+    - 8.3.4 DME_PEER_SET — p41
+    - 8.3.5 DME_POWERON — p41
+    - 8.3.6 DME_POWEROFF — p41
+    - 8.3.7 DME_ENABLE — p41
+    - 8.3.8 DME_RESET — p41
+    - 8.3.9 DME_ENDPOINTRESET — p42
+    - 8.3.10 DME_LINKSTARTUP — p42
+    - 8.3.11 DME_HIBERNATE_ENTER — p42
+    - 8.3.12 DME_HIBERNATE_EXIT — p42
+    - 8.3.13 DME_TEST_MODE — p42
+  - 8.4 UIC Link Startup — p43
+  - 8.5 UIC Error Handling — p43
+- 9 UTP Layer — p45
+  - 9.1 UTP Layer Service Definition — p45
+  - 9.2 UTP Primitives — p46
+- 10 UFS Transport Protocol (UTP) — p47
+  - 10.1 UTP Layer Overview — p47
+  - 10.2 UPIU (UFS Protocol Information Unit) — p47
+    - 10.2.1 UPIU Basic Format — p48
+    - 10.2.2 UPIU Transaction Type Codes — p49
+    - 10.2.3 Flags Field — p50
+    - 10.2.4 Task Tag and Task Management Function Tag — p50
+    - 10.2.5 Initiator ID and Target ID — p51
+    - 10.2.6 Logical Unit Number — p51
+    - 10.2.7 Command Set Type — p51
+    - 10.2.8 Query Function — p51
+    - 10.2.9 Response Status — p52
+    - 10.2.10 Device Information — p52
+    - 10.2.11 Data Segment Length and EHS Length — p53
+  - 10.3 UFS Protocol Information Units — p53
+    - 10.3.1 COMMAND UPIU — p53
+    - 10.3.2 RESPONSE UPIU — p55
+    - 10.3.3 DATA IN UPIU — p57
+    - 10.3.4 DATA OUT UPIU — p58
+    - 10.3.5 READY TO TRANSFER UPIU — p59
+    - 10.3.6 TASK MANAGEMENT REQUEST UPIU — p60
+    - 10.3.7 TASK MANAGEMENT RESPONSE UPIU — p61
+    - 10.3.8 QUERY REQUEST UPIU — p62
+    - 10.3.9 QUERY RESPONSE UPIU — p65
+    - 10.3.10 REJECT UPIU — p68
+    - 10.3.11 NOP OUT UPIU — p69
+    - 10.3.12 NOP IN UPIU — p70
+  - 10.4 UTP Transaction Rules — p70
+    - 10.4.1 SCSI Command Transaction — p70
+    - 10.4.2 Task Management Transaction — p74
+    - 10.4.3 Query Transaction — p75
+    - 10.4.4 NOP Transaction — p76
+  - 10.5 UTP Exception Handling — p76
+  - 10.6 Overall Command Status (OCS) Values — p77
+  - 10.7 UPIU Trace Format — p78
+- 11 SCSI Architecture Model (SAM) and SCSI Commands — p79
+  - 11.1 SCSI Commands Supported by UFS — p79
+  - 11.2 SCSI Command Precedence — p80
+  - 11.3 SCSI Command Descriptor Block (CDB) Format — p80
+  - 11.4 SCSI Commands — p81
+    - 11.4.1 FORMAT UNIT — p81
+    - 11.4.2 INQUIRY — p82
+    - 11.4.3 READ(6) — p86
+    - 11.4.4 READ(10) — p87
+    - 11.4.5 READ(16) — p88
+    - 11.4.6 READ CAPACITY(10) — p89
+    - 11.4.7 READ CAPACITY(16) — p90
+    - 11.4.8 RELEASE(10) — p91
+    - 11.4.9 REPORT LUNS — p92
+    - 11.4.10 REQUEST SENSE — p93
+    - 11.4.11 RESERVE(10) — p96
+    - 11.4.12 SECURITY PROTOCOL IN — p98
+    - 11.4.13 SECURITY PROTOCOL OUT — p99
+    - 11.4.14 SEND DIAGNOSTIC — p100
+    - 11.4.15 START STOP UNIT — p101
+    - 11.4.16 SYNCHRONIZE CACHE(10) — p102
+    - 11.4.17 TEST UNIT READY — p103
+    - 11.4.18 UNMAP — p104
+    - 11.4.19 WRITE(6) — p106
+    - 11.4.20 WRITE(10) — p107
+    - 11.4.21 WRITE(16) — p108
+    - 11.4.22 WRITE BUFFER — p109
+    - 11.4.23 BARRIER Command (UFS 4.1 New) — p111
+  - 11.5 Sense Data and Sense Key/ASC/ASCQ Assignments — p112
+    - 11.5.1 Fixed Format Sense Data — p112
+    - 11.5.2 Sense Key Descriptions — p114
+    - 11.5.3 Additional Sense Codes (ASC) and Additional Sense Code Qualifiers (ASCQ) — p115
+  - 11.6 Task Management Functions — p118
+- 12 UFS Features — p121
+  - 12.1 Logical Unit Management — p121
+  - 12.2 Well Known LUNs — p122
+    - 12.2.1 REPORT LUNS (81h) — p123
+    - 12.2.2 UFS Device (D0h) — p123
+    - 12.2.3 Boot (B0h) — p123
+    - 12.2.4 RPMB (C4h) — p124
+  - 12.3 Device Health — p124
+  - 12.4 RPMB (Replay Protected Memory Block) — p125
+    - 12.4.1 RPMB Overview — p125
+    - 12.4.2 RPMB Security Protocol Definition — p126
+    - 12.4.3 RPMB Data Packet Structure — p127
+    - 12.4.4 RPMB Operations — p128
+    - 12.4.5 RPMB Key Programming — p129
+    - 12.4.6 RPMB Read Write Counter — p130
+    - 12.4.7 Authenticated Data Write — p130
+    - 12.4.8 Authenticated Read — p132
+    - 12.4.9 RPMB Purge (UFS 4.1 New) — p133
+    - 12.4.10 Result Data for RPMB Operations — p134
+  - 12.5 Write Protection — p135
+  - 12.6 Secure Removal — p136
+  - 12.7 Permanent Write Protect — p137
+  - 12.8 Power On Write Protect — p138
+  - 12.9 WriteBooster — p139
+    - 12.9.1 WriteBooster Overview — p139
+    - 12.9.2 WriteBooster Buffer Configuration — p140
+    - 12.9.3 WriteBooster Buffer Flush — p141
+    - 12.9.4 WriteBooster User Space Control — p142
+  - 12.10 HPB (Host Performance Booster) - Annex based — p143
+  - 12.11 Field Firmware Update — p143
+  - 12.12 Device Life Span Estimation — p144
+  - 12.13 Thermal Management — p145
+  - 12.14 Out-of-Order Data Transfer (UFS 4.1 New) — p146
+  - 12.15 Host Initiated Defragmentation (HID) (UFS 4.1 New) — p147
+  - 12.16 Fast Recovery (UFS 4.1 New) — p148
+  - 12.17 Advanced RPMB (UFS 4.0+) — p149
+- 13 UFS Descriptors, Flags, Attributes, and Counting — p151
+  - 13.1 Overview of Descriptors, Flags, Attributes — p151
+  - 13.2 Descriptor Access Rules — p152
+  - 13.3 Descriptor IDN (Identification Number) Assignments — p153
+  - 13.4 UFS Descriptors — p154
+    - 13.4.1 Device Descriptor — p154
+    - 13.4.2 Configuration Descriptor — p160
+    - 13.4.3 Unit Descriptor — p163
+    - 13.4.4 Interconnect Descriptor — p165
+    - 13.4.5 String Descriptor — p166
+    - 13.4.6 Geometry Descriptor — p167
+    - 13.4.7 Health Descriptor — p171
+    - 13.4.8 RPMB Descriptor — p173
+    - 13.4.9 WriteBooster Descriptor — p174
+    - 13.4.10 Barrier Attribute Descriptor (UFS 4.1 New) — p175
+  - 13.5 Flags — p176
+    - 13.5.1 Flag IDN Assignments — p176
+    - 13.5.2 Flag Definitions — p177
+  - 13.6 Attributes — p180
+    - 13.6.1 Attribute IDN Assignments — p180
+    - 13.6.2 Attribute Definitions — p182
+- 14 UFS Interconnect (UIC) Command Set — p201
+  - 14.1 DME Primitive Definitions — p201
+  - 14.2 UIC Command Error Codes — p202
+- 15 Electrical Characteristics — p203
+  - 15.1 DC Characteristics — p203
+  - 15.2 AC Characteristics — p204
+  - 15.3 Power Consumption — p205
+- 16 Mechanical Characteristics — p207
+- 17 Mandatory and Optional Features — p209
+- Annex A Normative References — p211
+- Annex B UFS Device and Host Interoperability — p213
+- Annex C Multi-Lane Support — p215
+- Annex D Cryptographic Algorithms — p217
+  - D.1 HMAC-SHA256 for RPMB — p217
+  - D.2 AES for Inline Crypto — p218
+- Annex E Revision Differences (Informative) — p219
+  - E.1 Differences between JESD220G and JESD220F (UFS 4.0→4.1) — p219
+  - E.2 Differences between JESD220F and JESD220E (UFS 3.1→4.0) — p220
+  - E.3 Feature Introduction by Version — p221
+- Annex F Command Sequence Examples (Informative) — p223
+  - F.1 UFS Device Enumeration Example — p223
+  - F.2 SCSI WRITE Command Example — p225
+  - F.3 SCSI READ Command Example — p227
+  - F.4 RPMB Authenticated Write Example — p229
+  - F.5 Power Mode Change Example — p231

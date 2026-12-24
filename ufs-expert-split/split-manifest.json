@@ -1,0 +1,213 @@
+{
+  "original": "/workspace/ufs-support-expert",
+  "output": "/workspace/ufs-expert-split",
+  "split_date": "2026-12-24",
+  "limit_bytes": 10000000,
+  "skills": [
+    {
+      "name": "ufs-support-expert",
+      "type": "router",
+      "coverage": "规则、索引、路由表",
+      "bytes": 62947,
+      "disk_bytes": 77824,
+      "size_mb": 0.06,
+      "description": "UFS 综合问答入口（拆分版路由）：处理 JEDEC/MIPI 规范、UFS 产品资料、客户问题和 FA/日志分析；规范精确值从分片 specs 语料检索，产品与案例结论按资料来源标注，非 UFS 问题不强制套用 UFS 规则；规范与 FA 原文在同级 ufs-spec-* / ufs-fa-* skill。"
+    },
+    {
+      "name": "ufs-spec-jesd220g-p1",
+      "type": "spec",
+      "coverage": "JESD220G 1-3 – 12.4.7.2（101 章节）",
+      "bytes": 6977301,
+      "disk_bytes": 7311360,
+      "size_mb": 6.98,
+      "description": "JESD220G（UFS 4.1）规范语料分片 1/3：覆盖 1-3 – 12.4.7.2（101 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 JESD220G 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-jesd220g-p2",
+      "type": "spec",
+      "coverage": "JESD220G 12.4.7.3 – 12.5（3 章节）",
+      "bytes": 7370258,
+      "disk_bytes": 7438336,
+      "size_mb": 7.37,
+      "description": "JESD220G（UFS 4.1）规范语料分片 2/3：覆盖 12.4.7.3 – 12.5（3 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 JESD220G 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-jesd220g-p3",
+      "type": "spec",
+      "coverage": "JESD220G 13.1.1-13.1.3 – E.6.3（51 章节）",
+      "bytes": 2739296,
+      "disk_bytes": 2928640,
+      "size_mb": 2.74,
+      "description": "JESD220G（UFS 4.1）规范语料分片 3/3：覆盖 13.1.1-13.1.3 – E.6.3（51 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 JESD220G 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-jesd223f",
+      "type": "spec",
+      "coverage": "JESD223F 1-3 – Annex A（63 章节）",
+      "bytes": 3673527,
+      "disk_bytes": 3919872,
+      "size_mb": 3.67,
+      "description": "JESD223F（UFSHCI 4.1）规范语料分片 1/1：覆盖 1-3 – Annex A（63 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 JESD223F 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-mphy-v5",
+      "type": "spec",
+      "coverage": "M-PHY 1 – Annex G（85 章节）",
+      "bytes": 5878489,
+      "disk_bytes": 6213632,
+      "size_mb": 5.88,
+      "description": "M-PHY（v5.0）规范语料分片 1/1：覆盖 1 – Annex G（85 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 M-PHY 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-unipro-v18-p1",
+      "type": "spec",
+      "coverage": "UniPro 1 – 8.14.3（105 章节）",
+      "bytes": 7655584,
+      "disk_bytes": 8089600,
+      "size_mb": 7.66,
+      "description": "UniPro（v1.8）规范语料分片 1/3：覆盖 1 – 8.14.3（105 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 UniPro 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-unipro-v18-p2",
+      "type": "spec",
+      "coverage": "UniPro 8.14.4 – D.1.1（38 章节）",
+      "bytes": 7549121,
+      "disk_bytes": 7766016,
+      "size_mb": 7.55,
+      "description": "UniPro（v1.8）规范语料分片 2/3：覆盖 8.14.4 – D.1.1（38 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 UniPro 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-spec-unipro-v18-p3",
+      "type": "spec",
+      "coverage": "UniPro D.1.2 – Annex F-G（20 章节）",
+      "bytes": 730500,
+      "disk_bytes": 798720,
+      "size_mb": 0.73,
+      "description": "UniPro（v1.8）规范语料分片 3/3：覆盖 D.1.2 – Annex F-G（20 个章节文件）。当用户要按规范原文核对 UFS 字段/bit/命令/描述符/时序并需要 UniPro 本分片章节依据时使用；遵循 ufs-support-expert 规范问答规则，缺失章节按同规范其他分片路由。"
+    },
+    {
+      "name": "ufs-fa-2026-001-003",
+      "type": "fa",
+      "coverage": "FA-2026-001、FA-2026-002、FA-2026-003",
+      "bytes": 8940802,
+      "disk_bytes": 9023488,
+      "size_mb": 8.94,
+      "description": "UFS FA 案例语料：FA-2026-001、FA-2026-002、FA-2026-003。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    },
+    {
+      "name": "ufs-fa-2026-004-005",
+      "type": "fa",
+      "coverage": "FA-2026-004、FA-2026-005",
+      "bytes": 5652071,
+      "disk_bytes": 5705728,
+      "size_mb": 5.65,
+      "description": "UFS FA 案例语料：FA-2026-004、FA-2026-005。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    },
+    {
+      "name": "ufs-fa-2026-006-p1",
+      "type": "fa",
+      "coverage": "FA-2026-006 证据分片 1/2",
+      "bytes": 6944832,
+      "disk_bytes": 6987776,
+      "size_mb": 6.94,
+      "description": "UFS FA 案例语料：FA-2026-006 证据分片 1/2（含案例文本与 11 张证据图片；现象：OSC 频率偏低：CP 阶段符合规格、封装后明显偏移，怀疑封装过程（未闭环））。当询问 FA-2026-006 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-006-p2",
+      "type": "fa",
+      "coverage": "FA-2026-006 证据分片 2/2",
+      "bytes": 6968603,
+      "disk_bytes": 7016448,
+      "size_mb": 6.97,
+      "description": "UFS FA 案例语料：FA-2026-006 证据分片 2/2（含案例文本与 12 张证据图片；现象：OSC 频率偏低：CP 阶段符合规格、封装后明显偏移，怀疑封装过程（未闭环））。当询问 FA-2026-006 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-007-010",
+      "type": "fa",
+      "coverage": "FA-2026-007、FA-2026-008、FA-2026-009、FA-2026-010",
+      "bytes": 2228915,
+      "disk_bytes": 2306048,
+      "size_mb": 2.23,
+      "description": "UFS FA 案例语料：FA-2026-007、FA-2026-008、FA-2026-009、FA-2026-010。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    },
+    {
+      "name": "ufs-fa-2026-011-p1",
+      "type": "fa",
+      "coverage": "FA-2026-011 证据分片 1/2",
+      "bytes": 5969681,
+      "disk_bytes": 6004736,
+      "size_mb": 5.97,
+      "description": "UFS FA 案例语料：FA-2026-011 证据分片 1/2（含案例文本与 5 张证据图片；现象：FT1 Bin8 失效封装分析；报告结论为「未发现封装异常，需与测试部门继续分析」（**未闭环**））。当询问 FA-2026-011 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-011-p2",
+      "type": "fa",
+      "coverage": "FA-2026-011 证据分片 2/2",
+      "bytes": 6145455,
+      "disk_bytes": 6180864,
+      "size_mb": 6.15,
+      "description": "UFS FA 案例语料：FA-2026-011 证据分片 2/2（含案例文本与 4 张证据图片；现象：FT1 Bin8 失效封装分析；报告结论为「未发现封装异常，需与测试部门继续分析」（**未闭环**））。当询问 FA-2026-011 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-012",
+      "type": "fa",
+      "coverage": "FA-2026-012",
+      "bytes": 8836977,
+      "disk_bytes": 8880128,
+      "size_mb": 8.84,
+      "description": "UFS FA 案例语料：FA-2026-012。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    },
+    {
+      "name": "ufs-fa-2026-013-015",
+      "type": "fa",
+      "coverage": "FA-2026-013、FA-2026-014、FA-2026-015",
+      "bytes": 3224663,
+      "disk_bytes": 3301376,
+      "size_mb": 3.22,
+      "description": "UFS FA 案例语料：FA-2026-013、FA-2026-014、FA-2026-015。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    },
+    {
+      "name": "ufs-fa-2026-016-p1",
+      "type": "fa",
+      "coverage": "FA-2026-016 证据分片 1/3",
+      "bytes": 6971226,
+      "disk_bytes": 7020544,
+      "size_mb": 6.97,
+      "description": "UFS FA 案例语料：FA-2026-016 证据分片 1/3（含案例文本与 7 张证据图片；现象：S3 测试蓝屏/黑屏：UniPro Relink Flow 中 FTL FBL 流程触发 hang；删除 FTL FBL）。当询问 FA-2026-016 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-016-p2",
+      "type": "fa",
+      "coverage": "FA-2026-016 证据分片 2/3",
+      "bytes": 7085744,
+      "disk_bytes": 7131136,
+      "size_mb": 7.09,
+      "description": "UFS FA 案例语料：FA-2026-016 证据分片 2/3（含案例文本与 8 张证据图片；现象：S3 测试蓝屏/黑屏：UniPro Relink Flow 中 FTL FBL 流程触发 hang；删除 FTL FBL）。当询问 FA-2026-016 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-016-p3",
+      "type": "fa",
+      "coverage": "FA-2026-016 证据分片 3/3",
+      "bytes": 6949607,
+      "disk_bytes": 6995968,
+      "size_mb": 6.95,
+      "description": "UFS FA 案例语料：FA-2026-016 证据分片 3/3（含案例文本与 7 张证据图片；现象：S3 测试蓝屏/黑屏：UniPro Relink Flow 中 FTL FBL 流程触发 hang；删除 FTL FBL）。当询问 FA-2026-016 的现象、证据、根因时使用；跨分片图片按 _split-parts.md 合看。"
+    },
+    {
+      "name": "ufs-fa-2026-017",
+      "type": "fa",
+      "coverage": "FA-2026-017",
+      "bytes": 6951532,
+      "disk_bytes": 6983680,
+      "size_mb": 6.95,
+      "description": "UFS FA 案例语料：FA-2026-017。包含案例文本、日志索引与证据图片；当用户询问这些案例的现象、证据、根因、临时措施或 FA 结论时使用；遵循 ufs-support-expert 客户/FA 问答模式。"
+    }
+  ],
+  "summary": {
+    "skill_count": 22,
+    "total_apparent_bytes": 125507131,
+    "router": 1,
+    "spec": 8,
+    "fa": 13
+  }
+}

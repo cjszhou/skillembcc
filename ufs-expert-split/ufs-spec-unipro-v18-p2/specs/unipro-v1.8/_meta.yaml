@@ -1,0 +1,296 @@
+spec: UniPro
+spec_version: v1.8
+source_pdf: Unipro_v1.8.pdf
+source_pages: 392
+printed_offset: 22
+converted_at: '2026-09-24'
+scope: 全文：Chapters 1-9 与 Annex A-G（链路层：L1.5 PA / L2 DL / L3 N / L4 T、DME、PACP、LinkStartup、电源模式协商）
+tool: pymupdf 1.28.2 (text layer + find_tables lines_strict)
+preprocessing: 'No watermark. Header/footer and the left-margin line numbers are dropped
+  by geometry (y_top=80, y_bottom=720, x_min=85) plus colour (0xA6A6A6). Captions
+  are ''Figure N Title'' in Arial-BoldMT, same rule as M-PHY.
+
+  '
+chapters_converted:
+- section: 8.14.4
+  file: ch-8.14.4-traffic-analyzer-tstdst.md
+  pdf_pages: 275-280
+  printed_pages: 253-258
+  tables: 2
+  tables_verified: true
+- section: '8.15'
+  file: ch-8.15-transport-layer-and-network-layer-interaction.md
+  pdf_pages: 280-281
+  printed_pages: 258-259
+  tables: 0
+  tables_verified: true
+- section: '8.16'
+  file: ch-8.16-management-information-base-and-protocol-constants.md
+  pdf_pages: 281-285
+  printed_pages: 259-263
+  tables: 5
+  tables_verified: true
+- section: '9'
+  file: ch-9-device-management-entity-dme.md
+  pdf_pages: 285-286
+  printed_pages: 263-264
+  tables: 0
+  tables_verified: true
+- section: 9.1-9.2
+  file: ch-9.1-9.2-dme-control.md
+  pdf_pages: 286-286
+  printed_pages: 264-264
+  tables: 0
+  tables_verified: true
+- section: 9.2.1-9.2.2
+  file: ch-9.2.1-9.2.2-attributes.md
+  pdf_pages: 286-287
+  printed_pages: 264-265
+  tables: 1
+  tables_verified: true
+- section: '9.3'
+  file: ch-9.3-dme-service-functionality-and-features.md
+  pdf_pages: 287-287
+  printed_pages: 265-265
+  tables: 1
+  tables_verified: true
+- section: 9.3.1-9.3.3
+  file: ch-9.3.1-9.3.3-unipro-cold-reset.md
+  pdf_pages: 287-288
+  printed_pages: 265-266
+  tables: 1
+  tables_verified: true
+- section: 9.4-9.5
+  file: ch-9.4-9.5-initializing-unipro-attributes-after-reset.md
+  pdf_pages: 288-289
+  printed_pages: 266-267
+  tables: 0
+  tables_verified: true
+- section: 9.5.1-9.5.2
+  file: ch-9.5.1-9.5.2-entering-hibernate.md
+  pdf_pages: 289-292
+  printed_pages: 267-270
+  tables: 4
+  tables_verified: true
+- section: 9.5.3
+  file: ch-9.5.3-failing-to-enter-or-exit-hibernate.md
+  pdf_pages: 292-293
+  printed_pages: 270-271
+  tables: 2
+  tables_verified: true
+- section: '9.6'
+  file: ch-9.6-dme-power-mode-change.md
+  pdf_pages: 293-293
+  printed_pages: 271-271
+  tables: 0
+  tables_verified: true
+- section: 9.6.1-9.6.3
+  file: ch-9.6.1-9.6.3-issuing-the-request.md
+  pdf_pages: 293-294
+  printed_pages: 271-272
+  tables: 0
+  tables_verified: true
+- section: 9.7-9.8
+  file: ch-9.7-9.8-features-assumed-from-other-layers.md
+  pdf_pages: 294-295
+  printed_pages: 272-273
+  tables: 0
+  tables_verified: true
+- section: 9.8.1
+  file: ch-9.8.1-configuration-primitives.md
+  pdf_pages: 295-301
+  printed_pages: 273-279
+  tables: 3
+  tables_verified: true
+- section: 9.8.2
+  file: ch-9.8.2-control-primitives.md
+  pdf_pages: 301-314
+  printed_pages: 279-292
+  tables: 4
+  tables_verified: true
+- section: 9.9-9.10
+  file: ch-9.9-9.10-unipro-versioning.md
+  pdf_pages: 314-317
+  printed_pages: 292-295
+  tables: 2
+  tables_verified: true
+- section: '9.11'
+  file: ch-9.11-reset-and-boot-procedures.md
+  pdf_pages: 317-317
+  printed_pages: 295-295
+  tables: 0
+  tables_verified: true
+- section: 9.11.1-9.11.3
+  file: ch-9.11.1-9.11.3-reset-procedure.md
+  pdf_pages: 317-321
+  printed_pages: 295-299
+  tables: 3
+  tables_verified: true
+- section: 9.12-9.13
+  file: ch-9.12-9.13-dme-ddb-l1.md
+  pdf_pages: 321-322
+  printed_pages: 299-300
+  tables: 1
+  tables_verified: true
+- section: 9.13.1-9.13.3
+  file: ch-9.13.1-9.13.3-pa-init-monitoring.md
+  pdf_pages: 322-324
+  printed_pages: 300-302
+  tables: 0
+  tables_verified: true
+- section: '9.14'
+  file: ch-9.14-dme-attributes-for-qos-measurement.md
+  pdf_pages: 324-327
+  printed_pages: 302-305
+  tables: 2
+  tables_verified: true
+- section: Annex A
+  file: ch-Annex A-annex-a-lane-management-and-link-errors.md
+  pdf_pages: 327-328
+  printed_pages: 305-306
+  tables: 3
+  tables_verified: true
+- section: A.1
+  file: ch-A.1-powermode-change.md
+  pdf_pages: 328-335
+  printed_pages: 306-313
+  tables: 26
+  tables_verified: true
+- section: A.2
+  file: ch-A.2-hibernate.md
+  pdf_pages: 335-337
+  printed_pages: 313-315
+  tables: 6
+  tables_verified: true
+- section: Annex B
+  file: ch-Annex B-annex-b-data-link-layer-informative.md
+  pdf_pages: 337-337
+  printed_pages: 315-315
+  tables: 1
+  tables_verified: true
+- section: B.1
+  file: ch-B.1-reliability-scenarios.md
+  pdf_pages: 337-337
+  printed_pages: 315-315
+  tables: 1
+  tables_verified: true
+- section: B.1.1
+  file: ch-B.1.1-timeout-mechanism.md
+  pdf_pages: 337-340
+  printed_pages: 315-318
+  tables: 2
+  tables_verified: true
+- section: B.1.2
+  file: ch-B.1.2-retransmission-mechanism.md
+  pdf_pages: 340-349
+  printed_pages: 318-327
+  tables: 12
+  tables_verified: true
+- section: B.2
+  file: ch-B.2-preemption-scenarios.md
+  pdf_pages: 349-349
+  printed_pages: 327-327
+  tables: 6
+  tables_verified: true
+- section: B.2.1
+  file: ch-B.2.1-forward-link.md
+  pdf_pages: 349-350
+  printed_pages: 327-328
+  tables: 9
+  tables_verified: true
+- section: B.2.2
+  file: ch-B.2.2-reverse-link.md
+  pdf_pages: 350-354
+  printed_pages: 328-332
+  tables: 15
+  tables_verified: true
+- section: B.3
+  file: ch-B.3-ccitt-crc-16-example.md
+  pdf_pages: 354-355
+  printed_pages: 332-333
+  tables: 1
+  tables_verified: true
+- section: Annex C
+  file: ch-Annex C-annex-c-sap-primitive-formalism-informative.md
+  pdf_pages: 355-356
+  printed_pages: 333-334
+  tables: 0
+  tables_verified: true
+- section: C.1
+  file: ch-C.1-additional-sap-primitives.md
+  pdf_pages: 356-359
+  printed_pages: 334-337
+  tables: 0
+  tables_verified: true
+- section: Annex D
+  file: ch-Annex D-annex-d-cport-signal-interface-informative.md
+  pdf_pages: 359-360
+  printed_pages: 337-338
+  tables: 0
+  tables_verified: true
+- section: D.1
+  file: ch-D.1-multiplexed-cport-signal-interface.md
+  pdf_pages: 360-361
+  printed_pages: 338-339
+  tables: 0
+  tables_verified: true
+- section: D.1.1
+  file: ch-D.1.1-signal-definition.md
+  pdf_pages: 361-368
+  printed_pages: 339-346
+  tables: 6
+  tables_verified: true
+chapters_skipped: []
+figures_total: 50
+figures_described: 50
+figures_human_verified: 9
+verification:
+  sections_in_scope: 266/266 covered
+  yaml_filename_h1_consistency: 163/163
+  keywords_greppable: hit (PA_PWRMode, DME_LINKSTARTUP, PACP_PWR_req, DL_, T_PDU,
+    AFC, NAC)
+  tables_line_verified:
+  - '69'
+  - '43'
+  - '22'
+  - '17'
+  - '102'
+  figures_described: 151/151
+  no_silent_loss: 12354 PDF text lines over 366 pages, 0 not found in the corpus (419
+    front-matter lines excluded)
+  checks_script: .work/check_spec.py
+  result: ALL PASS
+known_issues:
+- 'VERSION MISMATCH (must be declared when answering): this corpus is UniPro v1.8,
+  which pairs with UFS 3.1. The skill''s default device corpus is JESD220G (UFS 4.1),
+  whose link layer is UniPro 2.0. Link-layer behaviour read from this corpus (LinkStartup,
+  PACP power negotiation, DL retransmission) must not be stated as UFS 4.1 behaviour
+  without a 【待确认】 marker.'
+- UniPro numbers figures and tables globally (Figure 1..N, Table 1..N) with no chapter
+  prefix; always cite the spec short name together with the number.
+- 'figures.md descriptions are machine-generated: each one is a verbatim transcription
+  of the printed text inside the figure''s bounding box. Arrow directions, branch
+  conditions and timing order are NOT recoverable from the text layer, so an entry
+  is trustworthy only after proofreading. Seventeen figures were proofread - core
+  state machines / message-sequence charts 44, 45, 46, 47, 48, 50, 51, 52, 105, 116
+  and the Hibernate / Boot flows 100, 101, 102, 103, 106, 107, 108: each carries a
+  per-row source citation (section or table number) and the body text takes precedence
+  over the drawing (Figure 105''s type was also corrected from 框图 to 状态机). All other
+  entries remain 未校对 and their transition semantics are treated as 【待确认】. Note: the
+  Hibernate / Boot flows were checked against the body''s prose step descriptions
+  (§9.5.1, §9.5.2, §9.11.2), which are not printed as a numbered list - their 人工校对
+  field therefore reads ''依正文 §x.y 流程步骤核对'' rather than ''编号步骤核对''.'
+- The 'Annex F' and 'Annex G' sections are merged into a single file (ch-Annex F-annex-f-guidance...),
+  and the merged 'Annex F-G' range is the citation anchor for both.
+- Several annex pages are landscape; their figures were cropped on a page-relative
+  margin box, so a drawing that bleeds to the page edge may lose a few pixels of its
+  outer frame (text is unaffected).
+split:
+  skill: ufs-spec-unipro-v18-p2
+  part: 2
+  of: 3
+  original_chapters: 163
+  original_figures: 151
+  other_skills:
+  - ufs-spec-unipro-v18-p1
+  - ufs-spec-unipro-v18-p3

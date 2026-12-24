@@ -1,0 +1,58 @@
+case_id: "FA-2026-003"
+source_files:
+  - path: "downloads/LCFC拷贝大文件掉速问题整理.pdf"
+    type: "pdf"
+    pages: 8
+    size_bytes: 758160
+    sha256: "24231f862d879fbfa752dba94f9cc91babe48196877123bb5b924913dd68f65c"
+  - path: "downloads/S390-RPL-Win11_unstable performance when copying large files 20231018---升级CS5.pdf"
+    type: "pdf"
+    pages: 12
+    size_bytes: 1003999
+    sha256: "8dfed6a076945391f3f69f77cf3c3c0a6688444f35ad7372cc88f9bc2f13063d"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+deidentification_note: "source_files.path / source_report / 报告地图中的来源文件行保留原始 PDF 文件名，仅用于回查定位（按 CASE_REGISTRY.md 第 3 节模板要求）；其余正文一律使用角色别名。"
+
+extraction:
+  text_pages: 20
+  ocr_pages: 0
+  tables_extracted: 3
+  visual_pages_reviewed:
+    - "src1:1"   # 封面
+    - "src1:2"   # 背景 + 模组厂A COPY3G/20G 截图（必看页）
+    - "src1:3"   # 竞品对照截图（必看页）
+    - "src1:4"   # 内部复现 Alder Lake
+    - "src1:5"   # 内部复现 Raptor Lake
+    - "src1:6"   # 初步原因分析 + TFW 验证（必看页）
+    - "src1:7"   # 下一步计划
+    - "src1:8"   # End 页
+    - "src2:1"   # 封面
+    - "src2:2"   # 目录
+    - "src2:3"   # 问题描述（平台/芯片信息表）
+    - "src2:4"   # 问题描述（测试 Flow，必看页）
+    - "src2:5"   # 问题分析（FW 策略非 BUG）
+    - "src2:6"   # CDM with G1 FW（必看页）
+    - "src2:7"   # 原读写机制流程图
+    - "src2:8"   # 调整后读写机制流程图
+    - "src2:9"   # 调整 FW 后拷贝表现（必看页）
+    - "src2:10"  # CDM with TFW（必看页）
+    - "src2:11"  # 总结&解决方案
+    - "src2:12"  # 致谢页
+  images_preserved: 12
+
+case_status: "root-cause-verified"
+root_cause_status: "verified"
+evidence_count: 29
+hypothesis_count: 5
+
+known_issues:
+  - "两来源文件的 PDF 页号会重复；visual_pages_reviewed 用 src1/src2 前缀区分来源（src1 = 代工厂A 整理报告，共 8 页；src2 = 升级 CS5 报告，共 12 页），20 页全部已用 Read 工具实际查看。"
+  - "FA-2026-003 的 evidence/images 采用 src1-page-NNN-<method>.png / src2-page-NNN-<method>.png 命名，以避免两个来源文件的同名页号图片互相覆盖；命名主体仍保持 page-NNN-<method> 结构。"
+  - "两来源均为 WPS 演示导出的 PPT 型 PDF，关键信息（拷贝速度曲线、CDM 数据表、流程图）全部以图片形式嵌入，文字层仅覆盖标题与说明文字，必须依赖整页渲染图核对。"
+  - "代工厂A 报告每页页脚为「N/12」，但 PDF 仅含 8 页（含封面与 End 页），原始演示文稿第 8-11 页未包含在本次导出中，是否存在其他分析页【待确认】。"
+  - "本批无独立日志文件，logs/ 仅保留 .gitkeep；结论所依据的原始记录均为 PDF 内嵌截图与数据表。"
+  - "p9/p10 的验证数据来自 TFW（临时/实验固件），原报告未确认 TFW 与量产 FW 一致；已按登记表要求在 conclusion.md 中明确标注。"
+  - "来源1 p2 记载「copy20G：150MB/S 到40MB/S 左右上下振荡」与「模组厂A copy 20G 耗时~120s」存在算术不一致（20GB/120s ≈ 167MB/s，高于所述振荡区间上限），保留原值并标【待确认】。"

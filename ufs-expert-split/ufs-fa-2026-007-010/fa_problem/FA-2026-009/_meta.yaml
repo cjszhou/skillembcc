@@ -1,0 +1,34 @@
+case_id: "FA-2026-009"
+source_files:
+  - path: "downloads/SM2754_BIC5_UnionMem_MTK6893_RandWrite_Fail_Issue_W0414.pdf"
+    type: "pdf"
+    pages: 4
+    size_bytes: 484633
+    sha256: "272518e3f2e08b8eaccbf4fe84b37699920f5367b79d66f1a3769050df9e9ac6"
+converted_at: "2026-09-24"
+converter: "fa-problem-build v1.0"
+sensitivity: "confidential"
+deidentification: "公司名与人员姓名已替换为角色别名；主控/平台/料号/制程数据保留"
+
+extraction:
+  text_pages: 4
+  ocr_pages: 0
+  tables_extracted: 1
+  visual_pages_reviewed: [1, 2, 3, 4]
+  images_preserved: 1
+
+case_status: "root-cause-candidate"
+root_cause_status: "candidate"
+evidence_count: 10
+hypothesis_count: 5
+
+known_issues:
+  - "报告封面日期代码为 W0413，而原始文件名与 PDF 元数据 creationDate（2023-04-14）为 W0414，二者不一致且报告未说明，标【待确认】。"
+  - "报告只给出 Root cause 与 Solution，未提供修复后 FW 版本号、修改内容清单或复测/验证记录，故只能记为候选根因，不能升级为 root-cause-verified。"
+  - "本案例无独立日志文件（logs/ 仅保留 .gitkeep）；报告未附 FW log、table block 实际计数值与阈值、seal 与 G.C. 执行次数统计。"
+  - "PDF p3 原文以 \"huge host latency(about 16KB/s)\" 描述主机延迟，但 16KB/s 为速率单位而非时间单位，量名与单位不匹配；按原文保留并标【待确认】。"
+  - "\"rand address should always cross 2GB frequently\" 未给出具体跨越频率、地址范围或统计方法，无法量化复核。"
+  - "原报告页面水印含客户名，已按登记表脱敏为「原报告标注：客户机密（已脱敏）」；正文以「模组厂A」指代。"
+  - "PDF p3 为纯文字页（无插图），已整页保留为 evidence/images/page-003-fail-description.png 供回查；原报告 4 页中无任何图表、波形或检测图像。"
+  - "本案例 tables_extracted=1 指 case.md 中由 p3 文字要点汇总的「失效条件与量化参数表」；原报告不含原生表格。"
+  - "source_files.path 与 source_report 按登记表模板保留原始文件名以便回查。"
